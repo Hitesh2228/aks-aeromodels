@@ -1345,12 +1345,81 @@ const halfTax = Math.round((gstTax / 2) * 100) / 100;
       };
     }
 
-    function hydrateInvoiceData() {
-      const rawOrder = localStorage.getItem('skynodes_last_order');
-      if (!rawOrder) return;
+    async function hydrateInvoiceData() {
+      const params = new URLSearchParams(window.location.search);
+      const queryOrderId = params.get('orderId');
+      const autoPrint = params.get('print') === '1';
+
+      let order: any = null;
+
+      if (queryOrderId) {
+        const returnLink = document.querySelector('.btn-return-store') as HTMLAnchorElement | null;
+        if (returnLink) {
+          returnLink.href = '/admin';
+          returnLink.textContent = '← Back to Admin Studio';
+        }
+        try {
+          const apiRes = await fetch(`/api/admin/orders?id=${encodeURIComponent(queryOrderId)}`);
+          const apiData = await apiRes.json();
+          if (apiData.success && apiData.order) {
+            const o = apiData.order;
+            const dateFormatted = o.createdAt
+              ? new Date(o.createdAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
+              : '';
+            order = {
+              orderId: o.name,
+              date: dateFormatted,
+              status: `${(o.financialStatus || 'PAID').toUpperCase()}${o.paymentId ? ` (${o.paymentId})` : ''}`,
+              paymentMethod: o.paymentMethod || 'ONLINE',
+              paymentId: o.paymentId || '',
+              merchant: 'WAY POINT',
+              awb: `#AWB-${String(o.orderNumber || o.id).slice(-6)}`,
+              total: o.totalPrice,
+              appliedDiscountAmount: o.totalDiscounts || 0,
+              customer: {
+                name: o.customer?.name || 'Valued Customer',
+                email: o.customer?.email && o.customer.email !== 'N/A' ? o.customer.email : '',
+                phone: o.customer?.phone && o.customer.phone !== 'N/A' ? o.customer.phone : '',
+                address: o.shippingAddress?.address1 || '',
+                city: o.shippingAddress?.city || '',
+                state: o.shippingAddress?.province || '',
+                pincode: o.shippingAddress?.zip || '',
+                isB2B: o.isB2B,
+                companyName: o.customer?.companyName || '',
+                gstin: o.customer?.gstin || ''
+              },
+              items: (o.lineItems || []).map((li: any) => ({
+                quantity: li.quantity || 1,
+                product: {
+                  name: li.title,
+                  price: li.price,
+                  gstRate: li.gstRate ?? 18,
+                  hsnCode: li.hsnCode || '9503',
+                  categoryLabel: li.categoryLabel || 'SKYNODES UAV'
+                }
+              }))
+            };
+          }
+        } catch (fetchErr) {
+          console.error('Failed to fetch order for invoice:', fetchErr);
+        }
+      }
+
+      if (!order) {
+        const rawOrder = localStorage.getItem('skynodes_last_order');
+        if (!rawOrder) return;
+        try {
+          order = JSON.parse(rawOrder);
+        } catch (e) {
+          console.error('Invoice localStorage parse failed:', e);
+          return;
+        }
+      }
 
       try {
-        const order = JSON.parse(rawOrder);
+        if (order.orderId) {
+          document.title = `Tax Invoice ${order.orderId} | Sky Nodes UAV`;
+        }
 
         const invNoEl = document.getElementById('inv-no-val');
         const invDateEl = document.getElementById('inv-date-val');
@@ -1412,8 +1481,12 @@ const halfTax = Math.round((gstTax / 2) * 100) / 100;
         const custEmailEl = document.getElementById('inv-cust-email');
 
         if (custNameEl) custNameEl.textContent = order.customer.name;
-        if (custAddrEl) custAddrEl.textContent = `${order.customer.address}, ${order.customer.city}, ${buyerState} - ${order.customer.pincode}`;
-        if (custPhoneEl) custPhoneEl.textContent = `Phone: ${order.customer.phone}`;
+        if (custAddrEl) {
+          const addrParts = [order.customer.address, order.customer.city, buyerState].filter(Boolean);
+          const addrStr = addrParts.join(', ') + (order.customer.pincode ? ` - ${order.customer.pincode}` : '');
+          custAddrEl.textContent = addrStr || 'India';
+        }
+        if (custPhoneEl) custPhoneEl.textContent = order.customer.phone ? `Phone: ${order.customer.phone}` : '';
         if (custEmailEl && order.customer.email) custEmailEl.textContent = `Email: ${order.customer.email}`;
 
         // B2B Details
@@ -1562,6 +1635,10 @@ const halfTax = Math.round((gstTax / 2) * 100) / 100;
           const txnText = order.paymentId ? ` [Txn ID: ${order.paymentId}]` : '';
           const msg = encodeURIComponent(`Hi Sky Nodes UAV (WAY POINT) Support, I have placed Order ${order.orderId}${b2bText}${txnText} for ₹${Number(order.total).toLocaleString('en-IN')} via ${order.paymentMethod}. Customer: ${order.customer.name}, Phone: ${order.customer.phone}. Please confirm dispatch.`);
           waBtn.href = `https://wa.me/917722009120?text=${msg}`;
+        }
+
+        if (autoPrint) {
+          setTimeout(() => window.print(), 450);
         }
       } catch (e) {
         console.error('Invoice hydration failed:', e);

@@ -834,7 +834,7 @@ import '../../styles/global.css';
     }
     #orders-table {
       width: 100% !important;
-      min-width: 980px !important;
+      min-width: 1080px !important;
       table-layout: fixed !important;
     }
     #orders-table th,
@@ -975,6 +975,29 @@ import '../../styles/global.css';
       background: #0f172a;
       color: #ffffff;
       border-color: #0f172a;
+    }
+    .btn-table-invoice {
+      background: #fffbeb;
+      color: #b45309;
+      border: 1px solid #fde68a;
+      padding: 0.32rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      transition: all 0.15s;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn-table-invoice:hover {
+      background: #d97706;
+      color: #ffffff;
+      border-color: #d97706;
+      box-shadow: 0 2px 6px rgba(217, 119, 6, 0.25);
     }
     .dossier-actions-bar {
       display: flex;
@@ -2800,12 +2823,12 @@ import '../../styles/global.css';
           <table class="compact-admin-table" id="orders-table">
             <colgroup>
               <col style="width: 11%; min-width: 110px;" />
+              <col style="width: 15%; min-width: 145px;" />
               <col style="width: 16%; min-width: 150px;" />
-              <col style="width: 18%; min-width: 160px;" />
-              <col style="width: 13%; min-width: 115px;" />
+              <col style="width: 12%; min-width: 110px;" />
               <col style="width: 9%; min-width: 85px;" />
               <col style="width: 8%; min-width: 75px;" />
-              <col style="width: 25%; min-width: 270px;" />
+              <col style="width: 29%; min-width: 345px;" />
             </colgroup>
             <thead>
               <tr>
@@ -5132,6 +5155,11 @@ Official Store: https://skynodesuav.in`;
           <span>WhatsApp</span>
         </button>`;
 
+        const invoiceBtn = `<a href="/invoice?orderId=${o.id}&from=admin" target="_blank" class="btn-table-invoice" title="View, Print or Download GST Tax Invoice PDF">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Invoice</span>
+        </a>`;
+
         const detailsBtn = `<button class="btn-table-details btn-order-view-dossier" data-id="${o.id}" title="View order dossier">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
           <span>Details</span>
@@ -5167,6 +5195,7 @@ Official Store: https://skynodesuav.in`;
             <td class="orders-actions-cell" style="text-align: right; white-space: nowrap; overflow: visible !important; text-overflow: clip !important;">
               <div class="orders-actions-group">
                 ${dispatchBtn}
+                ${invoiceBtn}
                 ${whatsappBtn}
                 ${detailsBtn}
               </div>
@@ -5243,6 +5272,14 @@ Official Store: https://skynodesuav.in`;
                 <span>Pack & Dispatch Order</span>
               </button>
             `}
+            <a href="/invoice?orderId=${o.id}&from=admin" target="_blank" class="btn-table-invoice">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              <span>View GST Invoice</span>
+            </a>
+            <a href="/invoice?orderId=${o.id}&from=admin&print=1" target="_blank" class="btn-table-details" style="text-decoration:none;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              <span>Print / PDF</span>
+            </a>
             <button class="btn-table-whatsapp modal-btn-whatsapp" data-id="${o.id}">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
               <span>Send WhatsApp Dispatch</span>

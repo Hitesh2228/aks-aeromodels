@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { PRODUCTS } from '../../../data/products';
 
 export const prerender = false;
 
@@ -43,17 +44,155 @@ function parseOrderMeta(order: any) {
   const b2bMatch = note.match(/\[B2B ORDER:\s*([^\]]+)\]/i);
   if (b2bMatch) b2bInfo = b2bMatch[1].trim();
 
+  const noteAttrs = Array.isArray(order.note_attributes) ? order.note_attributes : [];
+  const getAttr = (key: string) => {
+    const found = noteAttrs.find((a: any) => String(a.name || '').toLowerCase() === key.toLowerCase());
+    return found ? String(found.value || '').trim() : '';
+  };
+
+  let companyName = getAttr('CompanyName');
+  let gstin = getAttr('GSTIN');
+  if (!companyName && b2bInfo) {
+    const compMatch = b2bInfo.match(/Company:\s*([^,\]\n]+)/i);
+    if (compMatch && compMatch[1].trim() !== 'N/A') companyName = compMatch[1].trim();
+  }
+  if (!gstin && b2bInfo) {
+    const gstMatch = b2bInfo.match(/GSTIN:\s*([A-Z0-9]+)/i);
+    if (gstMatch && gstMatch[1].trim() !== 'N/A') gstin = gstMatch[1].trim().toUpperCase();
+  }
+
+  let paymentId = '';
+  const payMatch = note.match(/Razorpay Payment ID:\s*([a-zA-Z0-9_]+)/i);
+  if (payMatch) paymentId = payMatch[1].trim();
+
   return {
-    customerName: customerName || order.shipping_address?.name || 'Pilot (Guest)',
-    email: email || 'N/A',
-    phone: phone || 'N/A',
-    paymentMethod,
-    b2bInfo
+    customerName: customerName || order.shipping_address?.name || getAttr('CustomerName') || 'Pilot (Guest)',
+    email: email || getAttr('CustomerEmail') || 'N/A',
+    phone: phone || getAttr('CustomerPhone') || 'N/A',
+    paymentMethod: getAttr('PaymentMethod') || paymentMethod,
+    b2bInfo,
+    companyName,
+    gstin,
+    paymentId
   };
 }
 
-export const GET: APIRoute = async () => {
+function mapShopifyOrder(o: any) {
+  const meta = parseOrderMeta(o);
+  const lineItems = (o.line_items || []).map((li: any) => {
+    const titleLower = String(li.title || '').trim().toLowerCase();
+    const skuLower = String(li.sku || '').trim().toLowerCase();
+    const matchedProd = PRODUCTS.find(
+      p => p.name.trim().toLowerCase() === titleLower || (skuLower && p.id.toLowerCase() === skuLower)
+    );
+    return {
+      id: li.id,
+      title: li.title,
+      quantity: li.quantity,
+      price: parseFloat(li.price || '0'),
+      sku: li.sku || matchedProd?.id || 'N/A',
+      variantTitle: li.variant_title || '',
+      hsnCode: matchedProd?.hsnCode || '9503',
+      gstRate: matchedProd?.gstRate ?? 18,
+      categoryLabel: matchedProd?.categoryLabel || 'SKYNODES UAV'
+    };
+  });
+
+  const tagsArr = typeof o.tags === 'string'
+    ? o.tags.split(',').map((t: string) => t.trim())
+    : (Array.isArray(o.tags) ? o.tags : []);
+
+  const isFulfilled = Boolean(
+    (o.fulfillment_status && o.fulfillment_status.toLowerCase() === 'fulfilled') ||
+    tagsArr.includes('Fulfilled') ||
+    tagsArr.includes('Dispatched')
+  );
+
+  const isB2B = Boolean(
+    tagsArr.includes('B2B') ||
+    tagsArr.includes('B2B-Tax-Invoice') ||
+    tagsArr.includes('b2b') ||
+    meta.b2bInfo ||
+    meta.gstin ||
+    (o.note && (o.note.includes('B2B') || o.note.toLowerCase().includes('gstin')))
+  );
+
+  const addrSrc = (o.shipping_address && (o.shipping_address.address1 || o.shipping_address.city || o.shipping_address.province))
+    ? o.shipping_address
+    : (o.billing_address || {});
+
+  return {
+    id: o.id,
+    name: o.name || `#${o.order_number}`,
+    orderNumber: o.order_number,
+    createdAt: o.created_at,
+    processedAt: o.processed_at,
+    financialStatus: o.financial_status || 'pending',
+    fulfillmentStatus: isFulfilled ? 'fulfilled' : 'unfulfilled',
+    isB2B,
+    channel: isB2B ? 'B2B' : 'B2C',
+    totalPrice: parseFloat(o.total_price || '0'),
+    subtotalPrice: parseFloat(o.subtotal_price || '0'),
+    totalDiscounts: parseFloat(o.total_discounts || '0'),
+    totalTax: parseFloat(o.total_tax || '0'),
+    currency: o.currency || 'INR',
+    customer: {
+      name: meta.customerName,
+      email: meta.email,
+      phone: meta.phone,
+      companyName: meta.companyName,
+      gstin: meta.gstin
+    },
+    paymentMethod: meta.paymentMethod,
+    paymentId: meta.paymentId,
+    b2bInfo: meta.b2bInfo,
+    shippingAddress: {
+      name: addrSrc.name || meta.customerName,
+      address1: addrSrc.address1 || '',
+      city: addrSrc.city || '',
+      province: addrSrc.province || '',
+      zip: addrSrc.zip || '',
+      country: addrSrc.country || 'India',
+      phone: addrSrc.phone || meta.phone
+    },
+    lineItems,
+    tags: o.tags || '',
+    note: o.note || ''
+  };
+}
+
+export const GET: APIRoute = async ({ url }) => {
   try {
+    const singleId = url.searchParams.get('id');
+
+    if (singleId) {
+      const cleanId = singleId.replace(/[^0-9]/g, '');
+      const singleRes = await fetch(`https://${SHOPIFY_DOMAIN}/admin/api/${SHOPIFY_API_VERSION}/orders/${cleanId}.json`, {
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Shopify-Access-Token': SHOPIFY_ADMIN_TOKEN
+        }
+      });
+
+      if (!singleRes.ok) {
+        return new Response(JSON.stringify({ success: false, error: 'Order not found on Shopify' }), {
+          status: 404,
+          headers: { 'Content-Type': 'application/json' }
+        });
+      }
+
+      const singleData = await singleRes.json();
+      const mappedOrder = mapShopifyOrder(singleData.order);
+
+      return new Response(JSON.stringify({ success: true, order: mappedOrder }), {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/json',
+          'Cache-Control': 'no-store, max-age=0'
+        }
+      });
+    }
+
     const res = await fetch(`https://${SHOPIFY_DOMAIN}/admin/api/${SHOPIFY_API_VERSION}/orders.json?status=any&limit=250`, {
       headers: {
         'Content-Type': 'application/json',
@@ -71,71 +210,7 @@ export const GET: APIRoute = async () => {
 
     const data = await res.json();
     const rawOrders = Array.isArray(data.orders) ? data.orders : [];
-
-    const orders = rawOrders.map((o: any) => {
-      const meta = parseOrderMeta(o);
-      const lineItems = (o.line_items || []).map((li: any) => ({
-        id: li.id,
-        title: li.title,
-        quantity: li.quantity,
-        price: parseFloat(li.price || '0'),
-        sku: li.sku || 'N/A',
-        variantTitle: li.variant_title || ''
-      }));
-
-      const tagsArr = typeof o.tags === 'string' 
-        ? o.tags.split(',').map((t: string) => t.trim()) 
-        : (Array.isArray(o.tags) ? o.tags : []);
-
-      const isFulfilled = Boolean(
-        (o.fulfillment_status && o.fulfillment_status.toLowerCase() === 'fulfilled') ||
-        tagsArr.includes('Fulfilled') ||
-        tagsArr.includes('Dispatched')
-      );
-
-      const isB2B = Boolean(
-        tagsArr.includes('B2B') ||
-        tagsArr.includes('B2B-Tax-Invoice') ||
-        tagsArr.includes('b2b') ||
-        meta.b2bInfo ||
-        (o.note && (o.note.includes('B2B') || o.note.toLowerCase().includes('gstin')))
-      );
-
-      return {
-        id: o.id,
-        name: o.name || `#${o.order_number}`,
-        orderNumber: o.order_number,
-        createdAt: o.created_at,
-        processedAt: o.processed_at,
-        financialStatus: o.financial_status || 'pending',
-        fulfillmentStatus: isFulfilled ? 'fulfilled' : 'unfulfilled',
-        isB2B,
-        channel: isB2B ? 'B2B' : 'B2C',
-        totalPrice: parseFloat(o.total_price || '0'),
-        subtotalPrice: parseFloat(o.subtotal_price || '0'),
-        totalTax: parseFloat(o.total_tax || '0'),
-        currency: o.currency || 'INR',
-        customer: {
-          name: meta.customerName,
-          email: meta.email,
-          phone: meta.phone
-        },
-        paymentMethod: meta.paymentMethod,
-        b2bInfo: meta.b2bInfo,
-        shippingAddress: {
-          name: o.shipping_address?.name || meta.customerName,
-          address1: o.shipping_address?.address1 || '',
-          city: o.shipping_address?.city || '',
-          province: o.shipping_address?.province || '',
-          zip: o.shipping_address?.zip || '',
-          country: o.shipping_address?.country || 'India',
-          phone: o.shipping_address?.phone || meta.phone
-        },
-        lineItems,
-        tags: o.tags || '',
-        note: o.note || ''
-      };
-    });
+    const orders = rawOrders.map(mapShopifyOrder);
 
     return new Response(JSON.stringify({ success: true, orders }), {
       status: 200,
