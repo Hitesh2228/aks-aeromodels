@@ -53,7 +53,7 @@ async function fetchShopifyAdminArticles(): Promise<BlogPost[]> {
         author: a.author || 'SKYNODES UAV Technical Flight Team',
         category: category.toUpperCase(),
         readTime: calculateReadTime(rawContent),
-        image: a.image?.src || 'https://cdn.shopify.com/s/files/1/1026/5726/1844/files/sea-1-1.jpg?v=1791020060',
+        image: a.image?.src || '',
         tags: tagsList
       };
     });
@@ -78,13 +78,16 @@ export async function getAllBlogPosts(): Promise<BlogPost[]> {
           title: sp.title || matchingFallback.title,
           excerpt: sp.excerpt || matchingFallback.excerpt,
           contentHtml: matchingFallback.contentHtml || sp.contentHtml,
-          image: sp.image || matchingFallback.image,
+          image: sp.image || matchingFallback.image || 'https://cdn.shopify.com/s/files/1/1026/5726/1844/files/sea-1-1.jpg?v=1791020060',
           keyTakeaways: matchingFallback.keyTakeaways,
           relatedProductId: matchingFallback.relatedProductId || sp.relatedProductId,
           relatedCategory: matchingFallback.relatedCategory || sp.relatedCategory,
         };
       }
-      return sp;
+      return {
+        ...sp,
+        image: sp.image || 'https://cdn.shopify.com/s/files/1/1026/5726/1844/files/sea-1-1.jpg?v=1791020060'
+      };
     });
 
     // Merge fallback posts whose slugs don't clash
