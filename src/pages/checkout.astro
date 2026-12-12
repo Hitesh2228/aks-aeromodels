@@ -841,6 +841,7 @@ import { PRODUCTS } from '../data/products';
 
   <script>
     import { getCartFromStorage, getCachedProduct, clearCart, validateBalsaMinQuantity, isBalsaProduct } from '../lib/cartStore';
+    import { trackBeginCheckout, trackPurchase } from '../lib/analytics';
 
     function getCartHydrated() {
       const items = getCartFromStorage();
@@ -944,6 +945,9 @@ import { PRODUCTS } from '../data/products';
 
       // Multi-tier Tax Calculation (5%, 12%, 18%)
       const rawSubtotal = hydrated.reduce((acc, cur) => acc + (cur.product.price * cur.quantity), 0);
+      if (hydrated.length > 0) {
+        trackBeginCheckout(hydrated, rawSubtotal);
+      }
       
       const uniqueGstRates = [...new Set(hydrated.map(item => item.product.gstRate ?? 18))].sort((a: number, b: number) => a - b);
       const gstRatesText = uniqueGstRates.length > 0 
@@ -1671,6 +1675,25 @@ import { PRODUCTS } from '../data/products';
               ondismiss: function () {
                 placeOrderBtn.removeAttribute('disabled');
                 updateTotalsWithDiscount();
+                try {
+                  const abKey = 'sky_abandoned_logged_' + orderId;
+                  if (!sessionStorage.getItem(abKey) && (phone || email)) {
+                    sessionStorage.setItem(abKey, '1');
+                    const itemListTxt = hydrated.map(i => `${i.quantity}x ${i.product.name}`).join(', ');
+                    fetch('/api/inquiries', {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({
+                        type: 'contact',
+                        name: name || 'Checkout Pilot',
+                        email: email || `${phone}@guest.skynodesuav.in`,
+                        phone: phone || '',
+                        topic: 'Abandoned Checkout (Follow-up)',
+                        message: `Razorpay window closed before payment. Order Draft: ${orderId} | Total: ₹${total.toLocaleString('en-IN')} | Items: ${itemListTxt}${isB2B ? ` | B2B: ${companyName} (${gstin})` : ''}`
+                      })
+                    }).catch(() => {});
+                  }
+                } catch (abErr) {}
               }
             },
             handler: async function (response: any) {
@@ -1707,6 +1730,7 @@ import { PRODUCTS } from '../data/products';
                 }
 
                 clearCart();
+                trackPurchase(currentOrder);
                 appendOrderToHistory(currentOrder);
                 localStorage.setItem('skynodes_last_order', JSON.stringify(currentOrder));
                 localStorage.removeItem('skynodes_cart_v2');

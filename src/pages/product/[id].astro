@@ -191,7 +191,7 @@ const productSchema = {
     "url": canonicalUrl,
     "priceCurrency": "INR",
     "price": product.price,
-    "priceValidUntil": "2026-12-31",
+    "priceValidUntil": "2027-12-31",
     "itemCondition": "https://schema.org/NewCondition",
     "availability": product.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
     "seller": {
@@ -462,6 +462,19 @@ const faqSchema = (product.faqList && product.faqList.length > 0) ? {
               <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
             </svg>
           </button>
+        </div>
+
+        <!-- 1-Click B2B / Institutional GST Quote Bar -->
+        <div style="margin-top: 0.75rem; margin-bottom: 0.25rem;">
+          <a
+            href={`https://wa.me/917722009120?text=${encodeURIComponent(`Hi SKYNODES UAV, I need a B2B / Institutional 18% GST Quote for: ${product.name} (SKU: ${product.id}, Unit Price: ₹${product.price.toLocaleString('en-IN')}). Please share bulk/proforma quotation.`)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.6rem 0.9rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; text-decoration: none; color: #0f172a; font-size: 0.8rem; font-weight: 700; transition: all 0.15s;"
+          >
+            <span>🏢 Buying for College Lab, Club or Company? Request B2B GST Quote</span>
+            <span style="color: #b45309; white-space: nowrap;">WhatsApp Quote →</span>
+          </a>
         </div>
 
         <!-- 4 Line-Art Trust Badges (Exact PDF Page 1 Row) -->
@@ -2579,6 +2592,7 @@ const faqSchema = (product.faqList && product.faqList.length > 0) ? {
     import { initShareButtons } from '../../lib/shareHelper';
     import { fetchLiveShopifyProducts } from '../../lib/clientShopifySync';
     import { initWishlistButtons } from '../../lib/wishlistStore';
+    import { trackViewItem } from '../../lib/analytics';
 
     async function initPdp() {
       initShareButtons();
@@ -2589,7 +2603,10 @@ const faqSchema = (product.faqList && product.faqList.length > 0) ? {
       if (prodJsonEl?.textContent) {
         try {
           currentProd = JSON.parse(prodJsonEl.textContent);
-          if (currentProd) addRecentlyViewedProduct(currentProd);
+          if (currentProd) {
+            addRecentlyViewedProduct(currentProd);
+            trackViewItem(currentProd);
+          }
         } catch (e) {}
       }
 

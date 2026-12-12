@@ -160,20 +160,38 @@ const faqCategories = [
 
 const totalFaqCount = faqCategories.reduce((acc, cat) => acc + cat.items.length, 0);
 
-// Google Structured Data for FAQPage Schema
+// Google Structured Data for FAQPage + BreadcrumbList + Speakable Schema
 const faqJsonLd = {
   "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": faqCategories.flatMap(cat => 
-    cat.items.map(item => ({
-      "@type": "Question",
-      "name": item.q,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": `${item.takeaway} ${item.a}`
-      }
-    }))
-  )
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.skynodesuav.in/faq/#faqpage",
+      "url": "https://www.skynodesuav.in/faq",
+      "name": "Pilot Help Center & Technical FAQs | SKYNODES UAV",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [".faq-hero-title", ".faq-takeaway-pill", ".faq-q-text"]
+      },
+      "mainEntity": faqCategories.flatMap(cat => 
+        cat.items.map(item => ({
+          "@type": "Question",
+          "name": item.q,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `${item.takeaway} ${item.a}`
+          }
+        }))
+      )
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.skynodesuav.in" },
+        { "@type": "ListItem", "position": 2, "name": "Pilot Help Center & FAQs", "item": "https://www.skynodesuav.in/faq" }
+      ]
+    }
+  ]
 };
 ---
 

@@ -7,457 +7,457 @@
       {
         "url": "https://www.skynodesuav.in/",
         "status": 200,
-        "duration": 30,
+        "duration": 259,
         "pass": true
       },
       {
         "url": "https://www.skynodesuav.in/faq",
         "status": 200,
-        "duration": 311,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/flight-simulator",
-        "status": 200,
-        "duration": 350,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/blog",
-        "status": 200,
-        "duration": 453,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/shop",
-        "status": 200,
-        "duration": 558,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/profile",
-        "status": 200,
-        "duration": 297,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/pricing-policy",
-        "status": 200,
-        "duration": 238,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/terms",
-        "status": 200,
-        "duration": 220,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/privacy",
-        "status": 200,
-        "duration": 330,
+        "duration": 308,
         "pass": true
       },
       {
         "url": "https://www.skynodesuav.in/contact",
         "status": 200,
-        "duration": 1003,
+        "duration": 271,
         "pass": true
       },
       {
         "url": "https://www.skynodesuav.in/about",
         "status": 200,
-        "duration": 1063,
+        "duration": 537,
         "pass": true
       },
       {
-        "url": "https://www.skynodesuav.in/shop?category=engine",
+        "url": "https://www.skynodesuav.in/flight-simulator",
         "status": 200,
-        "duration": 429,
+        "duration": 553,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/shop",
+        "status": 200,
+        "duration": 614,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/blog",
+        "status": 200,
+        "duration": 691,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/pricing-policy",
+        "status": 200,
+        "duration": 228,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/privacy",
+        "status": 200,
+        "duration": 269,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/profile",
+        "status": 200,
+        "duration": 325,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/terms",
+        "status": 200,
+        "duration": 310,
         "pass": true
       },
       {
         "url": "https://www.skynodesuav.in/sitemap",
         "status": 200,
-        "duration": 845,
+        "duration": 609,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/shop?category=engine",
+        "status": 200,
+        "duration": 432,
         "pass": true
       },
       {
         "url": "https://www.skynodesuav.in/shop?category=aeromodels",
         "status": 200,
-        "duration": 438,
+        "duration": 474,
         "pass": true
       },
       {
         "url": "https://www.skynodesuav.in/shop?category=radio-receiver",
         "status": 200,
-        "duration": 441,
+        "duration": 499,
         "pass": true
       },
       {
         "url": "https://www.skynodesuav.in/shop?category=balsa-wood",
         "status": 200,
-        "duration": 458,
+        "duration": 552,
         "pass": true
       },
       {
         "url": "https://www.skynodesuav.in/shop?category=accessories",
         "status": 200,
-        "duration": 468,
+        "duration": 494,
         "pass": true
       },
       {
         "url": "https://www.skynodesuav.in/shop?filter=crazy-deals",
         "status": 200,
-        "duration": 454,
+        "duration": 524,
         "pass": true
       },
       {
         "url": "https://www.skynodesuav.in/shop?filter=bestsellers",
         "status": 200,
-        "duration": 493,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/product/acc-11",
-        "status": 200,
-        "duration": 504,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/product/acc-15",
-        "status": 200,
-        "duration": 421,
+        "duration": 500,
         "pass": true
       },
       {
         "url": "https://www.skynodesuav.in/product/skynodes-skymaster-55cc-twin-gas-engine",
         "status": 200,
-        "duration": 674,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/product/bal-7",
-        "status": 200,
-        "duration": 504,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/product/acc-14",
-        "status": 200,
-        "duration": 502,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/product/acc-13",
-        "status": 200,
-        "duration": 471,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/product/acc-12",
-        "status": 200,
-        "duration": 476,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/product/acc-8",
-        "status": 200,
-        "duration": 456,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/product/acc-9",
-        "status": 200,
-        "duration": 479,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/product/acc-7",
-        "status": 200,
-        "duration": 439,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/product/acc-6",
-        "status": 200,
-        "duration": 455,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/product/acc-5",
-        "status": 200,
-        "duration": 462,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/product/acc-4",
-        "status": 200,
-        "duration": 375,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/product/acc-3",
-        "status": 200,
-        "duration": 412,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/product/acc-2",
-        "status": 200,
-        "duration": 364,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/product/acc-1",
-        "status": 200,
-        "duration": 353,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/product/bal-9",
-        "status": 200,
-        "duration": 364,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/product/bal-8",
-        "status": 200,
-        "duration": 385,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/product/bal-6",
-        "status": 200,
-        "duration": 385,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/product/bal-5",
-        "status": 200,
-        "duration": 384,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/product/bal-4",
-        "status": 200,
-        "duration": 356,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/product/bal-3",
-        "status": 200,
-        "duration": 418,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/product/bal-2",
-        "status": 200,
-        "duration": 384,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/product/bal-1",
-        "status": 200,
-        "duration": 366,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/product/sea-12",
-        "status": 200,
-        "duration": 400,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/product/sea-9",
-        "status": 200,
-        "duration": 378,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/product/sea-10",
-        "status": 200,
-        "duration": 418,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/product/sea-8",
-        "status": 200,
-        "duration": 421,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/product/sea-6",
-        "status": 200,
-        "duration": 385,
+        "duration": 453,
         "pass": true
       },
       {
         "url": "https://www.skynodesuav.in/product/sea-7",
         "status": 200,
-        "duration": 507,
+        "duration": 506,
         "pass": true
       },
       {
-        "url": "https://www.skynodesuav.in/product/sea-5",
+        "url": "https://www.skynodesuav.in/product/sea-9",
         "status": 200,
-        "duration": 342,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/product/sea-3",
-        "status": 200,
-        "duration": 409,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/product/sea-2",
-        "status": 200,
-        "duration": 398,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/product/sea-1",
-        "status": 200,
-        "duration": 405,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/product/rad-3",
-        "status": 200,
-        "duration": 375,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/product/rad-2",
-        "status": 200,
-        "duration": 400,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/product/rad-1",
-        "status": 200,
-        "duration": 407,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/product/eng-3",
-        "status": 200,
-        "duration": 352,
+        "duration": 463,
         "pass": true
       },
       {
         "url": "https://www.skynodesuav.in/product/eng-4",
         "status": 200,
-        "duration": 364,
+        "duration": 505,
         "pass": true
       },
       {
-        "url": "https://www.skynodesuav.in/product/eng-1",
+        "url": "https://www.skynodesuav.in/product/sea-1",
         "status": 200,
-        "duration": 379,
+        "duration": 513,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/product/acc-11",
+        "status": 200,
+        "duration": 447,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/product/acc-15",
+        "status": 200,
+        "duration": 407,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/product/bal-7",
+        "status": 200,
+        "duration": 382,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/product/acc-14",
+        "status": 200,
+        "duration": 383,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/product/acc-13",
+        "status": 200,
+        "duration": 461,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/product/acc-12",
+        "status": 200,
+        "duration": 508,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/product/acc-8",
+        "status": 200,
+        "duration": 452,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/product/acc-9",
+        "status": 200,
+        "duration": 430,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/product/acc-6",
+        "status": 200,
+        "duration": 388,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/product/acc-7",
+        "status": 200,
+        "duration": 430,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/product/acc-5",
+        "status": 200,
+        "duration": 468,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/product/acc-4",
+        "status": 200,
+        "duration": 436,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/product/acc-2",
+        "status": 200,
+        "duration": 418,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/product/acc-3",
+        "status": 200,
+        "duration": 459,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/product/acc-1",
+        "status": 200,
+        "duration": 410,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/product/bal-9",
+        "status": 200,
+        "duration": 449,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/product/bal-8",
+        "status": 200,
+        "duration": 400,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/product/bal-5",
+        "status": 200,
+        "duration": 389,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/product/bal-4",
+        "status": 200,
+        "duration": 418,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/product/bal-3",
+        "status": 200,
+        "duration": 467,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/product/bal-2",
+        "status": 200,
+        "duration": 493,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/product/bal-6",
+        "status": 200,
+        "duration": 709,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/product/bal-1",
+        "status": 200,
+        "duration": 402,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/product/sea-12",
+        "status": 200,
+        "duration": 425,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/product/sea-10",
+        "status": 200,
+        "duration": 454,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/product/sea-8",
+        "status": 200,
+        "duration": 378,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/product/sea-5",
+        "status": 200,
+        "duration": 392,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/product/sea-6",
+        "status": 200,
+        "duration": 452,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/product/sea-3",
+        "status": 200,
+        "duration": 419,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/product/sea-2",
+        "status": 200,
+        "duration": 393,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/product/rad-2",
+        "status": 200,
+        "duration": 373,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/product/rad-1",
+        "status": 200,
+        "duration": 411,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/product/eng-3",
+        "status": 200,
+        "duration": 409,
         "pass": true
       },
       {
         "url": "https://www.skynodesuav.in/product/eng-2",
         "status": 200,
-        "duration": 414,
+        "duration": 422,
         "pass": true
       },
       {
-        "url": "https://www.skynodesuav.in/product/sea-4",
+        "url": "https://www.skynodesuav.in/product/eng-1",
         "status": 200,
-        "duration": 387,
+        "duration": 384,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/product/rad-3",
+        "status": 200,
+        "duration": 717,
         "pass": true
       },
       {
         "url": "https://www.skynodesuav.in/product/acc-10",
         "status": 200,
-        "duration": 451,
+        "duration": 428,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/product/sea-4",
+        "status": 200,
+        "duration": 378,
         "pass": true
       },
       {
         "url": "https://www.skynodesuav.in/product/sea-11",
         "status": 200,
-        "duration": 346,
+        "duration": 411,
         "pass": true
       },
       {
         "url": "https://www.skynodesuav.in/product/eng-5",
         "status": 200,
-        "duration": 458,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/blog/dle-65cc-gas-engine-tuning-guide",
-        "status": 200,
-        "duration": 491,
+        "duration": 407,
         "pass": true
       },
       {
         "url": "https://www.skynodesuav.in/blog/thick-balsa-wood-carving-and-formers-guide",
         "status": 200,
-        "duration": 514,
+        "duration": 536,
         "pass": true
       },
       {
-        "url": "https://www.skynodesuav.in/blog/futaba-sbus-digital-servos-guide",
+        "url": "https://www.skynodesuav.in/blog/dle-65cc-gas-engine-tuning-guide",
         "status": 200,
-        "duration": 534,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/blog/seagull-pilatus-pc9-scale-turboprop-guide",
-        "status": 200,
-        "duration": 506,
-        "pass": true
-      },
-      {
-        "url": "https://www.skynodesuav.in/blog/giant-scale-decathlon-122-build-review",
-        "status": 200,
-        "duration": 505,
+        "duration": 567,
         "pass": true
       },
       {
         "url": "https://www.skynodesuav.in/blog/rc-flight-line-pit-box-essentials",
         "status": 200,
-        "duration": 787,
+        "duration": 565,
         "pass": true
       },
       {
-        "url": "https://www.skynodesuav.in/blog/gas-vs-nitro-vs-electric-powerplants",
+        "url": "https://www.skynodesuav.in/blog/futaba-sbus-digital-servos-guide",
         "status": 200,
-        "duration": 510,
+        "duration": 552,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/blog/seagull-pilatus-pc9-scale-turboprop-guide",
+        "status": 200,
+        "duration": 585,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/blog/giant-scale-decathlon-122-build-review",
+        "status": 200,
+        "duration": 626,
         "pass": true
       },
       {
         "url": "https://www.skynodesuav.in/blog/cg-balancing-and-lateral-trimming",
         "status": 200,
-        "duration": 549,
+        "duration": 590,
+        "pass": true
+      },
+      {
+        "url": "https://www.skynodesuav.in/blog/gas-vs-nitro-vs-electric-powerplants",
+        "status": 200,
+        "duration": 611,
         "pass": true
       },
       {
         "url": "https://www.skynodesuav.in/blog/futaba-telemetry-setup-guide",
         "status": 200,
-        "duration": 501,
+        "duration": 575,
         "pass": true
       },
       {
         "url": "https://www.skynodesuav.in/blog/balsa-wood-density-guide",
         "status": 200,
-        "duration": 529,
+        "duration": 539,
         "pass": true
       },
       {
         "url": "https://www.skynodesuav.in/blog/choosing-first-seagull-trainer",
         "status": 200,
-        "duration": 520,
+        "duration": 551,
         "pass": true
       },
       {
         "url": "https://www.skynodesuav.in/blog/how-to-break-in-nitro-engine",
         "status": 200,
-        "duration": 534,
+        "duration": 556,
         "pass": true
       }
     ]
@@ -469,7 +469,7 @@
       {
         "test": "GET /api/inquiries",
         "status": 200,
-        "count": 0,
+        "count": 3,
         "pass": true
       },
       {
@@ -598,7 +598,7 @@
     "details": [
       {
         "llmsBytes": 11810,
-        "llmsFullBytes": 76511,
+        "llmsFullBytes": 76506,
         "pass": true
       }
     ]

@@ -69,6 +69,7 @@ const articleSchema = {
         "@type": "Person",
         "name": post.author,
         "jobTitle": post.authorRole || "Flight Instructor",
+        "knowsAbout": ["Aeromodelling", "RC Engines", "Futaba Telemetry", "Balsa Airframes"],
         "worksFor": {
           "@id": "https://www.skynodesuav.in/#organization"
         }
@@ -240,6 +241,17 @@ Astro.response.headers.set('X-Robots-Tag', 'all');
         <!-- Article Rich Content Body -->
         <div class="article-body" id="article-content-body">
           <div class="article-html-content" set:html={post.contentHtml} />
+        </div>
+
+        <!-- EEAT Author Verification & Technical Credibility Box -->
+        <div style="margin: 2rem 0 1.5rem; padding: 1.15rem 1.25rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #3b0811; border-radius: 10px; display: flex; flex-direction: column; gap: 0.45rem;">
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
+            <strong style="font-size: 0.92rem; color: #0f172a;">Technical Author: {post.author}</strong>
+            <span style="font-size: 0.72rem; font-weight: 700; color: #059669; background: #ecfdf5; padding: 0.2rem 0.6rem; border-radius: 999px; border: 1px solid #a7f3d0;">✓ Workshop Verified • Nashik, IN</span>
+          </div>
+          <p style="margin: 0; font-size: 0.82rem; color: #475569; line-height: 1.55;">
+            {post.authorRole || 'SKYNODES Technical Flight Specialist'} at <strong>SKYNODES UAV (Devlali Camp, Nashik, Maharashtra)</strong>. All break-in ratios, propeller clearances, and telemetry parameters in this briefing are bench-verified at our Nashik aviation workshop.
+          </p>
         </div>
 
         <!-- Related Equipment Widget (Bridge Content to Commerce) -->

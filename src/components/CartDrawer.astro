@@ -33,6 +33,9 @@
 
     <!-- Drawer Footer -->
     <div class="drawer-footer">
+      <!-- Smart 1-Click Cross-Sell Box -->
+      <div id="drawer-cross-sell-box" style="display: none; margin-bottom: 0.75rem; padding: 0.55rem 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; align-items: center; justify-content: space-between; gap: 0.5rem;"></div>
+
       <!-- Balsa Wood MOQ Alert Banner -->
       <div id="drawer-balsa-moq-alert" class="drawer-balsa-moq-box" style="display: none;"></div>
 
@@ -399,7 +402,7 @@
 </style>
 
 <script>
-  import { getCartHydrated, updateCartQuantity, validateBalsaMinQuantity, isBalsaProduct } from '../lib/cartStore';
+  import { getCartHydrated, updateCartQuantity, addToCart, validateBalsaMinQuantity, isBalsaProduct } from '../lib/cartStore';
 
   function renderDrawer() {
     const itemsList = document.getElementById('drawer-items-list');
@@ -409,6 +412,7 @@
     const progressFill = document.getElementById('shipping-progress-fill');
     const shippingText = document.getElementById('shipping-status-text');
     const balsaAlertEl = document.getElementById('drawer-balsa-moq-alert');
+    const crossSellEl = document.getElementById('drawer-cross-sell-box');
 
     if (!itemsList) return;
 
@@ -461,6 +465,37 @@
       } else {
         balsaAlertEl.style.display = 'none';
         balsaAlertEl.innerHTML = '';
+      }
+    }
+
+    // Smart Cross-Sell Add-on
+    if (crossSellEl) {
+      if (hydrated.length > 0) {
+        const hasBal2 = hydrated.some(i => i.product.id === 'bal-2');
+        const hasGlow = hydrated.some(i => i.product.id === 'acc-13');
+        const addon = balsaValidation.hasBalsa && !hasBal2
+          ? { id: 'bal-2', name: 'Balsa Sheet 3 mm', price: 309, tag: 'Add 1 Sheet' }
+          : (!hasGlow ? { id: 'acc-13', name: 'O.S. Glow Plug No. 8', price: 889, tag: 'Pilot Essential' } : null);
+        if (addon) {
+          crossSellEl.style.display = 'flex';
+          crossSellEl.innerHTML = `
+            <div style="min-width:0;">
+              <div style="font-size:0.65rem; font-weight:800; color:#b45309; text-transform:uppercase; letter-spacing:0.04em;">⚡ ${addon.tag}</div>
+              <div style="font-size:0.78rem; font-weight:700; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${addon.name} • ₹${addon.price}</div>
+            </div>
+            <button type="button" id="btn-drawer-cross-add" data-addon-id="${addon.id}" style="background:#0f172a; color:#ffffff; border:none; border-radius:6px; padding:0.38rem 0.7rem; font-size:0.72rem; font-weight:700; cursor:pointer; white-space:nowrap; flex-shrink:0;">+ ADD</button>
+          `;
+          const addAddonBtn = document.getElementById('btn-drawer-cross-add');
+          addAddonBtn?.addEventListener('click', () => {
+            addToCart(addon.id, 1);
+          });
+        } else {
+          crossSellEl.style.display = 'none';
+          crossSellEl.innerHTML = '';
+        }
+      } else {
+        crossSellEl.style.display = 'none';
+        crossSellEl.innerHTML = '';
       }
     }
 

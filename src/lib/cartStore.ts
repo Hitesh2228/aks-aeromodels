@@ -1,4 +1,5 @@
 import { PRODUCTS, type Product } from '../data/products';
+import { trackAddToCart } from './analytics';
 
 export interface CartItemState {
   productId: string;
@@ -157,6 +158,7 @@ export function addToCart(productOrId: string | Product | any, quantity = 1) {
 
   saveCartToStorage(current);
   showCartToast(productObj?.name || 'Item');
+  trackAddToCart(productObj || { id: productId, name: productId, price: 0 }, quantity);
 }
 
 export function updateCartQuantity(productId: string, quantity: number) {
