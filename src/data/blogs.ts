@@ -16,6 +16,7 @@ export interface BlogPost {
   relatedProductId?: string;
   toc?: Array<{ id: string; title: string }>;
   keyTakeaways?: string[];
+  faqs?: Array<{ q: string; a: string }>;
 }
 
 export const FALLBACK_POSTS: BlogPost[] = [
@@ -960,6 +961,458 @@ export const FALLBACK_POSTS: BlogPost[] = [
         <div class="aeo-faq-item">
           <h4>Q: What glue provides the strongest bond for heavy balsa structural bulkheads?</h4>
           <p><strong>A:</strong> For structural formers and landing gear blocks, 30-minute slow-cure epoxy provides superior gap-filling strength and fuel resistance compared to thin CA adhesives.</p>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 'blog-13',
+    slug: 'sae-aero-design-india-balsa-engine-radio-buying-guide',
+    title: 'SAE Aero Design & College UAV Competition India: Complete Balsa Wood, Engine & Futaba Radio Buying Guide (18% GST ITC)',
+    excerpt: 'A practical procurement and build blueprint for Indian engineering colleges competing in SAE Aero Design & AIAA DBF: choosing contest balsa, O.S. propulsion, Futaba 2.4GHz radios, and claiming 18% GST Input Tax Credit.',
+    date: 'Dec 12, 2026',
+    publishedAt: '2026-12-12T10:00:00Z',
+    author: 'Chief Flight Engineer K. Sharma',
+    authorRole: 'Master Engine Builder & FAI Pylon Specialist',
+    category: 'B2B & Competitions',
+    readTime: '9 min read',
+    image: '/images/products/balsa-sheet-1.jpg',
+    tags: ['SAE Aero Design India', 'College UAV Project', 'Balsa Wood', '18% GST Invoice', 'O.S. Max Engine', 'Futaba Radio'],
+    relatedCategory: 'balsa-wood',
+    relatedProductId: 'bal-1',
+    toc: [
+      { id: 'college-reality', title: 'Why Most College UAV Teams Lose Marks Before Takeoff' },
+      { id: 'balsa-selection', title: '1. Airframe Wood Matrix: Choosing AAA Contest Balsa' },
+      { id: 'propulsion-radio', title: '2. Powerplant & Fail-Safe 2.4GHz Radio Selection' },
+      { id: 'gst-procurement', title: '3. Institutional Procurement & 18% GST Tax Invoices' },
+      { id: 'aeo-faq', title: '4. Frequently Asked Questions (Student & Lab Desk)' }
+    ],
+    keyTakeaways: [
+      'Use AAA Contest Grade C-grain balsa (2mm & 3mm) for high-lift wing spars and ribs to cut empty airframe weight by 18-24%.',
+      'Always pair competition builds with WPC-compliant 2.4GHz Futaba T-FHSS systems and a dedicated Futaba BR-4000 field checker.',
+      'SKYNODES UAV issues 100% compliant B2B 18% GST Tax Invoices (HSN-verified) for IITs, NITs, and private engineering colleges across India.'
+    ],
+    faqs: [
+      {
+        q: 'Does SKYNODES UAV provide official 18% GST Tax Invoices for college SAE Aero Design teams?',
+        a: 'Yes. At checkout, simply select the B2B / Business GSTIN option and enter your college, trust, or company GSTIN. You receive an instant HSN-compliant B2B Tax Invoice eligible for 18% Input Tax Credit (ITC).'
+      },
+      {
+        q: 'How many balsa wood sheets should a college aero team order for one prototype and one competition airframe?',
+        a: 'We recommend ordering at least 10 to 15 sheets mixing 2mm, 3mm, and 6mm thicknesses. Every balsa order at SKYNODES UAV requires a minimum of 5 sheets so we can sandwich them inside rigid wooden armor boards for zero transit warping.'
+      },
+      {
+        q: 'Which radio transmitter is safest for crowded Indian university competition airfields?',
+        a: 'The Futaba 6K 8-Channel 2.4GHz T-FHSS system with R3008SB telemetry receiver offers rock-solid frequency hopping and real-time receiver battery voltage telemetry, preventing brownouts during heavy payload climbs.'
+      }
+    ],
+    contentHtml: `
+      <div id="college-reality" class="pilot-briefing">
+        <div class="briefing-title">📋 WORKSHOP NOTES: LESSONS FROM SUPPORTING 40+ INDIAN UNIVERSITY TEAMS</div>
+        <p>Every January and February at our Devlali Camp workshop in Nashik, our phone rings nonstop with urgent calls from SAE Aero Design and AIAA DBF student teams across Pune, Chennai, Bengaluru, and Kanpur.</p>
+        <p>Almost every crisis comes down to the same two mistakes: buying warped local hardware-store balsa that snaps on the first payload drop test, or waiting until the last week to source genuine <a href="/product/eng-1" class="inline-blog-link">O.S. Max nitro engines</a> and legal 2.4GHz radios with proper college GST billing.</p>
+      </div>
+
+      <h2 id="balsa-selection">1. Airframe Wood Matrix: Choosing AAA Contest Balsa</h2>
+      <p>In payload-lifting competitions governed by <a href="https://www.sae.org/attend/student-events/sae-aero-design" target="_blank" rel="noopener noreferrer" class="inline-blog-link">SAE International Aero Design rules</a>, every 100 grams of excess structural wood directly steals 100 grams of scored payload.</p>
+      <p>During our bench sorting in Nashik, we weigh individual 100mm × 1000mm sheets to separate light A-grain sheets from stiff quarter-sawn C-grain sheets. Here is the exact thickness breakdown our competition teams order:</p>
+
+      <h3>Recommended Sheet Thicknesses by Structural Zone</h3>
+      <ul>
+        <li><strong><a href="/product/bal-1" class="inline-blog-link">Balsa Sheet 2 mm (₹259)</a>:</strong> Ideal for D-tube leading-edge wing sheeting, rib capstrips, and lightweight fuselage turtle decks.</li>
+        <li><strong><a href="/product/bal-2" class="inline-blog-link">Balsa Sheet 3 mm (₹309)</a>:</strong> The go-to thickness for laser-cut airfoil wing ribs, vertical stabilizer cores, and shear webs.</li>
+        <li><strong><a href="/product/bal-7" class="inline-blog-link">Balsa Sheet 10 mm (₹779)</a>:</strong> Used for carved wingtips, fuselage nose blocks, and solid tailplane leading edges.</li>
+      </ul>
+
+      <div class="pilot-callout tip">
+        <span class="callout-icon">📦</span>
+        <div class="callout-body">
+          <strong>Monsoon &amp; Courier Protection Rule:</strong> Balsa is hygroscopic—humidity in coastal cities like Mumbai and Chennai can warp thin sheets overnight. Keep sheets flat under a heavy plywood board until cutting, and remember our <strong>5-sheet minimum order</strong> ensures rigid sandwich-board transit armor across India.
+        </div>
+      </div>
+
+      <h2 id="propulsion-radio">2. Powerplant &amp; Fail-Safe 2.4GHz Radio Selection</h2>
+      <p>For Regular Class or fuel-restricted propulsion brackets, reliability beats peak dyno numbers every single time. A flameout at the end of the runway costs you an entire round.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Component</th>
+            <th>Recommended Gear</th>
+            <th>Why It Wins Competitions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Nitro Powerplant</strong></td>
+            <td><a href="/product/eng-1" class="inline-blog-link">O.S. Max 0.46 AX II</a></td>
+            <td>1.65 HP @ 16,000 RPM with ABL liner; holds steady needle in 38°C Indian afternoon heat.</td>
+          </tr>
+          <tr>
+            <td><strong>Radio Transmitter</strong></td>
+            <td><a href="/product/rad-1" class="inline-blog-link">Futaba 6K 8-Channel 2.4GHz</a></td>
+            <td>8 channels for dual aileron, flaps, payload release &amp; telemetry; DGCA/WPC compliant.</td>
+          </tr>
+          <tr>
+            <td><strong>Field Diagnostics</strong></td>
+            <td><a href="/product/acc-14" class="inline-blog-link">Futaba BR-4000 Checker</a></td>
+            <td>Verifies LiPo/LiFe receiver pack health &amp; servo centering before technical inspection.</td>
+          </tr>
+          <tr>
+            <td><strong>Ignition Spare</strong></td>
+            <td><a href="/product/acc-13" class="inline-blog-link">O.S. Glow Plug No. 8</a></td>
+            <td>Carry at least 3 genuine Japanese plugs in your pit box before competition day.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="gst-procurement">3. Institutional Procurement &amp; 18% GST Tax Invoices</h2>
+      <p>College faculty advisors and accounts departments reject handwritten bills from unverified sellers. On SKYNODES UAV, every product carries verified HSN codes (such as <strong>HSN 44123930</strong> for balsa and <strong>HSN 95030020</strong> for engines).</p>
+      <p>When your team checks out using your institution's 15-digit GSTIN, our billing rail generates a formal <strong>B2B Tax Invoice</strong> with CGST/SGST (Maharashtra) or IGST (outside Maharashtra) split clearly for hassle-free reimbursement.</p>
+
+      <h2 id="aeo-faq">4. Frequently Asked Questions (Student &amp; Lab Desk)</h2>
+      <div class="aeo-faq-block">
+        <div class="aeo-faq-item">
+          <h4>Q: Does SKYNODES UAV provide official 18% GST Tax Invoices for college SAE Aero Design teams?</h4>
+          <p><strong>A:</strong> Yes. Select the B2B GSTIN checkbox at checkout and enter your college or company GSTIN to receive an instant HSN-verified Tax Invoice eligible for 18% Input Tax Credit.</p>
+        </div>
+        <div class="aeo-faq-item">
+          <h4>Q: How quickly can balsa sheets and Futaba radios reach Pune, Chennai, or Bengaluru?</h4>
+          <p><strong>A:</strong> All stocked airframes, balsa bundles, and electronics dispatch within 24 hours from our Nashik hub via insured air courier, reaching major metro campuses within 24–72 hours.</p>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 'blog-14',
+    slug: 'os-max-46-ax-ii-vs-65-ax-nitro-engine-comparison-india',
+    title: 'O.S. Max .46 AX II vs .65 AX: Which Nitro Engine Fits Your Trainer or Aerobatic ARF in India?',
+    excerpt: 'Side-by-side bench comparison of the O.S. Max 0.46 AX II and O.S. MAX-65AX nitro engines—weight, muffler fitment, propeller sizing, fuel consumption, and exact airframe matching.',
+    date: 'Dec 12, 2026',
+    publishedAt: '2026-12-12T11:00:00Z',
+    author: 'Lead Avionics & Propulsion Tech R. Kulkarni',
+    authorRole: '2.4GHz Telemetry & Nitro Powertrain Engineer',
+    category: 'Engine Tuning',
+    readTime: '8 min read',
+    image: '/images/products/eng-1-1.jpg',
+    tags: ['O.S. Max 46 AX II', 'O.S. Max 65AX', 'Nitro Engine Comparison', 'RC Airplane Engine India'],
+    relatedCategory: 'engine',
+    relatedProductId: 'eng-1',
+    toc: [
+      { id: 'bench-verdict', title: 'Bench Verdict: Don’t Over-Power a .40 Trainer' },
+      { id: 'spec-showdown', title: '1. O.S. .46 AX II vs .65 AX Spec Comparison' },
+      { id: 'airframe-matching', title: '2. Matching Engine to Airframe Size & Weight' },
+      { id: 'heat-tuning', title: '3. Tuning ABL Liners in Indian Summer Heat' },
+      { id: 'aeo-faq', title: '4. Frequently Asked Questions (Engine Selection)' }
+    ],
+    keyTakeaways: [
+      'Choose the O.S. Max .46 AX II (378g, 1.65 HP) for .40-.46 trainers like the Seagull Boomerang V3 and 55-62" sport planes.',
+      'Step up to the O.S. MAX-65AX (497g, 1.73 HP) when flying .60-size warbirds, heavy scale models, or high-altitude fields.',
+      'Both engines use O.S. Japan’s Advanced Bimetallic Liner (ABL) and run cleanly on 10%-15% nitro glow fuel with an O.S. No. 8 plug.'
+    ],
+    faqs: [
+      {
+        q: 'Can I install the O.S. MAX-65AX on a .46 size trainer airplane?',
+        a: 'No, we strongly advise against it. At 497g (plus muffler), the 65AX adds over 120g to the nose and swings a 12-14 inch prop that can cause ground clearance issues and excessive wing loading on a .46 trainer.'
+      },
+      {
+        q: 'What is the difference between the O.S. MAX-65AX E-4050 and E-4010A variants?',
+        a: 'The core engine is identical; the E-4050 includes O.S.’s newer multi-chamber Power Box quiet silencer for noise-restricted flying clubs, while the E-4010A features a classic expansion chamber muffler.'
+      },
+      {
+        q: 'Which glow plug works best for both .46 AX II and .65AX in India?',
+        a: 'The genuine Japanese O.S. Glow Plug No. 8 (Medium-Hot) is the factory-recommended standard for both engines across 10% to 15% nitromethane fuel.'
+      }
+    ],
+    contentHtml: `
+      <div id="bench-verdict" class="pilot-briefing">
+        <div class="briefing-title">📋 TEST-BENCH VERDICT FROM NASHIK</div>
+        <p>Almost every week, pilots ask us whether they should buy the <a href="/product/eng-1" class="inline-blog-link">O.S. Max 0.46 AX II</a> or jump straight to the larger <a href="/product/eng-2" class="inline-blog-link">O.S. MAX-65AX</a> for "extra safety power."</p>
+        <p>From running dozens of both engines on our Nashik test stand, the answer is simple: over-engining a light trainer makes landings fast and twitchy, while under-engining a heavy .60 warbird leaves you struggling on hot afternoons. Here is how to pick the right one.</p>
+      </div>
+
+      <h2 id="spec-showdown">1. O.S. .46 AX II vs .65 AX Spec Comparison</h2>
+      <p>Both powerplants are manufactured by <a href="https://www.os-engines.co.jp/" target="_blank" rel="noopener noreferrer" class="inline-blog-link">O.S. Engines in Japan</a> using their signature ABL (Advanced Bimetallic Liner) cylinder technology, which eliminates heavy piston rings and delivers crisp transition.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Specification</th>
+            <th>O.S. Max 0.46 AX II</th>
+            <th>O.S. MAX-65AX (E-4050)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Displacement</strong></td>
+            <td>7.45 cc (0.455 cu in)</td>
+            <td>10.63 cc (0.649 cu in)</td>
+          </tr>
+          <tr>
+            <td><strong>Max Output</strong></td>
+            <td>1.65 HP @ 16,000 RPM</td>
+            <td>1.73 HP @ 16,000 RPM (Higher Torque)</td>
+          </tr>
+          <tr>
+            <td><strong>Bare Engine Weight</strong></td>
+            <td>378 g</td>
+            <td>497 g</td>
+          </tr>
+          <tr>
+            <td><strong>Recommended Props</strong></td>
+            <td>10.5x6, 11x6, 11x7, 12x4</td>
+            <td>12x6, 13x6, 13x7, 14x6</td>
+          </tr>
+          <tr>
+            <td><strong>Silencer Included</strong></td>
+            <td>E-3071 Quiet Silencer</td>
+            <td>E-4050 Power Box (or <a href="/product/eng-3" class="inline-blog-link">E-4010A</a>)</td>
+          </tr>
+          <tr>
+            <td><strong>Ideal Airframe Class</strong></td>
+            <td>.40–.46 Trainers &amp; Sport (1.5m–1.6m)</td>
+            <td>.60–.65 Scale Warbirds &amp; Aerobats (1.6m–1.8m)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="airframe-matching">2. Matching Engine to Airframe Size &amp; Weight</h2>
+      <h3>When to Pick the O.S. Max 0.46 AX II</h3>
+      <p>If your flying weight is between 2.2 kg and 2.8 kg—such as a <a href="/product/sea-4" class="inline-blog-link">Seagull Pilatus PC-9</a> or a classic high-wing trainer—the .46 AX II balances cleanly without adding tail lead.</p>
+      <p>An 11×6 propeller gives you effortless 45-degree climb-outs and gentle, predictable idle speeds on final approach.</p>
+
+      <h3>When to Pick the O.S. MAX-65AX</h3>
+      <p>If your ARF kit specifies a .60 two-stroke or .91 four-stroke (3.2 kg to 4.2 kg flying weight), the 65AX drops directly into standard .60 engine mount footprints while swinging 13-inch and 14-inch propellers with authority.</p>
+
+      <h2 id="heat-tuning">3. Tuning ABL Liners in Indian Summer Heat</h2>
+      <p>In cities like Nagpur, Pune, and Hyderabad where runway tarmac temperatures cross 40°C, lean tuning is the #1 killer of nitro sleeves. Always follow our <a href="/blog/how-to-break-in-nitro-engine" class="inline-blog-link">4-cycle rich break-in protocol</a> first.</p>
+      <p>After peaking your high-speed needle on the ground, back it out (richen) by <strong>250 to 300 RPM</strong> before launch so the engine stays cool in vertical climbs.</p>
+
+      <h2 id="aeo-faq">4. Frequently Asked Questions (Engine Selection)</h2>
+      <div class="aeo-faq-block">
+        <div class="aeo-faq-item">
+          <h4>Q: Can I install the O.S. MAX-65AX on a .46 size trainer airplane?</h4>
+          <p><strong>A:</strong> No. The 65AX is over 120g heavier and swings a 12-14 inch prop that can strike the ground on .46 landing gear and make the nose overly heavy.</p>
+        </div>
+        <div class="aeo-faq-item">
+          <h4>Q: Which glow plug works best for both .46 AX II and .65AX in India?</h4>
+          <p><strong>A:</strong> Use the genuine <a href="/product/acc-13" class="inline-blog-link">O.S. Glow Plug No. 8</a> with 10%-15% nitromethane fuel containing 18%-20% castor/synthetic oil.</p>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 'blog-15',
+    slug: 'dle-20cc-vs-dle-65cc-gas-engine-setup-guide-india',
+    title: 'DLE 20cc vs DLE 65cc Petrol Engine Setup: Propellers, CDI Battery, 30:1 Fuel Mix & Firewall Guide India',
+    excerpt: 'Everything Indian giant-scale pilots need to install, fuel, and tune DLE 20cc and DLE 65cc gasoline engines safely—including Indian 2T oil ratios, CDI voltage, and vibration proofing.',
+    date: 'Dec 12, 2026',
+    publishedAt: '2026-12-12T12:00:00Z',
+    author: 'Chief Flight Engineer K. Sharma',
+    authorRole: 'Master Engine Builder & FAI Pylon Specialist',
+    category: 'Engine Tuning',
+    readTime: '9 min read',
+    image: '/images/products/eng-5-1.jpg',
+    tags: ['DLE 20cc Gas Engine', 'DLE 65cc Gas Engine', 'Petrol RC Engine India', '30:1 Fuel Mix', 'CDI Ignition'],
+    relatedCategory: 'engine',
+    relatedProductId: 'eng-5',
+    toc: [
+      { id: 'petrol-shift', title: 'Why Indian Pilots Are Switching from Glow to Petrol' },
+      { id: 'dle-comparison', title: '1. DLE 20cc vs DLE 65cc: Specs & Airframe Fit' },
+      { id: 'fuel-cdi', title: '2. Indian Petrol 30:1 Fuel Mix & CDI Battery Rules' },
+      { id: 'firewall-prep', title: '3. Firewall Reinforcement & Loctite Checklist' },
+      { id: 'aeo-faq', title: '4. Frequently Asked Questions (Gas Engine Setup)' }
+    ],
+    keyTakeaways: [
+      'The DLE 20cc (820g, 2.5 HP) drops straight into .90–1.20 nitro airframes and cuts per-flight fuel cost by over 80%.',
+      'Always use 30:1 unleaded petrol + high-grade 2T synthetic oil (25:1 for the first 2-3 break-in tanks) in Indian climates.',
+      'Power the DLE microprocessor CDI unit with a dedicated 2S LiFe (6.6V) or 2S LiPo (7.4V) battery kept physically isolated from your Futaba receiver.'
+    ],
+    faqs: [
+      {
+        q: 'Can the DLE 20cc replace a 0.90 to 1.20 nitro glow engine?',
+        a: 'Yes! DLE engineered the 20cc beam mount spacing to match classic .90-1.20 glow mounts, making petrol conversions straightforward with massive fuel savings.'
+      },
+      {
+        q: 'What petrol and oil ratio should I use for DLE engines in India?',
+        a: 'Mix clean unleaded Indian pump petrol (91+ octane) with quality 2T synthetic oil at 25:1 for the first 2-3 break-in tanks, then switch to 30:1 for regular flying.'
+      },
+      {
+        q: 'Can I share one battery for both the Futaba receiver and the DLE CDI ignition?',
+        a: 'Never share a battery. High-voltage spark ignition can inject RF noise back through shared power leads; always run a separate battery and optical kill switch for the CDI.'
+      }
+    ],
+    contentHtml: `
+      <div id="petrol-shift" class="pilot-briefing">
+        <div class="briefing-title">📋 WORKSHOP BRIEFING: CUTTING FUEL COSTS BY 80% IN INDIA</div>
+        <p>With imported methanol nitro fuel getting pricier and harder to ship across Indian states, giant-scale flyers are moving rapidly to electronic-ignition petrol engines.</p>
+        <p>Whether you are converting a 1.20-size sport plane with the <a href="/product/eng-5" class="inline-blog-link">DLE 20cc Gas Engine</a> or powering an 88-inch 3D monster with the <a href="/product/eng-4" class="inline-blog-link">DLE 65cc Gas Engine</a>, proper fuel mixing and CDI wiring make the difference between one-flip starts and dead-stick landings.</p>
+      </div>
+
+      <h2 id="dle-comparison">1. DLE 20cc vs DLE 65cc: Specs &amp; Airframe Fit</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Parameter</th>
+            <th>DLE 20cc Gas Engine</th>
+            <th>DLE 65cc Gas Engine</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Output</strong></td>
+            <td>2.5 HP @ 9,000 RPM</td>
+            <td>8.5 HP @ 8,500 RPM</td>
+          </tr>
+          <tr>
+            <td><strong>Total Weight</strong></td>
+            <td>820 g (Rear Exhaust)</td>
+            <td>1,450 g (With Standoffs)</td>
+          </tr>
+          <tr>
+            <td><strong>Recommended Props</strong></td>
+            <td>14×10, 15×8, 16×6, 17×6</td>
+            <td>23×10, 24×8, 24×10</td>
+          </tr>
+          <tr>
+            <td><strong>Airframe Span</strong></td>
+            <td>65" – 73" (.90–1.20 Glow Equivalent)</td>
+            <td>85" – 122" (e.g. <a href="/product/sea-1" class="inline-blog-link">Seagull Decathlon 122"</a>)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="fuel-cdi">2. Indian Petrol 30:1 Fuel Mix &amp; CDI Battery Rules</h2>
+      <p>Always buy fresh unleaded petrol in a clean jerrycan—never mix petrol containing water condensation. During the first 2 to 3 tanks on the ground stand, mix at <strong>25:1</strong> (40 ml 2T synthetic oil per 1 liter petrol).</p>
+      <p>Once the piston ring seats cleanly, transition to <strong>30:1</strong> (33 ml oil per 1 liter petrol) for crisp throttle response and clean spark plugs.</p>
+
+      <h3>CDI Ignition Isolation</h3>
+      <p>DLE’s microprocessor CDI accepts <strong>4.8V to 8.4V</strong> directly. Keep the CDI module and spark plug boot at least 15 cm away from your <a href="/product/rad-3" class="inline-blog-link">Futaba R3008SB receiver</a> and use a separate 2S LiFe pack with an optical ignition kill switch.</p>
+
+      <h2 id="firewall-prep">3. Firewall Reinforcement &amp; Loctite Checklist</h2>
+      <p>Single-cylinder gas engines produce far stronger low-RPM torque pulses than glow engines. Before bolting a DLE 65cc onto aluminum standoffs, reinforce your firewall using our <a href="/blog/thick-balsa-wood-carving-and-formers-guide" class="inline-blog-link">balsa-ply composite sandwich method</a> and pin the firewall box with triangle stock.</p>
+      <p>Apply medium-strength blue threadlocker to every metal-to-metal standoff and muffler bolt, and inspect prop hub bolts every 5 flights.</p>
+
+      <h2 id="aeo-faq">4. Frequently Asked Questions (Gas Engine Setup)</h2>
+      <div class="aeo-faq-block">
+        <div class="aeo-faq-item">
+          <h4>Q: Can the DLE 20cc replace a 0.90 to 1.20 nitro glow engine?</h4>
+          <p><strong>A:</strong> Yes. Its beam-mount dimensions match classic .90–1.20 glow mounts, letting you upgrade existing airframes to low-cost petrol power.</p>
+        </div>
+        <div class="aeo-faq-item">
+          <h4>Q: What fuel mixture should I use for DLE engines in India?</h4>
+          <p><strong>A:</strong> Run 25:1 petrol-to-2T-oil for break-in (first 2-3 tanks), then 30:1 unleaded petrol with synthetic 2T oil for everyday flying.</p>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 'blog-16',
+    slug: 'genuine-os-glow-plug-no-8-and-propellers-guide-india',
+    title: 'Genuine O.S. Glow Plug No. 8 & RC Propellers Guide India: Avoiding Fakes, Lean Burnouts & Prop Strike Failures',
+    excerpt: 'How to spot counterfeit glow plugs in India, read filament diagnostics after a flameout, and match 2-blade & 3-blade propeller pitch to your nitro or petrol RC airplane.',
+    date: 'Dec 12, 2026',
+    publishedAt: '2026-12-12T13:00:00Z',
+    author: 'Flight Line Specialist V. Joshi',
+    authorRole: 'Field Maintenance & Pit Equipment Lead',
+    category: 'Field Operations',
+    readTime: '7 min read',
+    image: '/images/products/acc-13-1.jpg',
+    tags: ['O.S. Glow Plug No. 8', 'RC Propellers India', 'Nitro Engine Flameout', 'Glow Plug Diagnostics'],
+    relatedCategory: 'accessories',
+    relatedProductId: 'acc-13',
+    toc: [
+      { id: 'fake-plugs', title: 'The #1 Cause of Unexplained Flameouts at Indian Clubs' },
+      { id: 'filament-read', title: '1. Reading Your Glow Plug Filament Like a Mechanic' },
+      { id: 'prop-sizing', title: '2. Propeller Diameter vs Pitch: Speed vs Thrust' },
+      { id: 'pit-habits', title: '3. Prop Balancing & Field Safety Habits' },
+      { id: 'aeo-faq', title: '4. Frequently Asked Questions (Glow Plugs & Props)' }
+    ],
+    keyTakeaways: [
+      'Genuine Japanese O.S. Glow Plug No. 8 uses a platinum-alloy catalytic element that resists thermal shock far better than cheap clones.',
+      'A frosted, distorted, or melted coil indicates an overly lean high-speed needle or excessive nitro %—richen 2-3 clicks immediately.',
+      'Always balance new wooden and composite propellers before mounting; unbalanced props destroy crankshaft bearings and cause radio vibration.'
+    ],
+    faqs: [
+      {
+        q: 'Why does my glow plug coil burn out after only 2 flights?',
+        a: 'Repeated burnout is almost always caused by running the high-speed needle too lean, using an ignitor over 1.5V, or fitting a counterfeit plug with inferior filament alloy.'
+      },
+      {
+        q: 'What does propeller size 11x6 mean on an RC airplane?',
+        a: '11 is the propeller diameter in inches, and 6 is the theoretical forward pitch (inches traveled per revolution). Higher pitch gives higher top speed; larger diameter gives stronger climb thrust.'
+      },
+      {
+        q: 'Which engines use the O.S. Glow Plug No. 8?',
+        a: 'The O.S. No. 8 (1/4-32 UNEF thread) is the universal Medium-Hot plug for nearly all 2-stroke nitro engines from .15 to .91 size, including O.S. Max .46 AX II and .65AX.'
+      }
+    ],
+    contentHtml: `
+      <div id="fake-plugs" class="pilot-briefing">
+        <div class="briefing-title">📋 FIELD LINE REPORT: WHY ONE ₹889 PART SAVES A ₹30,000 AIRFRAME</div>
+        <p>Nothing ruins a Sunday morning drive to the flying field faster than an engine that refuses to hold idle—or worse, quits at 50 feet right after takeoff.</p>
+        <p>Nine times out of ten when pilots bring us a "bad engine" at our Nashik workshop, the engine is completely healthy. The real culprit is either a cheap counterfeit glow plug with a weak filament or an unbalanced propeller chewing up front bearing seals.</p>
+      </div>
+
+      <h2 id="filament-read">1. Reading Your Glow Plug Filament Like a Mechanic</h2>
+      <p>The <a href="/product/acc-13" class="inline-blog-link">O.S. Glow Plug No. 8</a> works via a catalytic chemical reaction between its platinum-alloy coil and methanol vapor. After unscrewing a plug, inspect the coil under sunlight:</p>
+      <ul>
+        <li><strong>Shiny &amp; Intact Coil:</strong> Ideal needle setting and healthy oil lubrication. Keep flying!</li>
+        <li><strong>Frosted / Grey &amp; Distorted Coil:</strong> Engine is running too lean or overheating. Open the high-speed needle 2–3 clicks immediately.</li>
+        <li><strong>Black Carbon / Wet Oil Fouling:</strong> Low-speed needle is too rich or wrong fuel oil ratio. Lean the low-speed screw in 1/8-turn increments.</li>
+      </ul>
+
+      <div class="pilot-callout warning">
+        <span class="callout-icon">⚠️</span>
+        <div class="callout-body">
+          <strong>Never Use a 2V Lead-Acid Battery Directly:</strong> Standard glow plugs are rated for <strong>1.2V to 1.5V</strong>. Applying higher voltage without a regulated driver instantly snaps the platinum element before your starter even spins the prop.
+        </div>
+      </div>
+
+      <h2 id="prop-sizing">2. Propeller Diameter vs Pitch: Speed vs Thrust</h2>
+      <p>Think of propeller pitch like gears on a bicycle. Lower pitch (e.g., 12×4 or 11×5) acts like a low gear—massive vertical pull and slow, forgiving landing approaches for trainers and 3D planes.</p>
+      <p>Higher pitch (e.g., 10×7 or 11×7) acts like a high gear—faster cruise speed for sleek scale airframes like the <a href="/product/sea-4" class="inline-blog-link">Seagull Pilatus PC-9</a>.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Engine Class</th>
+            <th>Sport / Trainer Prop</th>
+            <th>3D / High-Thrust Prop</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>.46 Nitro (<a href="/product/eng-1" class="inline-blog-link">O.S. .46 AX II</a>)</strong></td>
+            <td>10.5×6 or 11×6</td>
+            <td>12×4</td>
+          </tr>
+          <tr>
+            <td><strong>.65 Nitro (<a href="/product/eng-2" class="inline-blog-link">O.S. MAX-65AX</a>)</strong></td>
+            <td>12×6 or 13×6</td>
+            <td>14×6</td>
+          </tr>
+          <tr>
+            <td><strong>20cc Petrol (<a href="/product/eng-5" class="inline-blog-link">DLE 20cc</a>)</strong></td>
+            <td>14×10 or 15×8</td>
+            <td>16×6 or 17×6</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="pit-habits">3. Prop Balancing &amp; Field Safety Habits</h2>
+      <p>Before bolting any new propeller onto your hub, check it on a magnetic balancer. Even a 0.5-gram blade imbalance at 14,000 RPM creates violent vibration that foams fuel inside your tank and loosens servo linkages.</p>
+      <p>For complete pit readiness, pair your spare plugs and props with our <a href="/blog/rc-flight-line-pit-box-essentials" class="inline-blog-link">Flight Line Pit Box Checklist</a> and follow <a href="https://www.dgca.gov.in/" target="_blank" rel="noopener noreferrer" class="inline-blog-link">DGCA India</a> safety clearance guidelines at every flying field.</p>
+
+      <h2 id="aeo-faq">4. Frequently Asked Questions (Glow Plugs &amp; Props)</h2>
+      <div class="aeo-faq-block">
+        <div class="aeo-faq-item">
+          <h4>Q: Why does my glow plug coil burn out after only 2 flights?</h4>
+          <p><strong>A:</strong> Burnouts happen when the high-speed needle is too lean, the glow driver voltage exceeds 1.5V, or a non-genuine plug with weak alloy is used.</p>
+        </div>
+        <div class="aeo-faq-item">
+          <h4>Q: Which engines use the O.S. Glow Plug No. 8?</h4>
+          <p><strong>A:</strong> Almost all 2-stroke nitro glow engines from .15 to .91 displacement—including the O.S. Max .46 AX II and .65AX—use the standard O.S. No. 8 plug.</p>
         </div>
       </div>
     `

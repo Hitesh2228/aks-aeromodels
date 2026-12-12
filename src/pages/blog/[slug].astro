@@ -115,7 +115,19 @@ const articleSchema = {
           "item": `https://www.skynodesuav.in/blog/${post.slug}`
         }
       ]
-    }
+    },
+    ...(post.faqs && post.faqs.length > 0 ? [{
+      "@type": "FAQPage",
+      "@id": `https://www.skynodesuav.in/blog/${post.slug}#faq`,
+      "mainEntity": post.faqs.map(f => ({
+        "@type": "Question",
+        "name": f.q,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": f.a
+        }
+      }))
+    }] : [])
   ]
 };
 
