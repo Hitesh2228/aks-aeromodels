@@ -50,13 +50,66 @@ export async function createShopifyAdminOrder(data: CreateOrderPayload) {
     const firstName = nameParts[0] || 'Valued';
     const lastName = nameParts.slice(1).join(' ') || 'Pilot';
 
-    // Format Line Items
+    // Format Line Items & resolve real Shopify variant_id so inventory decrements automatically
+    const needsVariantLookup = (data.items || []).some(item => {
+      const cleaned = String(item.product?.variantId || '').replace(/[^0-9]/g, '');
+      return !cleaned;
+    });
+
+    let shopifyCatalog: any[] = [];
+    if (needsVariantLookup) {
+      try {
+        const catRes = await fetch(
+          `https://${SHOPIFY_DOMAIN}/admin/api/${SHOPIFY_API_VERSION}/products.json?limit=250&fields=id,title,handle,variants`,
+          {
+            headers: {
+              'X-Shopify-Access-Token': SHOPIFY_ADMIN_TOKEN,
+              'Content-Type': 'application/json'
+            }
+          }
+        );
+        if (catRes.ok) {
+          const catData = await catRes.json();
+          shopifyCatalog = Array.isArray(catData.products) ? catData.products : [];
+        }
+      } catch (lookupErr) {
+        console.warn('[Shopify Order Variant Lookup Warning]', lookupErr);
+      }
+    }
+
     const lineItems = (data.items || []).map(item => {
       const p = item.product || ({} as any);
       let variantIdNum: number | undefined = undefined;
+      let resolvedSku = p.sku || p.id || '';
+
       if (p.variantId) {
         const cleaned = String(p.variantId).replace(/[^0-9]/g, '');
         if (cleaned) variantIdNum = parseInt(cleaned, 10);
+      }
+
+      if (!variantIdNum && shopifyCatalog.length > 0) {
+        const targetId = String(p.id || '').trim().toLowerCase();
+        const targetSku = String(p.sku || '').trim().toLowerCase();
+        const targetName = String(p.name || '').trim().toLowerCase();
+
+        const matchedProd = shopifyCatalog.find(sp => {
+          const spHandle = String(sp.handle || '').trim().toLowerCase();
+          const spTitle = String(sp.title || '').trim().toLowerCase();
+          const v0 = sp.variants?.[0];
+          const vSku = String(v0?.sku || '').trim().toLowerCase();
+          return (
+            (targetSku && vSku === targetSku) ||
+            (targetId && vSku === targetId) ||
+            (targetId && spHandle === targetId) ||
+            (targetName && spTitle === targetName)
+          );
+        });
+
+        const matchedVariant = matchedProd?.variants?.[0];
+        if (matchedVariant?.id) {
+          variantIdNum = Number(matchedVariant.id);
+          if (matchedVariant.sku) resolvedSku = matchedVariant.sku;
+        }
       }
 
       const itemObj: any = {
@@ -68,8 +121,8 @@ export async function createShopifyAdminOrder(data: CreateOrderPayload) {
       if (variantIdNum && !isNaN(variantIdNum)) {
         itemObj.variant_id = variantIdNum;
       }
-      if (p.sku) {
-        itemObj.sku = p.sku;
+      if (resolvedSku) {
+        itemObj.sku = resolvedSku;
       }
 
       return itemObj;
@@ -119,6 +172,7 @@ export async function createShopifyAdminOrder(data: CreateOrderPayload) {
         phone: cleanPhone || undefined,
         currency: 'INR',
         financial_status: isPaid ? 'paid' : 'pending',
+        inventory_behaviour: 'decrement_obeying_policy',
         payment_gateway_names: [isPaid ? 'Razorpay (Way Point)' : 'Cash on Delivery (COD)'],
         tags: tagsArr.join(', '),
         note_attributes: noteAttrs,
