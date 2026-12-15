@@ -1250,6 +1250,8 @@ const halfTax = Math.round((gstTax / 2) * 100) / 100;
   </style>
 
   <script>
+    import { resolveGstJurisdiction } from '../lib/gstJurisdiction';
+
     // Bulletproof Indian Currency Formatter (Fixed 2 decimals: ₹6,405.93, ₹7,559.00)
     function formatINR(val: number): string {
       if (isNaN(val)) return '₹0.00';
@@ -1277,72 +1279,6 @@ const halfTax = Math.round((gstTax / 2) * 100) / 100;
       const rounded = Math.round(num);
       if (rounded === 0) return 'Zero Rupees Only';
       return inWords(rounded).trim().replace(/\s+/g, ' ') + ' Rupees Only';
-    }
-
-    // Statutory Indian Postal Circle to State & GST Jurisdiction Resolver
-    function getStateFromPincode(pincode: string): { state: string; isMaharashtra: boolean } {
-      const clean = (pincode || '').replace(/\D/g, '');
-      if (clean.length < 2) return { state: 'Maharashtra', isMaharashtra: true };
-      const p2 = parseInt(clean.substring(0, 2), 10);
-      const p3 = clean.substring(0, 3);
-
-      if (p3 === '403') return { state: 'Goa', isMaharashtra: false };
-      if (p2 >= 40 && p2 <= 44) return { state: 'Maharashtra', isMaharashtra: true };
-      
-      if (p2 === 11) return { state: 'Delhi', isMaharashtra: false };
-      if (p2 === 12 || p2 === 13) return { state: 'Haryana', isMaharashtra: false };
-      if (p2 >= 14 && p2 <= 16) return { state: 'Punjab', isMaharashtra: false };
-      if (p2 === 17) return { state: 'Himachal Pradesh', isMaharashtra: false };
-      if (p2 === 18 || p2 === 19) return { state: 'Jammu & Kashmir', isMaharashtra: false };
-      if (p2 >= 20 && p2 <= 28) return { state: 'Uttar Pradesh', isMaharashtra: false };
-      if (p2 >= 30 && p2 <= 34) return { state: 'Rajasthan', isMaharashtra: false };
-      if (p2 >= 36 && p2 <= 39) return { state: 'Gujarat', isMaharashtra: false };
-      if (p2 >= 45 && p2 <= 48) return { state: 'Madhya Pradesh', isMaharashtra: false };
-      if (p2 === 49) return { state: 'Chhattisgarh', isMaharashtra: false };
-      if (p2 >= 50 && p2 <= 53) return { state: 'Telangana', isMaharashtra: false };
-      if (p2 >= 56 && p2 <= 59) return { state: 'Karnataka', isMaharashtra: false };
-      if (p2 >= 60 && p2 <= 64) return { state: 'Tamil Nadu', isMaharashtra: false };
-      if (p2 >= 67 && p2 <= 69) return { state: 'Kerala', isMaharashtra: false };
-      if (p2 >= 70 && p2 <= 74) return { state: 'West Bengal', isMaharashtra: false };
-      if (p2 >= 75 && p2 <= 77) return { state: 'Odisha', isMaharashtra: false };
-      if (p2 >= 78 && p2 <= 79) return { state: 'Assam', isMaharashtra: false };
-      if (p2 >= 80 && p2 <= 85) return { state: 'Bihar', isMaharashtra: false };
-      
-      return { state: 'Other', isMaharashtra: false };
-    }
-
-    function resolveGstJurisdiction(pincode: string, stateName: string, gstin?: string): {
-      isMaharashtra: boolean;
-      isInterState: boolean;
-      state: string;
-      placeOfSupply: string;
-      supplyType: string;
-    } {
-      const pinRes = getStateFromPincode(pincode);
-      const cleanState = (stateName || '').trim();
-      const cleanGstin = (gstin || '').trim().toUpperCase();
-
-      // 1. If Delivery PIN is in Maharashtra (40-44 except 403) OR State is Maharashtra -> 100% Maharashtra (Intra-State)
-      let isMH = pinRes.isMaharashtra || cleanState.toLowerCase().includes('maharashtra');
-
-      // 2. If neither PIN nor State is specified, but GSTIN starts with 27 -> Maharashtra
-      if (!isMH && cleanGstin.length >= 2 && cleanGstin.startsWith('27')) {
-        isMH = true;
-      }
-
-      const isInterState = !isMH;
-      let resolvedState = isMH ? 'Maharashtra' : (cleanState && !cleanState.toLowerCase().includes('maharashtra') ? cleanState : (pinRes.state !== 'Other' ? pinRes.state : 'Outside Maharashtra'));
-
-      const placeOfSupply = isMH ? 'Maharashtra (27)' : `${resolvedState} (Inter-State)`;
-      const supplyType = isMH ? 'Intra-State (CGST 9% + SGST 9%)' : 'Inter-State (IGST 18% Only)';
-
-      return {
-        isMaharashtra: isMH,
-        isInterState,
-        state: resolvedState,
-        placeOfSupply,
-        supplyType
-      };
     }
 
     async function hydrateInvoiceData() {
