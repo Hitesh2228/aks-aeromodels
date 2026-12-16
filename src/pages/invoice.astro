@@ -1463,11 +1463,12 @@ const halfTax = Math.round((gstTax / 2) * 100) / 100;
             const lineBase = Math.round((lineTotal / (1 + gstRate / 100)) * 100) / 100;
             const lineTax = Math.round((lineTotal - lineBase) * 100) / 100;
 
-            if (!hsnMap[hsnCode]) {
-              hsnMap[hsnCode] = { hsn: hsnCode, taxable: 0, gstRate, taxAmt: 0 };
+            const hsnKey = `${hsnCode}__${gstRate}`;
+            if (!hsnMap[hsnKey]) {
+              hsnMap[hsnKey] = { hsn: hsnCode, taxable: 0, gstRate, taxAmt: 0 };
             }
-            hsnMap[hsnCode].taxable += lineBase;
-            hsnMap[hsnCode].taxAmt += lineTax;
+            hsnMap[hsnKey].taxable += lineBase;
+            hsnMap[hsnKey].taxAmt += lineTax;
 
             return `
               <tr>
@@ -1528,21 +1529,26 @@ const halfTax = Math.round((gstTax / 2) * 100) / 100;
           }).join('');
         }
 
-        // Totals Calculation & Display (Exact Fractional Alignment with Itemized & HSN Tables)
+        // Totals Calculation & Display (Exact Fractional Alignment with Itemized & HSN Tables + Discount Adjustment)
         const sumTaxable = Object.values(hsnMap).reduce((acc, h) => acc + h.taxable, 0);
         const sumTax = Object.values(hsnMap).reduce((acc, h) => acc + h.taxAmt, 0);
+        const rawItemsSum = Math.round((sumTaxable + sumTax) * 100) / 100;
+
+        const finalTotal = order.total 
+          ? Number(order.total) 
+          : Math.round((sumTaxable + sumTax) * 100) / 100;
+
+        const discountRatio = (rawItemsSum > 0 && finalTotal > 0 && finalTotal < rawItemsSum)
+          ? (finalTotal / rawItemsSum)
+          : 1;
 
         const taxableSubtotal = sumTaxable > 0 
-          ? Math.round(sumTaxable * 100) / 100 
+          ? Math.round((sumTaxable * discountRatio) * 100) / 100 
           : (order.total ? Math.round((order.total / 1.18) * 100) / 100 : baseVal);
 
         const finalTax = sumTax > 0 
-          ? Math.round(sumTax * 100) / 100 
+          ? Math.round((finalTotal - taxableSubtotal) * 100) / 100
           : (order.total ? Math.round((order.total - taxableSubtotal) * 100) / 100 : gstTax);
-
-        const finalTotal = order.total 
-          ? order.total 
-          : Math.round((taxableSubtotal + finalTax) * 100) / 100;
 
         const subtotalEl = document.getElementById('inv-subtotal-val');
         const gstEl = document.getElementById('inv-gst-val');

@@ -158,7 +158,11 @@ export async function createShopifyAdminOrder(data: CreateOrderPayload) {
       { name: 'CustomerEmail', value: cleanEmail },
       { name: 'CustomerPhone', value: cleanDigits },
       { name: 'CustomerName', value: data.customer.name || 'Valued Pilot' },
-      { name: 'PaymentMethod', value: data.paymentMethod || (isPaid ? 'PAID (ONLINE)' : 'CASH ON DELIVERY (COD)') }
+      { name: 'PaymentMethod', value: data.paymentMethod || (isPaid ? 'PAID (ONLINE)' : 'CASH ON DELIVERY (COD)') },
+      { name: 'ShippingAddress', value: data.customer.address || '' },
+      { name: 'ShippingCity', value: data.customer.city || '' },
+      { name: 'ShippingState', value: data.customer.state || '' },
+      { name: 'ShippingPincode', value: data.customer.pincode || '' }
     ];
     if (isB2B) {
       if (data.customer.companyName) noteAttrs.push({ name: 'CompanyName', value: data.customer.companyName });

@@ -29,7 +29,8 @@ async function runQASuite() {
     schemaAndSeo: { passed: 0, failed: 0, details: [] },
     businessRules: { passed: 0, failed: 0, details: [] },
     imagesCdn: { passed: 0, failed: 0, details: [] },
-    llmsGrounding: { passed: 0, failed: 0, details: [] }
+    llmsGrounding: { passed: 0, failed: 0, details: [] },
+    billingGst: { passed: 0, failed: 0, details: [] }
   };
 
   // -------------------------------------------------------------
@@ -355,6 +356,36 @@ async function runQASuite() {
   }
 
   // -------------------------------------------------------------
+  // TEST 7: BILLING & GST JURISDICTION INTEGRITY
+  // -------------------------------------------------------------
+  console.log(`\n[TEST 7] Testing Billing, B2B GSTIN & IGST vs CGST/SGST Integrity...`);
+  try {
+    const ordRes = await fetchWithTimeout(`${BASE_URL}/api/admin/orders?id=19079552401684`);
+    const ordData = await ordRes.json();
+    const o = ordData.order;
+    if (ordRes.status === 200 && o && o.isB2B && o.customer?.gstin === '33AAECI1667A2Z1' && o.shippingAddress?.province === 'Tamil Nadu') {
+      results.billingGst.passed++;
+      console.log(`  ✓ Order #SKY-INV-2026-4552 B2B GSTIN (33AAECI1667A2Z1) & Tamil Nadu state intact.`);
+    } else {
+      results.billingGst.failed++;
+      console.error(`  ✕ Order B2B GST metadata check failed.`);
+    }
+
+    const invRes = await fetchWithTimeout(`${BASE_URL}/invoice?orderId=19079552401684&from=admin`);
+    const invHtml = await invRes.text();
+    if (invRes.status === 200 && invHtml.includes('27ERZPS3567Q2Z5') && invHtml.includes('hsn-summary-tbody')) {
+      results.billingGst.passed++;
+      console.log(`  ✓ Invoice page 200 OK with Seller GSTIN & HSN summary table.`);
+    } else {
+      results.billingGst.failed++;
+      console.error(`  ✕ Invoice page check failed.`);
+    }
+  } catch (err) {
+    results.billingGst.failed++;
+    console.error(`  ✕ Billing GST test error:`, err.message);
+  }
+
+  // -------------------------------------------------------------
   // FINAL SCORE & SUMMARY
   // -------------------------------------------------------------
   console.log(`\n============================================================`);
@@ -366,6 +397,7 @@ async function runQASuite() {
   console.log(`4. Checkout Business Rules:   ${results.businessRules.passed}/${results.businessRules.passed + results.businessRules.failed} Passed`);
   console.log(`5. CDN Image Integrity:       ${results.imagesCdn.passed}/${results.imagesCdn.passed + results.imagesCdn.failed} Passed`);
   console.log(`6. LLMs / AI Grounding:       ${results.llmsGrounding.passed}/${results.llmsGrounding.passed + results.llmsGrounding.failed} Passed`);
+  console.log(`7. Billing & GST Integrity:   ${results.billingGst.passed}/${results.billingGst.passed + results.billingGst.failed} Passed`);
   console.log(`============================================================\n`);
 
   fs.writeFileSync(path.join(__dirname, 'qa-results.json'), JSON.stringify(results, null, 2));

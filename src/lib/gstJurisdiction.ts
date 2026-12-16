@@ -117,7 +117,7 @@ export function resolveGstJurisdiction(
   const placeOfSupply = isMH
     ? 'Maharashtra (27)'
     : `${resolvedState}${gstinCode && gstinCode !== '27' ? ` (${gstinCode})` : ''} (Inter-State)`;
-  const supplyType = isMH ? 'Intra-State (CGST 9% + SGST 9%)' : 'Inter-State (IGST 18% Only)';
+  const supplyType = isMH ? 'Intra-State (CGST + SGST)' : 'Inter-State (IGST Only)';
 
   return {
     isMaharashtra: isMH,

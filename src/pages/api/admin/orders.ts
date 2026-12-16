@@ -73,7 +73,11 @@ function parseOrderMeta(order: any) {
     b2bInfo,
     companyName,
     gstin,
-    paymentId
+    paymentId,
+    shippingAddressAttr: getAttr('ShippingAddress'),
+    shippingCityAttr: getAttr('ShippingCity'),
+    shippingStateAttr: getAttr('ShippingState'),
+    shippingPincodeAttr: getAttr('ShippingPincode')
   };
 }
 
@@ -148,10 +152,10 @@ function mapShopifyOrder(o: any) {
     b2bInfo: meta.b2bInfo,
     shippingAddress: {
       name: addrSrc.name || meta.customerName,
-      address1: addrSrc.address1 || '',
-      city: addrSrc.city || '',
-      province: addrSrc.province || '',
-      zip: addrSrc.zip || '',
+      address1: addrSrc.address1 || meta.shippingAddressAttr || '',
+      city: addrSrc.city || meta.shippingCityAttr || '',
+      province: addrSrc.province || meta.shippingStateAttr || '',
+      zip: addrSrc.zip || meta.shippingPincodeAttr || '',
       country: addrSrc.country || 'India',
       phone: addrSrc.phone || meta.phone
     },
