@@ -21,15 +21,17 @@ const accessories = products.filter(p => p.category === 'accessories');
 
 const corePages = [
   { name: 'Home Page', url: '/', desc: 'Official Storefront & Featured Releases' },
-  { name: 'Shop All Catalog', url: '/shop', desc: 'Browse Full 45+ Hardware Inventory' },
-  { name: 'RC Flight Academy Blog', url: '/blog', desc: '12 Technical Engineering Masterclasses' },
+  { name: 'Shop All Catalog', url: '/shop', desc: `Browse Full ${products.length} Hardware Inventory` },
+  { name: 'RC Flight Academy Blog', url: '/blog', desc: `${blogs.length} Technical Engineering Masterclasses` },
   { name: 'Flight Simulator Experience', url: '/flight-simulator', desc: 'RealFlight Evolution & InterLink DX USB' },
-  { name: 'About SKYNODES UAV', url: '/about', desc: 'Aviation Heritage & Mission' },
+  { name: 'About SKYNODES UAV', url: '/about', desc: 'Aviation Heritage & WAY POINT Legal Entity' },
   { name: 'Pilot Help Center & FAQs', url: '/faq', desc: 'Comprehensive Engine Tuning, Balsa & Shipping Answers' },
   { name: 'Contact & Support', url: '/contact', desc: 'Direct WhatsApp Helpline & Desk' },
   { name: 'Pilot Profile & Orders', url: '/profile', desc: 'User Account & Order Tracking' },
-  { name: 'Pricing & Refund Policy', url: '/pricing-policy', desc: 'GST Invoices, Shipping & Return Terms' },
-  { name: 'Privacy Policy', url: '/privacy', desc: 'Data Protection & Security' },
+  { name: 'Shipping & Delivery Policy', url: '/shipping-policy', desc: '24h Dispatch & Triple-Layer Armor Packing' },
+  { name: 'Refund & Replacement Policy', url: '/refund-policy', desc: '48-Hour Transit Damage Replacement' },
+  { name: 'Pricing & GST Policy', url: '/pricing-policy', desc: 'GST Invoices & Commercial Billing' },
+  { name: 'Privacy Policy', url: '/privacy', desc: 'DPDP Data Protection & Security' },
   { name: 'Terms of Service', url: '/terms', desc: 'Customer & Commercial Agreement' },
 ];
 
