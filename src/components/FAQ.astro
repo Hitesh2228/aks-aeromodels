@@ -55,7 +55,9 @@ const FAQS = [
               <span class="faq-circle-arrow" aria-hidden="true">↗</span>
             </button>
             <div class="faq-answer-panel">
-              <p class="faq-answer-text">{faq.a}</p>
+              <div class="faq-answer-inner">
+                <p class="faq-answer-text">{faq.a}</p>
+              </div>
             </div>
           </div>
         ))}
@@ -228,30 +230,32 @@ const FAQS = [
   }
 
   .faq-answer-panel {
-    max-height: 0;
-    overflow: hidden;
+    display: grid;
+    grid-template-rows: 0fr;
     opacity: 0;
-    transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease, padding 0.35s ease;
+    transition: grid-template-rows 0.24s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.2s ease;
+  }
+  .faq-answer-inner {
+    overflow: hidden;
     padding: 0 1.45rem;
   }
   .faq-item.is-open .faq-answer-panel {
-    max-height: 350px;
+    grid-template-rows: 1fr;
     opacity: 1;
-    padding: 0 1.45rem 1.35rem;
   }
   .faq-answer-text {
     font-size: 0.88rem;
     color: #475569;
     line-height: 1.65;
     border-top: 1px solid #f1f5f9;
-    padding-top: 0.9rem;
+    padding: 0.9rem 0 1.35rem;
     margin: 0;
   }
 
   @media (max-width: 900px) {
     .faq-split-layout {
       grid-template-columns: 1fr;
-      gap: 2.25rem;
+      gap: 1.75rem;
     }
     .faq-left-sticky {
       position: static;
@@ -259,19 +263,51 @@ const FAQS = [
   }
   @media (max-width: 768px) {
     .modern-faq-section {
-      padding: 3rem 0 3.5rem;
+      padding: 2.75rem 0 3rem;
+    }
+    .faq-split-title {
+      font-size: 1.45rem;
+      margin-bottom: 0.65rem;
+    }
+    .faq-split-sub {
+      font-size: 0.84rem;
+      margin-bottom: 1.15rem;
+    }
+    .faq-cta-stack {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+    }
+    .faq-btn-primary,
+    .faq-btn-secondary {
+      justify-content: center;
+      padding: 0.7rem 0.65rem;
+      font-size: 0.74rem;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .faq-accordion-container {
+      gap: 0.65rem;
     }
     .faq-question-btn {
-      padding: 1.05rem 1.15rem;
+      padding: 0.95rem 1rem;
+      gap: 0.75rem;
     }
     .faq-question-text {
-      font-size: 0.86rem;
+      font-size: 0.84rem;
+      line-height: 1.4;
     }
-    .faq-answer-panel {
-      padding: 0 1.15rem;
+    .faq-circle-arrow {
+      width: 30px;
+      height: 30px;
+      font-size: 0.85rem;
     }
-    .faq-item.is-open .faq-answer-panel {
-      padding: 0 1.15rem 1.1rem;
+    .faq-answer-inner {
+      padding: 0 1rem;
+    }
+    .faq-answer-text {
+      font-size: 0.82rem;
+      padding: 0.75rem 0 1rem;
     }
   }
 </style>
@@ -281,8 +317,10 @@ const FAQS = [
     const faqItems = document.querySelectorAll('.faq-item');
 
     faqItems.forEach(item => {
-      const btn = item.querySelector('.faq-question-btn');
-      btn?.addEventListener('click', () => {
+      const btn = item.querySelector('.faq-question-btn') as HTMLButtonElement | null;
+      if (!btn || btn.dataset.faqBound === 'true') return;
+      btn.dataset.faqBound = 'true';
+      btn.addEventListener('click', () => {
         const isOpen = item.classList.contains('is-open');
 
         faqItems.forEach(i => {

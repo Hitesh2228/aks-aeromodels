@@ -122,79 +122,65 @@ const NOTES = [
     text-align: center;
   }
 
-  /* Mobile View - Balanced 4-Item Centered Symmetrical Grid */
+  /* Mobile View - Balanced 2-Column Pill Cards (3x2 Symmetrical) */
   @media (max-width: 768px) {
     .bellavita-notes-section {
-      padding: 2.25rem 0;
+      padding: 2.5rem 0;
     }
     .bellavita-title {
-      font-size: 1.15rem;
-      letter-spacing: 0.08em;
-      margin-bottom: 1.5rem;
+      font-size: 1.25rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 0;
       text-align: center;
     }
 
     .notes-icons-grid {
       display: grid !important;
-      grid-template-columns: repeat(4, 1fr) !important;
-      gap: 0.5rem !important;
+      grid-template-columns: repeat(2, 1fr) !important;
+      gap: 0.65rem !important;
       padding: 0 !important;
       margin: 0 auto !important;
       width: 100% !important;
       max-width: 100% !important;
-      justify-content: center !important;
-      align-items: flex-start !important;
-      overflow-x: visible !important;
     }
 
     .note-item {
       display: flex !important;
-      flex-direction: column !important;
+      flex-direction: row !important;
       align-items: center !important;
       justify-content: flex-start !important;
-      text-align: center !important;
+      text-align: left !important;
       width: 100% !important;
-      max-width: 100% !important;
       min-width: 0 !important;
-      gap: 0.45rem !important;
+      gap: 0.65rem !important;
+      background: #ffffff !important;
+      border: 1px solid #e6e0d5 !important;
+      border-radius: 14px !important;
+      padding: 0.65rem 0.75rem !important;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03) !important;
     }
 
     .note-circle {
-      width: 56px !important;
-      height: 56px !important;
-      margin: 0 auto !important;
-    }
-    .note-circle svg {
-      width: 22px !important;
-      height: 22px !important;
-    }
-
-    .note-label {
-      font-size: 0.65rem !important;
-      font-weight: 700 !important;
-      letter-spacing: 0.02em !important;
-      text-align: center !important;
-      white-space: normal !important;
-      line-height: 1.2 !important;
-      word-break: normal !important;
-      color: #1a1a1a !important;
-    }
-  }
-
-  @media (max-width: 380px) {
-    .notes-icons-grid {
-      gap: 0.25rem !important;
-    }
-    .note-circle {
-      width: 48px !important;
-      height: 48px !important;
+      width: 40px !important;
+      height: 40px !important;
+      margin: 0 !important;
+      flex-shrink: 0 !important;
+      background: #f7f6f2 !important;
     }
     .note-circle svg {
       width: 18px !important;
       height: 18px !important;
     }
+
     .note-label {
-      font-size: 0.58rem !important;
+      font-size: 0.7rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.02em !important;
+      text-align: left !important;
+      white-space: normal !important;
+      line-height: 1.25 !important;
+      word-break: normal !important;
+      color: #111111 !important;
     }
   }
 </style>
