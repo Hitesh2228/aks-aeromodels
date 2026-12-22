@@ -2,7 +2,8 @@
 import LoginModal from './LoginModal.astro';
 import { getStoreNavigation } from '../lib/shopifyAdmin';
 
-const navItems = await getStoreNavigation();
+const rawNavItems = await getStoreNavigation();
+const navItems = rawNavItems.filter(n => !String(n.href || '').includes('category=toy') && String(n.label || '').toUpperCase() !== 'TOY');
 ---
 
 <!-- Announcement Bar (Bellavita Top Strip) -->
@@ -1079,8 +1080,9 @@ const navItems = await getStoreNavigation();
 
       if (!stripEl) return;
 
-      // Default fallback target
-      let targetTime = Date.now() + (2 * 24 * 3600 + 14 * 3600 + 35 * 60 + 19) * 1000;
+      // Keep Buzz Offer strip hidden unless explicitly enabled with a future end date
+      stripEl.style.display = 'none';
+      let targetTime = 0;
 
       try {
         const res = await fetch('/api/announcement');
@@ -1088,23 +1090,24 @@ const navItems = await getStoreNavigation();
           const data = await res.json();
           if (data && data.announcement) {
             const ann = data.announcement;
-            if (ann.enabled === false) {
+            const parsedDate = ann.endDate ? new Date(ann.endDate).getTime() : 0;
+            if (ann.enabled === true && !isNaN(parsedDate) && parsedDate > Date.now()) {
+              stripEl.style.display = '';
+              if (highlightEl && ann.highlightText) highlightEl.textContent = ann.highlightText;
+              if (textEl && ann.text) textEl.textContent = ' — ' + ann.text;
+              targetTime = parsedDate;
+            } else {
               stripEl.style.display = 'none';
               return;
             }
-            stripEl.style.display = '';
-            if (highlightEl && ann.highlightText) highlightEl.textContent = ann.highlightText;
-            if (textEl && ann.text) textEl.textContent = ' — ' + ann.text;
-            if (ann.endDate) {
-              const parsedDate = new Date(ann.endDate).getTime();
-              if (!isNaN(parsedDate)) {
-                targetTime = parsedDate;
-              }
-            }
+          } else {
+            return;
           }
+        } else {
+          return;
         }
       } catch (err) {
-        console.warn('[Header] Using local announcement defaults:', err);
+        return;
       }
 
       function updateTimerDisplay() {

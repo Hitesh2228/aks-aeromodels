@@ -90,8 +90,7 @@ export async function fetchLiveShopifyProducts(): Promise<LiveProduct[] | null> 
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'X-Shopify-Storefront-Access-Token': SHOPIFY_TOKEN,
-        'Cache-Control': 'no-cache, no-store, must-revalidate'
+        'X-Shopify-Storefront-Access-Token': SHOPIFY_TOKEN
       },
       cache: 'no-store',
       body: JSON.stringify({ query })

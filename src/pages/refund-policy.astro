@@ -1,0 +1,61 @@
+---
+import Header from '../components/Header.astro';
+import CartDrawer from '../components/CartDrawer.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+import GoogleTagManagerHead from '../components/GoogleTagManagerHead.astro';
+import GoogleTagManagerBody from '../components/GoogleTagManagerBody.astro';
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <GoogleTagManagerHead />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Refund &amp; Replacement Policy | SKYNODES UAV</title>
+  <meta name="description" content="100% free replacement for transit-damaged RC engines, balsa wood, and ARF kits with 48-hour unboxing video claim." />
+</head>
+<body class="bellavita-page-body">
+  <GoogleTagManagerBody />
+  <Header />
+  <main class="container page-padding reveal-on-scroll">
+    <div class="policy-box">
+      <div class="policy-header-wrap">
+        <span class="policy-tag">BUYER PROTECTION &amp; WARRANTY</span>
+        <h1 class="policy-title">REFUND &amp; REPLACEMENT POLICY</h1>
+        <p class="updated">Updated December 2026 • Operated by WAY POINT (SKYNODES UAV)</p>
+      </div>
+
+      <section class="policy-section">
+        <h2 class="policy-heading">1. Free Replacement for Transit Damage (48-Hour Claim)</h2>
+        <p>If any balsa wood sheet, ARF airframe, engine, or accessory arrives physically damaged or with missing parts, share a continuous 360-degree unboxing video and clear photos within <strong>48 hours of delivery</strong> on WhatsApp (+91-7722009120) or email (support@skynodesuav.in). We will dispatch a free replacement at zero extra shipping cost.</p>
+      </section>
+
+      <section class="policy-section">
+        <h2 class="policy-heading">2. Pre-Dispatch Cancellations &amp; Refunds</h2>
+        <p>Orders cancelled prior to courier dispatch qualify for a 100% refund, processed within 5–7 business days to your original Razorpay payment method (UPI, Card, or NetBanking).</p>
+      </section>
+
+      <section class="policy-section">
+        <h2 class="policy-heading">3. Non-Returnable Conditions</h2>
+        <p>Because nitro/gas engines, glow plugs, servos, and electronics are precision factory-sealed instruments, opened or fuel-run items cannot be returned for change of mind. Factory manufacturing defects are covered under the OEM warranty.</p>
+      </section>
+    </div>
+  </main>
+  <CartDrawer />
+  <Footer />
+  <style>
+    :global(body.bellavita-page-body) { background-color: #fbf9f5 !important; color: #1a1a1a !important; }
+    .page-padding { padding: 4rem 1.25rem 6rem; }
+    .policy-box { background: #ffffff; border: 1px solid #e6e0d5; padding: 3rem 2.5rem; border-radius: 8px; max-width: 900px; margin: 0 auto; line-height: 1.8; color: #333333; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03); }
+    .policy-header-wrap { border-bottom: 2px solid #3b0811; padding-bottom: 1.25rem; margin-bottom: 2rem; }
+    .policy-tag { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; color: #3b0811; text-transform: uppercase; display: inline-block; margin-bottom: 0.4rem; }
+    .policy-title { font-family: var(--font-display, serif); color: #3b0811; font-size: 2.1rem; font-weight: 800; margin: 0 0 0.4rem; }
+    .updated { font-size: 0.85rem; color: #777777; margin: 0; }
+    .policy-section { margin-bottom: 1.75rem; }
+    .policy-heading { font-size: 1.12rem; font-weight: 700; color: #1a1a1a; margin-bottom: 0.5rem; }
+    .policy-section p { font-size: 0.94rem; color: #4a4a4a; margin: 0; }
+  </style>
+</body>
+</html>

@@ -421,7 +421,7 @@
     const subtotal = hydrated.reduce((acc, cur) => acc + (cur.product.price * cur.quantity), 0);
     const balsaValidation = validateBalsaMinQuantity(hydrated);
 
-    if (countEl) countEl.textContent = `(${totalCount} items)`;
+    if (countEl) countEl.textContent = `(${totalCount} ${totalCount === 1 ? 'item' : 'items'})`;
     if (subtotalEl) subtotalEl.textContent = `₹${subtotal.toLocaleString('en-IN')}`;
 
     const threshold = 5000;

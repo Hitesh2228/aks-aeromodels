@@ -5,7 +5,7 @@ const allProducts = await getCombinedProducts();
 
 // 1. Check for products explicitly tagged with 'hero', 'hero-slider', or 'hero:1', 'hero:2', etc. in Shopify Admin
 const heroTaggedProducts = allProducts
-  .filter(p => p.isHero)
+  .filter(p => p.isHero && p.price >= 2000 && p.id !== 'skynodes-skymaster-55cc-twin-gas-engine')
   .sort((a, b) => (a.heroOrder ?? 99) - (b.heroOrder ?? 99));
 
 // Helper to find real product by handle or ID

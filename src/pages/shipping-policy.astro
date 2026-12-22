@@ -1,0 +1,66 @@
+---
+import Header from '../components/Header.astro';
+import CartDrawer from '../components/CartDrawer.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+import GoogleTagManagerHead from '../components/GoogleTagManagerHead.astro';
+import GoogleTagManagerBody from '../components/GoogleTagManagerBody.astro';
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <GoogleTagManagerHead />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shipping &amp; Delivery Policy | SKYNODES UAV</title>
+  <meta name="description" content="24-hour express dispatch from Nashik, Triple-Layer Armor Packing for balsa & ARF kits, and 100% insured pan-India delivery." />
+</head>
+<body class="bellavita-page-body">
+  <GoogleTagManagerBody />
+  <Header />
+  <main class="container page-padding reveal-on-scroll">
+    <div class="policy-box">
+      <div class="policy-header-wrap">
+        <span class="policy-tag">LOGISTICS &amp; TRANSIT-SHIELD</span>
+        <h1 class="policy-title">SHIPPING &amp; DELIVERY POLICY</h1>
+        <p class="updated">Updated December 2026 • Operated by WAY POINT (SKYNODES UAV)</p>
+      </div>
+
+      <section class="policy-section">
+        <h2 class="policy-heading">1. 24-Hour Express Dispatch</h2>
+        <p>All in-stock engines, 2.4GHz radios, AAA balsa wood sheets, and Seagull ARF aircraft are dispatched within <strong>24 working hours</strong> from our distribution hub at Shop No. 104, Satish Complex, Howson Road, Deolali Camp, Nashik, Maharashtra 422401.</p>
+      </section>
+
+      <section class="policy-section">
+        <h2 class="policy-heading">2. Triple-Layer Armor Packing</h2>
+        <p>Delicate 100×1000mm balsa sheets are sandwiched between rigid protective boards and poly-wrap, while giant-scale ARF airframes ship in reinforced multi-wall export cartons to prevent warping or crushing in transit.</p>
+      </section>
+
+      <section class="policy-section">
+        <h2 class="policy-heading">3. Delivery Timeline Across India</h2>
+        <p>Express air-freight partners (Blue Dart, Delhivery Air, DTDC Express) deliver within <strong>24 to 72 hours</strong> to major metro cities and 3–5 working days to remote PIN codes. Tracking details are shared immediately via WhatsApp and email.</p>
+      </section>
+
+      <section class="policy-section">
+        <h2 class="policy-heading">4. 100% Insured Transit</h2>
+        <p>Every order is covered against transit loss or physical damage. If your parcel arrives damaged, record an uncut unboxing video and notify us within 48 hours for a free replacement.</p>
+      </section>
+    </div>
+  </main>
+  <CartDrawer />
+  <Footer />
+  <style>
+    :global(body.bellavita-page-body) { background-color: #fbf9f5 !important; color: #1a1a1a !important; }
+    .page-padding { padding: 4rem 1.25rem 6rem; }
+    .policy-box { background: #ffffff; border: 1px solid #e6e0d5; padding: 3rem 2.5rem; border-radius: 8px; max-width: 900px; margin: 0 auto; line-height: 1.8; color: #333333; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03); }
+    .policy-header-wrap { border-bottom: 2px solid #3b0811; padding-bottom: 1.25rem; margin-bottom: 2rem; }
+    .policy-tag { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; color: #3b0811; text-transform: uppercase; display: inline-block; margin-bottom: 0.4rem; }
+    .policy-title { font-family: var(--font-display, serif); color: #3b0811; font-size: 2.1rem; font-weight: 800; margin: 0 0 0.4rem; }
+    .updated { font-size: 0.85rem; color: #777777; margin: 0; }
+    .policy-section { margin-bottom: 1.75rem; }
+    .policy-heading { font-size: 1.12rem; font-weight: 700; color: #1a1a1a; margin-bottom: 0.5rem; }
+    .policy-section p { font-size: 0.94rem; color: #4a4a4a; margin: 0; }
+  </style>
+</body>
+</html>

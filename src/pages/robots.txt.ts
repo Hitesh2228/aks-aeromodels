@@ -32,7 +32,6 @@ Disallow: /api/
 Disallow: /checkout
 Disallow: /cart
 Disallow: /admin
-Disallow: /_astro/
 Disallow: /*?*preview=*
 Disallow: /*?*cart=*
 

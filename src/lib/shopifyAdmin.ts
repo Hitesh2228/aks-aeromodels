@@ -1416,7 +1416,7 @@ export interface StoreAnnouncement {
 }
 
 export const DEFAULT_ANNOUNCEMENT: StoreAnnouncement = {
-  enabled: true,
+  enabled: false,
   highlightText: 'Buzz Offer Ends',
   text: 'Extra ₹80 OFF on all orders!',
   endDate: new Date(Date.now() + 2 * 86400000 + 14 * 3600000 + 35 * 60000).toISOString()

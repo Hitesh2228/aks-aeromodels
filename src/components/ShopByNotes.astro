@@ -75,15 +75,15 @@ const NOTES = [
     width: 100%;
   }
 
-  /* Desktop Flex Row (Centered) */
+  /* Desktop 6-Column Symmetrical Grid */
   .notes-icons-grid {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 3.5rem;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1.5rem;
     width: 100%;
+    max-width: 1050px;
     margin: 0 auto;
+    align-items: start;
   }
 
   .note-item {

@@ -681,6 +681,32 @@ Astro.response.headers.set('X-Robots-Tag', 'all');
       }
       .shop-seo-card { padding: 1.5rem 1.25rem; }
       .shop-seo-title { font-size: 1.25rem; }
+      /* Fix 2-column mobile card badge collisions & price clipping */
+      .badges-wrapper {
+        display: none !important;
+      }
+      .badge-tag.offer {
+        top: 0.45rem !important;
+        left: 0.45rem !important;
+        right: auto !important;
+        font-size: 0.58rem !important;
+        padding: 2px 6px !important;
+      }
+      .btn-heart-wishlist, .btn-share-product {
+        width: 26px !important;
+        height: 26px !important;
+      }
+      .price-row-line, .card-price-row, .price-row {
+        flex-wrap: wrap !important;
+        gap: 0.2rem 0.35rem !important;
+        align-items: baseline !important;
+      }
+      .price-actual, .p-now, .price-now {
+        font-size: 0.88rem !important;
+      }
+      .price-slashed, .p-was, .price-was {
+        font-size: 0.68rem !important;
+      }
     }
   </style>
 

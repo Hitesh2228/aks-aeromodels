@@ -9,7 +9,7 @@ const REVIEWS = [
     handle: "@aero_rajesh_pilot",
     rating: 5,
     text: "Received the O.S. Max 46AX II with factory seal and warranty certificate. Compression is textbook perfect, break-in needle took just 3 bench runs. SKYNODES UAV has set a new benchmark for aeromodelling supply in India.",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=300&auto=format&fit=crop"
+    initials: "RR"
   },
   {
     id: 1,
@@ -18,7 +18,7 @@ const REVIEWS = [
     handle: "@amansharma_rc",
     rating: 5,
     text: "Ordered a bundle of 10 AAA contest balsa sheets and Seagull Boomerang V3. The triple-layer armored wooden packing completely eliminated any bending or edge cracks. Delivered to Bengaluru in 48 hours with 18% GST invoice.",
-    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=300&auto=format&fit=crop"
+    initials: "AS"
   },
   {
     id: 2,
@@ -27,7 +27,7 @@ const REVIEWS = [
     handle: "@aero_lab_pune",
     rating: 5,
     text: "Sourced DLE 55cc gas engines and Futaba S.Bus telemetry receivers for our engineering college UAV lab. Seamless B2B GST tax credit invoicing and prompt technical support on carburetor ignition timing from their Nashik team.",
-    avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=300&auto=format&fit=crop"
+    initials: "SD"
   },
   {
     id: 3,
@@ -36,7 +36,7 @@ const REVIEWS = [
     handle: "@ananya_rc_flier",
     rating: 5,
     text: "The balsa wood density and laser cut precision on Seagull kits is unbelievable. German Oracover film finish is flawless with zero wrinkles. Truly top tier flight hardware.",
-    avatar: "https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=300&auto=format&fit=crop"
+    initials: "AR"
   },
   {
     id: 4,
@@ -45,7 +45,7 @@ const REVIEWS = [
     handle: "@karan_imac_pilot",
     rating: 5,
     text: "Mounted the DLE 35RA on my giant scale aeromodel. Smooth idle, instantaneous throttle punch, and zero deadstick issues. SKYNODES UAV is the most dependable RC distributor in India right now.",
-    avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=300&auto=format&fit=crop"
+    initials: "KM"
   }
 ];
 
@@ -83,7 +83,7 @@ const MARQUEE_ITEMS = [...REVIEWS, ...REVIEWS];
           <p class="card-quote">“{rev.text}”</p>
 
           <div class="card-author-footer">
-            <img src={rev.avatar} alt={rev.name} loading="lazy" decoding="async" width="44" height="44" class="card-avatar" />
+            <div class="card-avatar" aria-hidden="true" style="display:flex; align-items:center; justify-content:center; background:#3b0811; color:#fbbf24; font-weight:800; font-size:0.85rem; letter-spacing:0.04em; border-radius:50%; width:44px; height:44px; flex-shrink:0;">{rev.initials}</div>
             <div class="card-author-info">
               <strong class="card-author-name">{rev.name}</strong>
               <span class="card-author-role">{rev.role}</span>
