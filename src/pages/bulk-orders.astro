@@ -1,0 +1,65 @@
+---
+import Header from '../components/Header.astro';
+import CartDrawer from '../components/CartDrawer.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+import GoogleTagManagerHead from '../components/GoogleTagManagerHead.astro';
+import GoogleTagManagerBody from '../components/GoogleTagManagerBody.astro';
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <GoogleTagManagerHead />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Institutional &amp; College STEM Lab Bulk Orders (SAE Aero / AIAA DBF) | SKYNODES UAV</title>
+  <meta name="description" content="Official Proforma Invoices, Purchase Orders (PO), and 18% GST Input Tax Credit (ITC) bulk pricing for engineering colleges, SAE Aero Design teams, AIAA DBF, and UAV research labs across India." />
+</head>
+<body class="bellavita-page-body">
+  <GoogleTagManagerBody />
+  <Header />
+  <main class="container page-padding reveal-on-scroll">
+    <div class="policy-box">
+      <div class="policy-header-wrap">
+        <span class="policy-tag">UNIVERSITY &amp; UAV LAB PROCUREMENT</span>
+        <h1 class="policy-title">INSTITUTIONAL &amp; BULK ORDERS</h1>
+        <p class="updated">Official Billing Entity: <strong>WAY POINT</strong> (SKYNODES UAV) • GSTIN: <strong>27ERZPS3567Q2Z5</strong></p>
+      </div>
+
+      <section class="policy-section">
+        <h2 class="policy-heading">1. SAE Aero Design, AIAA DBF &amp; Aero Club Procurement</h2>
+        <p>We supply bulk AAA Contest Grade Balsa Wood sheets, O.S. Max Nitro Engines, DLE Petrol Motors, Futaba 2.4GHz S.BUS systems, and Seagull ARF airframes to IITs, NITs, engineering colleges, and aerospace startups across India.</p>
+      </section>
+
+      <section class="policy-section">
+        <h2 class="policy-heading">2. Proforma Invoices, POs &amp; 18% GST Input Tax Credit</h2>
+        <p>Need an official Proforma Invoice for college department approval or Purchase Order (PO) processing? Share your required SKU list, quantities, and institutional GSTIN to receive a formal quotation within 4 business hours.</p>
+      </section>
+
+      <section class="policy-section">
+        <h2 class="policy-heading">3. Direct Institutional Desk</h2>
+        <p>Email: <strong>support@skynodesuav.in</strong> • WhatsApp: <strong>+91-7722009120</strong> (Mon–Sun, 10:00 AM – 7:00 PM IST)</p>
+        <div style="margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem;">
+          <a href="https://wa.me/917722009120?text=Hi%20SKYNODES%20UAV%2C%20we%20need%20an%20Institutional%20%2F%20College%20Bulk%20Proforma%20Invoice." target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; gap:0.5rem; background:#3b0811; color:#ffffff; padding:0.8rem 1.4rem; border-radius:999px; font-weight:700; font-size:0.88rem; text-decoration:none;">Request Proforma Invoice on WhatsApp ↗</a>
+          <a href="/shop" style="display:inline-flex; align-items:center; background:#f7f6f2; color:#111111; border:1px solid #d6cfc2; padding:0.8rem 1.4rem; border-radius:999px; font-weight:700; font-size:0.88rem; text-decoration:none;">Browse Full Hardware Catalog</a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <CartDrawer />
+  <Footer />
+  <style>
+    :global(body.bellavita-page-body) { background-color: #fbf9f5 !important; color: #1a1a1a !important; }
+    .page-padding { padding: 4rem 1.25rem 6rem; }
+    .policy-box { background: #ffffff; border: 1px solid #e6e0d5; padding: 3rem 2.5rem; border-radius: 8px; max-width: 900px; margin: 0 auto; line-height: 1.8; color: #333333; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03); }
+    .policy-header-wrap { border-bottom: 2px solid #3b0811; padding-bottom: 1.25rem; margin-bottom: 2rem; }
+    .policy-tag { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; color: #3b0811; text-transform: uppercase; display: inline-block; margin-bottom: 0.4rem; }
+    .policy-title { font-family: var(--font-display, serif); color: #3b0811; font-size: 2.1rem; font-weight: 800; margin: 0 0 0.4rem; }
+    .updated { font-size: 0.85rem; color: #777777; margin: 0; }
+    .policy-section { margin-bottom: 1.75rem; }
+    .policy-heading { font-size: 1.12rem; font-weight: 700; color: #1a1a1a; margin-bottom: 0.5rem; }
+    .policy-section p { font-size: 0.94rem; color: #4a4a4a; margin: 0; }
+  </style>
+</body>
+</html>

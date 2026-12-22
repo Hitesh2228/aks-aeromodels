@@ -24,18 +24,21 @@ if (!product) {
   return Astro.redirect('/shop');
 }
 
+const isItemInStock = (p: any) => p && p.inStock !== false && (p.stock === undefined || p.stock > 0);
 const relatedProducts = allProducts
-  .filter(p => p.category === product.category && p.id !== product.id)
+  .filter(p => p.category === product.category && p.id !== product.id && isItemInStock(p))
   .slice(0, 4);
 
 let customComboProduct = product.comboId 
   ? allProducts.find(p => {
       const q = product.comboId!.toLowerCase().trim();
-      return p.id === product.comboId || 
+      return isItemInStock(p) && (
+        p.id === product.comboId || 
         p.handle === product.comboId ||
         p.id?.toLowerCase() === q ||
         p.handle?.toLowerCase() === q ||
-        p.name?.toLowerCase().includes(q);
+        p.name?.toLowerCase().includes(q)
+      );
     }) 
   : undefined;
 const categoryPairedPriority: Record<string, string[]> = {
@@ -47,7 +50,7 @@ const categoryPairedPriority: Record<string, string[]> = {
 };
 const preferredCats = categoryPairedPriority[product.category] || ['accessories', 'engine'];
 const defaultPaired = allProducts
-  .filter(p => p.id !== product.id && p.id !== 'skynodes-skymaster-55cc-twin-gas-engine')
+  .filter(p => p.id !== product.id && p.id !== 'skynodes-skymaster-55cc-twin-gas-engine' && isItemInStock(p))
   .sort((a, b) => {
     const aIdx = preferredCats.indexOf(a.category);
     const bIdx = preferredCats.indexOf(b.category);
@@ -358,7 +361,6 @@ const faqSchema = (product.faqList && product.faqList.length > 0) ? {
 
   <!-- OpenGraph E-Commerce Tags -->
   <meta property="og:type" content="product" />
-  <meta property="og:site_name" content="SKYNODES UAV" />
   <meta property="og:title" content={pageTitle} />
   <meta property="og:description" content={metaDescription} />
   <meta property="og:url" content={canonicalUrl} />
@@ -500,7 +502,7 @@ const faqSchema = (product.faqList && product.faqList.length > 0) ? {
             data-image={product.image}
             data-category={product.categoryLabel || 'AEROMODELS'}
             data-rating={product.rating || '4.9'}
-            data-reviews-count={product.reviewsCount || '42'}
+            data-reviews-count={pilotReviews.length}
             data-discount-badge={product.discountBadge || ''}
             data-is-bestseller={product.isBestseller ? 'true' : 'false'}
             aria-label="Add to Wishlist"
@@ -510,6 +512,26 @@ const faqSchema = (product.faqList && product.faqList.length > 0) ? {
               <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
             </svg>
           </button>
+        </div>
+
+        {!product.inStock && (
+          <div style="margin-top: 0.75rem;">
+            <a
+              href={`https://wa.me/917722009120?text=${encodeURIComponent(`Hi SKYNODES UAV, please notify me when "${product.name}" (SKU: ${product.id}) is back in stock.`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; padding: 0.75rem 1rem; background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: 8px; color: #92400e; font-weight: 800; font-size: 0.85rem; text-decoration: none;"
+            >
+              <span>🔔 Notify Me When Back in Stock (WhatsApp)</span>
+            </a>
+          </div>
+        )}
+
+        <!-- Pre-Cart Delivery ETA & Payment Clarity Strip -->
+        <div style="margin-top: 0.75rem; padding: 0.7rem 0.9rem; background: #f7f6f2; border: 1px solid #e6e0d5; border-radius: 8px; font-size: 0.78rem; color: #334155; line-height: 1.55;">
+          <div>🚚 <strong>Dispatches in 24 hrs</strong> from Nashik • <strong>3–5 business days</strong> Pan-India</div>
+          <div>💳 <strong>Prepaid Only:</strong> UPI, Cards &amp; NetBanking (Razorpay) • <strong>Free Insured Shipping</strong></div>
+          <div>🧾 <strong>18% GST Input Tax Credit (ITC)</strong> invoice included with every order</div>
         </div>
 
         <!-- 1-Click B2B / Institutional GST Quote Bar -->
@@ -639,7 +661,8 @@ const faqSchema = (product.faqList && product.faqList.length > 0) ? {
             </div>
           </div>
 
-          <!-- YouTube Official Flight Test Video Accordion Row -->
+          <!-- YouTube Demonstration Video Accordion Row (Hidden for Balsa sheets) -->
+          {!isBalsaWoodProduct && (
           <div class="pdf-acc-row">
             <button type="button" class="pdf-acc-header">
               <span>🎬 Official Flight Test & Demonstration Video</span>
@@ -659,6 +682,7 @@ const faqSchema = (product.faqList && product.faqList.length > 0) ? {
               </div>
             </div>
           </div>
+          )}
 
           <div class="pdf-acc-row">
             <button type="button" class="pdf-acc-header">

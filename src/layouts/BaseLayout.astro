@@ -40,6 +40,17 @@ Astro.response.headers.set('X-Robots-Tag', 'all');
   <meta name="description" content={description} />
   {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
 
+  <!-- OpenGraph & Twitter Card Social Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonicalUrl || "https://www.skynodesuav.in/"} />
+  <meta property="og:image" content={preloadImage || "https://www.skynodesuav.in/images/products/sea-1-1.jpg"} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={preloadImage || "https://www.skynodesuav.in/images/products/sea-1-1.jpg"} />
+
   <!-- Search Engine Crawling & Robots Directives -->
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />

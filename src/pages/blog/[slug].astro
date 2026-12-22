@@ -409,7 +409,7 @@ Astro.response.headers.set('X-Robots-Tag', 'all');
                 <span class="more-cat-tag">{mp.category}</span>
               </div>
               <div class="more-guide-content">
-                <h4 class="more-guide-h">{mp.title}</h4>
+                <h4 class="more-guide-h">{mp.title.replace(/&amp;/g, '&')}</h4>
                 <p class="more-guide-excerpt">{mp.excerpt}</p>
                 <div class="more-guide-footer">
                   <span class="more-guide-date">📅 {mp.date}</span>

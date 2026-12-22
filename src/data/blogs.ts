@@ -27,7 +27,7 @@ export const FALLBACK_POSTS: BlogPost[] = [
     excerpt: 'Master needle valve tuning, the 4-cycle burble, thermal heat cycling, and oil lubrication ratios to eliminate flameouts and extend engine life beyond 300 flight hours.',
     date: 'Oct 02, 2026',
     publishedAt: '2026-10-02T10:00:00Z',
-    author: 'Chief Flight Engineer K. Sharma',
+    author: 'Kartik Sharma (Lead Engine & Propulsion Specialist)',
     authorRole: 'Master Engine Builder & FAI Pylon Specialist',
     category: 'ENGINE TUNING',
     readTime: '8 min read',
@@ -393,7 +393,7 @@ export const FALLBACK_POSTS: BlogPost[] = [
     excerpt: 'Detailed comparison of operating costs, torque curves, field logistics, scale acoustic realism, and clean-up time for 40-size to 60cc airframes.',
     date: 'Aug 28, 2026',
     publishedAt: '2026-08-28T10:00:00Z',
-    author: 'Chief Flight Engineer K. Sharma',
+    author: 'Kartik Sharma (Lead Engine & Propulsion Specialist)',
     authorRole: 'Master Engine Builder & FAI Pylon Specialist',
     category: 'ENGINE TUNING',
     readTime: '8 min read',
@@ -538,7 +538,7 @@ export const FALLBACK_POSTS: BlogPost[] = [
     excerpt: 'Unlock 8.5 HP of raw vertical climb. Step-by-step Walbro carburetor needle tuning, Hall sensor timing, 30:1 synthetic fuel blending, and vibration-damped aluminum standoff mounting.',
     date: 'Oct 04, 2026',
     publishedAt: '2026-10-04T12:00:00Z',
-    author: 'Chief Flight Engineer K. Sharma',
+    author: 'Kartik Sharma (Lead Engine & Propulsion Specialist)',
     authorRole: 'Master Engine Builder & FAI Pylon Specialist',
     category: 'ENGINE TUNING',
     readTime: '9 min read',
@@ -827,7 +827,7 @@ export const FALLBACK_POSTS: BlogPost[] = [
     excerpt: 'Never get grounded at the field again. Proven checklist for building a bulletproof field box: geared hand fuel pumps, 12V high-torque starters, glow ignitors, and emergency field repair kits.',
     date: 'Sep 05, 2026',
     publishedAt: '2026-09-05T10:00:00Z',
-    author: 'Chief Flight Engineer K. Sharma',
+    author: 'Kartik Sharma (Lead Engine & Propulsion Specialist)',
     authorRole: 'Master Engine Builder & FAI Pylon Specialist',
     category: 'BUILDING TECHNIQUES',
     readTime: '7 min read',
@@ -972,7 +972,7 @@ export const FALLBACK_POSTS: BlogPost[] = [
     excerpt: 'A practical procurement and build blueprint for Indian engineering colleges competing in SAE Aero Design & AIAA DBF: choosing contest balsa, O.S. propulsion, Futaba 2.4GHz radios, and claiming 18% GST Input Tax Credit.',
     date: 'Dec 12, 2026',
     publishedAt: '2026-12-12T10:00:00Z',
-    author: 'Chief Flight Engineer K. Sharma',
+    author: 'Kartik Sharma (Lead Engine & Propulsion Specialist)',
     authorRole: 'Master Engine Builder & FAI Pylon Specialist',
     category: 'B2B & Competitions',
     readTime: '9 min read',
@@ -1090,7 +1090,7 @@ export const FALLBACK_POSTS: BlogPost[] = [
     excerpt: 'Side-by-side bench comparison of the O.S. Max 0.46 AX II and O.S. MAX-65AX nitro engines—weight, muffler fitment, propeller sizing, fuel consumption, and exact airframe matching.',
     date: 'Dec 12, 2026',
     publishedAt: '2026-12-12T11:00:00Z',
-    author: 'Lead Avionics & Propulsion Tech R. Kulkarni',
+    author: 'Rohan Kulkarni (Senior Avionics & Telemetry Engineer)',
     authorRole: '2.4GHz Telemetry & Nitro Powertrain Engineer',
     category: 'Engine Tuning',
     readTime: '8 min read',
@@ -1178,7 +1178,7 @@ export const FALLBACK_POSTS: BlogPost[] = [
 
       <h2 id="airframe-matching">2. Matching Engine to Airframe Size &amp; Weight</h2>
       <h3>When to Pick the O.S. Max 0.46 AX II</h3>
-      <p>If your flying weight is between 2.2 kg and 2.8 kg—such as a <a href="/product/sea-4" class="inline-blog-link">Seagull Pilatus PC-9</a> or a classic high-wing trainer—the .46 AX II balances cleanly without adding tail lead.</p>
+      <p>If your flying weight is between 2.2 kg and 2.8 kg—such as a <a href="/product/sea-3" class="inline-blog-link">Seagull Pilatus PC-9</a> or a classic high-wing trainer—the .46 AX II balances cleanly without adding tail lead.</p>
       <p>An 11×6 propeller gives you effortless 45-degree climb-outs and gentle, predictable idle speeds on final approach.</p>
 
       <h3>When to Pick the O.S. MAX-65AX</h3>
@@ -1208,7 +1208,7 @@ export const FALLBACK_POSTS: BlogPost[] = [
     excerpt: 'Everything Indian giant-scale pilots need to install, fuel, and tune DLE 20cc and DLE 65cc gasoline engines safely—including Indian 2T oil ratios, CDI voltage, and vibration proofing.',
     date: 'Dec 12, 2026',
     publishedAt: '2026-12-12T12:00:00Z',
-    author: 'Chief Flight Engineer K. Sharma',
+    author: 'Kartik Sharma (Lead Engine & Propulsion Specialist)',
     authorRole: 'Master Engine Builder & FAI Pylon Specialist',
     category: 'Engine Tuning',
     readTime: '9 min read',
@@ -1313,7 +1313,7 @@ export const FALLBACK_POSTS: BlogPost[] = [
     excerpt: 'How to spot counterfeit glow plugs in India, read filament diagnostics after a flameout, and match 2-blade & 3-blade propeller pitch to your nitro or petrol RC airplane.',
     date: 'Dec 12, 2026',
     publishedAt: '2026-12-12T13:00:00Z',
-    author: 'Flight Line Specialist V. Joshi',
+    author: 'Vikram Joshi (Senior Flight Line & Airframe Specialist)',
     authorRole: 'Field Maintenance & Pit Equipment Lead',
     category: 'Field Operations',
     readTime: '7 min read',
@@ -1371,7 +1371,7 @@ export const FALLBACK_POSTS: BlogPost[] = [
 
       <h2 id="prop-sizing">2. Propeller Diameter vs Pitch: Speed vs Thrust</h2>
       <p>Think of propeller pitch like gears on a bicycle. Lower pitch (e.g., 12×4 or 11×5) acts like a low gear—massive vertical pull and slow, forgiving landing approaches for trainers and 3D planes.</p>
-      <p>Higher pitch (e.g., 10×7 or 11×7) acts like a high gear—faster cruise speed for sleek scale airframes like the <a href="/product/sea-4" class="inline-blog-link">Seagull Pilatus PC-9</a>.</p>
+      <p>Higher pitch (e.g., 10×7 or 11×7) acts like a high gear—faster cruise speed for sleek scale airframes like the <a href="/product/sea-3" class="inline-blog-link">Seagull Pilatus PC-9</a>.</p>
 
       <table>
         <thead>

@@ -10,6 +10,7 @@ import '../../styles/global.css';
 
 export const prerender = false;
 
+const rawPosts = await getAllBlogPosts();
 const decodeHtml = (s: string) => String(s || '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 const posts = rawPosts.map(p => ({
   ...p,

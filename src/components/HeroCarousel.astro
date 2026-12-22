@@ -135,6 +135,7 @@ const BANNERS = heroTaggedProducts.length > 0
 
 <section class="bellavita-hero-section">
   <div class="hero-container">
+    <h1 class="hero-seo-h1">India's Authorized Store for RC Aircraft, Nitro &amp; Gas Engines &amp; Aeromodelling Hardware</h1>
     
     <!-- Hero Slider Track Wrapper -->
     <div class="hero-slider-stage">
@@ -190,7 +191,7 @@ const BANNERS = heroTaggedProducts.length > 0
                 </a>
                 <a href={banner.ctaLink} class="hero-pill-row">
                   <span class="pill-title">{banner.pill2Title}</span>
-                  <span class="pill-was">{banner.pill2Was}</span>
+                  <span class={banner.pill2Was === 'INCLUDED' ? 'pill-was no-strike' : 'pill-was'}>{banner.pill2Was}</span>
                   <span class="pill-now">{banner.pill2Now}</span>
                 </a>
               </div>
@@ -451,10 +452,26 @@ const BANNERS = heroTaggedProducts.length > 0
     font-weight: 700;
     color: #ffffff;
   }
+  .hero-seo-h1 {
+    font-family: var(--font-display);
+    font-size: clamp(0.76rem, 1.3vw, 0.92rem);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(251, 191, 36, 0.92);
+    text-align: center;
+    margin: 0 0 0.85rem;
+    line-height: 1.35;
+  }
   .pill-was {
     font-size: 0.7rem;
     color: #94a3b8;
     text-decoration: line-through;
+  }
+  .pill-was.no-strike {
+    text-decoration: none;
+    color: #cbd5e1;
+    font-weight: 700;
   }
   .pill-now {
     font-size: 0.8rem;
@@ -483,8 +500,8 @@ const BANNERS = heroTaggedProducts.length > 0
     transform: translateY(-2px);
   }
 
-  /* Mobile Only Adjustments (< 768px) */
-  @media (max-width: 768px) {
+  /* Tablet & Mobile Responsive Hero (< 1024px) */
+  @media (max-width: 1024px) {
     .bellavita-hero-section {
       padding: 0.75rem 0.5rem 2rem;
     }

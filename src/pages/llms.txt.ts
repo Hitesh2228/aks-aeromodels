@@ -20,6 +20,7 @@ export const GET: APIRoute = async () => {
 > India's premier high-performance scale aeromodelling, RC aviation hardware, and UAV technology specialist store.
 
 - Website: ${baseUrl}
+- Legal Entity: WAY POINT | Brand: SKYNODES UAV | GSTIN: 27ERZPS3567Q2Z5
 - Official Contact / WhatsApp: +91 7722009120
 - Headquarters & Warehouse: Shop No. 104, Satish Complex, Howson Road, Deolali Camp, Nashik, Maharashtra, India 422401
 - Authorized Distribution & Supply: Seagull Models Vietnam, O.S. Engines Japan (O.S. Max), DLE Gas Engines, Futaba Radio Systems
