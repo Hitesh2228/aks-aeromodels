@@ -554,16 +554,19 @@ const navItems = await getStoreNavigation();
   .mobile-drawer-content {
     width: 320px;
     max-width: 85vw;
-    height: 100%;
+    height: 100vh;
+    height: 100dvh;
     background: #ffffff;
     color: #111111;
     display: flex;
     flex-direction: column;
-    padding: 1.5rem 1.25rem;
+    padding: 1.25rem;
     box-sizing: border-box;
     transform: translateX(-100%);
     transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
     box-shadow: 10px 0 30px rgba(0, 0, 0, 0.15);
   }
   .mobile-nav-drawer-overlay.is-open .mobile-drawer-content {
@@ -652,35 +655,47 @@ const navItems = await getStoreNavigation();
   }
 
   /* Drawer Dropdown Accordion for Sub-Items */
+  .drawer-accordion-group,
   .drawer-nav-group {
     border-bottom: 1px solid #f4f4f6;
   }
+  .drawer-accordion-header,
   .drawer-nav-group-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 0.5rem;
   }
+  .drawer-accordion-header .drawer-nav-item,
   .drawer-nav-group-header .drawer-nav-item {
     border-bottom: none;
     flex: 1;
   }
   .drawer-sub-toggle-btn {
-    background: none;
-    border: none;
-    padding: 0.75rem 0.5rem;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
     cursor: pointer;
-    color: #64748b;
+    color: #475569;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: transform 0.25s ease, color 0.2s ease;
+    flex-shrink: 0;
+    transition: transform 0.25s ease, color 0.2s ease, background 0.2s ease;
   }
   .drawer-sub-toggle-btn:hover {
     color: #0f172a;
+    background: #f1f5f9;
   }
+  .drawer-accordion-group.open .drawer-sub-toggle-btn,
   .drawer-nav-group.open .drawer-sub-toggle-btn {
     transform: rotate(180deg);
-    color: #0f172a;
+    color: #3b0811;
+    background: #fef2f2;
+    border-color: #fecaca;
   }
   .drawer-sub-items-list {
     display: none;
@@ -690,6 +705,7 @@ const navItems = await getStoreNavigation();
     border-radius: 6px;
     margin-bottom: 0.5rem;
   }
+  .drawer-accordion-group.open .drawer-sub-items-list,
   .drawer-nav-group.open .drawer-sub-items-list {
     display: flex;
   }
@@ -724,27 +740,31 @@ const navItems = await getStoreNavigation();
     border-radius: 6px;
   }
 
-  /* Responsive Rules for Mobile (< 900px) - Luxury Centered Brand & Proportional Action Icons */
+  /* Responsive Rules for Mobile (< 900px) - Clean Non-Overlapping Grid Header */
   @media (max-width: 900px) {
     .header-grid {
-      display: flex !important;
-      justify-content: space-between !important;
+      display: grid !important;
+      grid-template-columns: 38px 1fr auto !important;
       align-items: center !important;
-      padding: 0.65rem 1rem !important;
+      gap: 0.35rem !important;
+      padding: 0.55rem 0.85rem !important;
       position: relative !important;
-      min-height: 50px;
+      min-height: 48px;
     }
     .header-search {
       flex: 0 0 auto !important;
       z-index: 2;
       display: flex;
       align-items: center;
+      justify-content: flex-start;
     }
     .mobile-hamburger-btn {
       display: flex !important;
       align-items: center;
       justify-content: center;
-      padding: 0.35rem !important;
+      width: 36px !important;
+      height: 36px !important;
+      padding: 0.25rem !important;
       background: none;
       border: none;
       color: #111111;
@@ -754,10 +774,11 @@ const navItems = await getStoreNavigation();
       display: none !important;
     }
     .brand-logo {
-      position: absolute !important;
-      left: 50% !important;
-      top: 50% !important;
-      transform: translate(-50%, -50%) !important;
+      position: static !important;
+      left: auto !important;
+      top: auto !important;
+      transform: none !important;
+      justify-self: center !important;
       text-align: center !important;
       white-space: nowrap !important;
       z-index: 1;
@@ -765,12 +786,13 @@ const navItems = await getStoreNavigation();
       align-items: center !important;
       justify-content: center !important;
       pointer-events: auto;
-      max-width: 55%;
+      max-width: 100% !important;
+      overflow: hidden;
     }
     .brand-name {
-      font-size: 1.2rem !important;
+      font-size: 1.02rem !important;
       font-weight: 800 !important;
-      letter-spacing: 0.08em !important;
+      letter-spacing: 0.05em !important;
       line-height: 1 !important;
       color: #111111 !important;
     }
@@ -780,7 +802,7 @@ const navItems = await getStoreNavigation();
       display: flex !important;
       align-items: center !important;
       justify-content: flex-end !important;
-      gap: 0.35rem !important; /* Elegant, tight spacing between account, wishlist, and cart */
+      gap: 0.15rem !important;
       padding-right: 0 !important;
     }
     .account-label, .wishlist-label {
@@ -790,11 +812,11 @@ const navItems = await getStoreNavigation();
       display: flex !important;
       align-items: center;
       justify-content: center;
-      padding: 0.35rem !important;
+      padding: 0.25rem !important;
       border-radius: 50%;
       color: #111111;
-      width: 36px !important;
-      height: 36px !important;
+      width: 34px !important;
+      height: 34px !important;
       box-sizing: border-box;
       transition: background 0.15s ease;
     }
@@ -802,18 +824,18 @@ const navItems = await getStoreNavigation();
       background: #f0f0f0;
     }
     .account-btn-link svg, .wishlist-btn-link svg {
-      width: 19px !important;
-      height: 19px !important;
+      width: 18px !important;
+      height: 18px !important;
     }
     .cart-icon-btn {
       display: flex !important;
       align-items: center;
       justify-content: center;
-      padding: 0.35rem !important;
+      padding: 0.25rem !important;
       margin: 0 !important;
       border-radius: 50%;
-      width: 36px !important;
-      height: 36px !important;
+      width: 34px !important;
+      height: 34px !important;
       box-sizing: border-box;
       position: relative;
     }
@@ -942,15 +964,28 @@ const navItems = await getStoreNavigation();
   window.addEventListener('cart-updated', updateCartBadge);
   updateCartBadge();
 
-    // Mobile Drawer Controls
+    // Mobile Drawer Controls with Background Scroll Lock
     const trigger = document.getElementById('mobile-menu-trigger');
     const drawer = document.getElementById('mobile-nav-drawer');
     const closeBtn = document.getElementById('close-mobile-drawer');
 
-    trigger?.addEventListener('click', () => drawer?.classList.add('is-open'));
-    closeBtn?.addEventListener('click', () => drawer?.classList.remove('is-open'));
+    function openMobileDrawer() {
+      drawer?.classList.add('is-open');
+      drawer?.setAttribute('aria-hidden', 'false');
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMobileDrawer() {
+      drawer?.classList.remove('is-open');
+      drawer?.setAttribute('aria-hidden', 'true');
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+    }
+
+    trigger?.addEventListener('click', openMobileDrawer);
+    closeBtn?.addEventListener('click', closeMobileDrawer);
     drawer?.addEventListener('click', (e) => {
-      if (e.target === drawer) drawer.classList.remove('is-open');
+      if (e.target === drawer) closeMobileDrawer();
     });
 
     // Mobile Drawer Sub-Menu Accordion Toggles
@@ -958,7 +993,7 @@ const navItems = await getStoreNavigation();
       btn.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
-        const group = btn.closest('.drawer-nav-group');
+        const group = btn.closest('.drawer-accordion-group, .drawer-nav-group');
         if (group) group.classList.toggle('open');
       });
     });

@@ -715,23 +715,50 @@
   }
 
   @media (max-width: 768px) {
+    .login-modal-overlay {
+      padding: 0.75rem;
+    }
+    .login-modal-box {
+      max-width: 100%;
+      max-height: 92dvh;
+      border-radius: 16px;
+    }
+    .modal-close-btn {
+      top: 0.75rem;
+      right: 0.75rem;
+      width: 32px;
+      height: 32px;
+      font-size: 0.95rem;
+    }
     .login-modal-grid {
       grid-template-columns: 1fr;
     }
     .modal-left-col {
-      padding: 1.75rem 1.25rem 1.25rem;
+      padding: 1rem 3.25rem 0.85rem 1.25rem;
       border-right: none;
-      border-bottom: 1px solid #222222;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
-    .modal-left-headline {
-      font-size: 1.15rem;
-      margin-bottom: 1.25rem;
+    .brand-header-wrap {
+      margin-bottom: 0;
+      gap: 0.5rem;
+      flex-wrap: wrap;
     }
-    .modal-feat-card {
-      padding: 0.6rem 0.85rem;
+    .brand-title-lbl {
+      font-size: 1rem;
+    }
+    .powered-tag {
+      font-size: 0.62rem;
+      padding: 0.16rem 0.45rem;
+    }
+    .modal-left-headline,
+    .modal-feature-cards {
+      display: none !important;
     }
     .modal-right-col {
-      padding: 1.75rem 1.25rem;
+      padding: 1.15rem 1.25rem 1.35rem;
+    }
+    .auth-tabs-header {
+      margin-bottom: 1rem;
     }
   }
 </style>
