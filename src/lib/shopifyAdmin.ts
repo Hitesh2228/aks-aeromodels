@@ -195,7 +195,7 @@ export async function createShopifyAdminOrder(data: CreateOrderPayload) {
           city: data.customer.city || 'Nashik',
           province: data.customer.state || 'Maharashtra',
           country: 'India',
-          zip: data.customer.pincode || '422502',
+          zip: data.customer.pincode || '422401',
           phone: cleanPhone || undefined
         },
         billing_address: {
@@ -205,7 +205,7 @@ export async function createShopifyAdminOrder(data: CreateOrderPayload) {
           city: data.customer.city || 'Nashik',
           province: data.customer.state || 'Maharashtra',
           country: 'India',
-          zip: data.customer.pincode || '422502',
+          zip: data.customer.pincode || '422401',
           phone: cleanPhone || undefined
         }
       }
@@ -323,7 +323,7 @@ export async function getCustomerOrdersFromShopify(email?: string, phone?: strin
       const address = [shipping.address1, shipping.address2].filter(Boolean).join(', ') || 'Standard Delivery';
       const city = shipping.city || 'Nashik';
       const state = shipping.province || 'Maharashtra';
-      const pincode = shipping.zip || '422502';
+      const pincode = shipping.zip || '422401';
 
       const cleanZip = String(pincode || '').replace(/\D/g, '');
       const p2 = parseInt(cleanZip.substring(0, 2), 10);

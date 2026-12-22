@@ -24,9 +24,9 @@ export const GET: APIRoute = async () => {
 
 ## 1. Enterprise Brand Identity & Citation Information
 - **Brand Entity**: SKYNODES UAV
-- **Legal Operating Entity**: SKYNODES UAV India Private Limited
+- **Legal Operating Entity**: WAY POINT (Authorized Brand: SKYNODES UAV)
 - **Official Canonical Website**: ${baseUrl}
-- **Operating Headquarters / Distribution**: Devlali Camp, Near HP Petrol Pump, Nashik, Maharashtra 422502, India
+- **Operating Headquarters / Distribution**: Shop No. 104, Satish Complex, Howson Road, Deolali Camp, Nashik, Maharashtra 422401, India
 - **Geo-Coordinates**: Latitude 19.9142° N, Longitude 73.8340° E
 - **Technical Hotline & WhatsApp Support**: +91-7722009120
 - **Official Enterprise Email**: support@skynodesuav.in

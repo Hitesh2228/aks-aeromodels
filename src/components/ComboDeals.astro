@@ -84,7 +84,7 @@ const homepageDeals = crazyDealProducts.length > 0 ? crazyDealProducts.slice(0, 
   </div>
 </section>
 
-<style>
+<style is:global>
   .bellavita-deals-section {
     padding: 5rem 0;
     background: radial-gradient(circle at 80% 15%, rgba(234, 179, 8, 0.12) 0%, transparent 45%), linear-gradient(180deg, #0a0f18 0%, #111827 100%);
@@ -92,7 +92,7 @@ const homepageDeals = crazyDealProducts.length > 0 ? crazyDealProducts.slice(0, 
     position: relative;
   }
 
-  .deals-header-row {
+  .bellavita-deals-section .deals-header-row {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
@@ -101,7 +101,7 @@ const homepageDeals = crazyDealProducts.length > 0 ? crazyDealProducts.slice(0, 
     flex-wrap: wrap;
   }
 
-  .bellavita-title {
+  .bellavita-deals-section .bellavita-title {
     font-size: clamp(1.8rem, 3vw, 2.5rem);
     font-weight: 800;
     letter-spacing: -0.03em;
@@ -111,7 +111,7 @@ const homepageDeals = crazyDealProducts.length > 0 ? crazyDealProducts.slice(0, 
     text-transform: uppercase;
   }
 
-  .view-all-link {
+  .bellavita-deals-section .view-all-link {
     font-size: 0.85rem;
     font-weight: 700;
     color: #fbbf24;
@@ -121,7 +121,7 @@ const homepageDeals = crazyDealProducts.length > 0 ? crazyDealProducts.slice(0, 
     padding-bottom: 2px;
     transition: opacity 0.2s ease;
   }
-  .view-all-link:hover {
+  .bellavita-deals-section .view-all-link:hover {
     opacity: 0.7;
   }
 
@@ -284,14 +284,14 @@ const homepageDeals = crazyDealProducts.length > 0 ? crazyDealProducts.slice(0, 
     .bellavita-deals-section {
       padding: 2.75rem 0;
     }
-    .deals-header-row {
+    .bellavita-deals-section .deals-header-row {
       margin-bottom: 1.35rem;
       align-items: flex-end;
     }
-    .bellavita-title {
+    .bellavita-deals-section .bellavita-title {
       font-size: 1.45rem;
     }
-    .view-all-link {
+    .bellavita-deals-section .view-all-link {
       font-size: 0.72rem;
     }
     .crazy-deals-grid {

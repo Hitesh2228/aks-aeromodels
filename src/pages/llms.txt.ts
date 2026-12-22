@@ -21,7 +21,7 @@ export const GET: APIRoute = async () => {
 
 - Website: ${baseUrl}
 - Official Contact / WhatsApp: +91 7722009120
-- Headquarters & Warehouse: Devlali Camp, Near HP Petrol Pump, Nashik, Maharashtra, India 422 502
+- Headquarters & Warehouse: Shop No. 104, Satish Complex, Howson Road, Deolali Camp, Nashik, Maharashtra, India 422401
 - Authorized Distribution & Supply: Seagull Models Vietnam, O.S. Engines Japan (O.S. Max), DLE Gas Engines, Futaba Radio Systems
 - Shipping: Pan-India Express Delivery within 24-48 Hours
 - GST Invoicing: 100% Tax Compliant B2B & Personal GST Invoices
