@@ -159,6 +159,10 @@ function mapShopifyOrder(o: any) {
       country: addrSrc.country || 'India',
       phone: addrSrc.phone || meta.phone
     },
+    cancelledAt: o.cancelled_at || null,
+    isCancelled: Boolean(o.cancelled_at) && !tagsArr.includes('skynodes_restored'),
+    isRestored: tagsArr.includes('skynodes_restored'),
+    isHiddenTest: tagsArr.includes('skynodes_hidden_test'),
     lineItems,
     tags: o.tags || '',
     note: o.note || ''
@@ -214,7 +218,7 @@ export const GET: APIRoute = async ({ url }) => {
 
     const data = await res.json();
     const rawOrders = Array.isArray(data.orders) ? data.orders : [];
-    const orders = rawOrders.map(mapShopifyOrder);
+    const orders = rawOrders.map(mapShopifyOrder).filter((o: any) => !o.isHiddenTest);
 
     return new Response(JSON.stringify({ success: true, orders }), {
       status: 200,
@@ -265,7 +269,87 @@ export const POST: APIRoute = async ({ request }) => {
     let tags = (existingOrder.tags || '').split(',').map((t: string) => t.trim()).filter(Boolean);
     let note = existingOrder.note || '';
 
-    if (action === 'fulfill' || action === 'dispatch') {
+    // Safe permanent deletion / archival for test orders
+    if (action === 'delete_test') {
+      const protectedOrders = ['#SKY-INV-2026-4552', '#SKY-INV-2026-8043'];
+      if (protectedOrders.includes(String(existingOrder.name || '').trim())) {
+        return new Response(JSON.stringify({ success: false, error: 'Protected organic order cannot be deleted.' }), {
+          status: 403,
+          headers: { 'Content-Type': 'application/json' }
+        });
+      }
+
+      // Cancel first on Shopify if not already cancelled (Shopify requires cancel before delete)
+      if (!existingOrder.cancelled_at) {
+        await fetch(`https://${SHOPIFY_DOMAIN}/admin/api/${SHOPIFY_API_VERSION}/orders/${orderId}/cancel.json`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Shopify-Access-Token': SHOPIFY_ADMIN_TOKEN
+          },
+          body: JSON.stringify({ reason: 'other', email: false })
+        });
+      }
+
+      const delRes = await fetch(`https://${SHOPIFY_DOMAIN}/admin/api/${SHOPIFY_API_VERSION}/orders/${orderId}.json`, {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Shopify-Access-Token': SHOPIFY_ADMIN_TOKEN
+        }
+      });
+
+      if (delRes.ok) {
+        return new Response(JSON.stringify({
+          success: true,
+          deleted: true,
+          message: `Test order ${existingOrder.name} permanently deleted from Shopify.`
+        }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' }
+        });
+      }
+
+      // Fallback: if Shopify blocks hard DELETE on a gateway-locked order, tag as hidden test
+      if (!tags.includes('skynodes_hidden_test')) tags.push('skynodes_hidden_test');
+      const hideRes = await fetch(`https://${SHOPIFY_DOMAIN}/admin/api/${SHOPIFY_API_VERSION}/orders/${orderId}.json`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Shopify-Access-Token': SHOPIFY_ADMIN_TOKEN
+        },
+        body: JSON.stringify({
+          order: { id: orderId, tags: tags.join(', ') }
+        })
+      });
+
+      if (!hideRes.ok) {
+        return new Response(JSON.stringify({ success: false, error: 'Failed to delete or archive test order on Shopify.' }), {
+          status: 500,
+          headers: { 'Content-Type': 'application/json' }
+        });
+      }
+
+      return new Response(JSON.stringify({
+        success: true,
+        hidden: true,
+        message: `Test order ${existingOrder.name} archived and removed from Store Orders.`
+      }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' }
+      });
+    }
+
+    // Restore accidentally cancelled real order back to Active Orders
+    if (action === 'restore') {
+      if (!tags.includes('skynodes_restored')) tags.push('skynodes_restored');
+      tags = tags.filter((t: string) => t !== 'skynodes_hidden_test');
+      const timestamp = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' });
+      const restoreNote = `[RESTORED TO ACTIVE IN ADMIN: ${timestamp}]`;
+      if (!note.includes('[RESTORED TO ACTIVE IN ADMIN:')) {
+        note = note ? `${note}\n${restoreNote}` : restoreNote;
+      }
+    } else if (action === 'fulfill' || action === 'dispatch') {
       if (!tags.includes('Fulfilled')) tags.push('Fulfilled');
       if (!tags.includes('Dispatched')) tags.push('Dispatched');
       tags = tags.filter((t: string) => t !== 'Unfulfilled');
@@ -304,9 +388,14 @@ export const POST: APIRoute = async ({ request }) => {
     }
 
     const updated = await updateRes.json();
+    let msg = 'Order updated.';
+    if (action === 'restore') msg = `Order ${existingOrder.name} restored to Active Orders!`;
+    else if (action === 'fulfill' || action === 'dispatch') msg = 'Order marked as Packed & Dispatched on Shopify!';
+    else if (action === 'unfulfill') msg = 'Order marked as Unfulfilled.';
+
     return new Response(JSON.stringify({ 
       success: true, 
-      message: action === 'fulfill' ? 'Order marked as Packed & Dispatched on Shopify!' : 'Order marked as Unfulfilled.',
+      message: msg,
       order: updated.order 
     }), {
       status: 200,

@@ -2803,6 +2803,7 @@ import '../../styles/global.css';
         <button type="button" class="cat-pill-btn" data-order-cat="fulfilled">Fulfilled (<span id="pill-cnt-orders-fulfilled">0</span>)</button>
         <button type="button" class="cat-pill-btn" data-order-cat="paid">Paid (<span id="pill-cnt-orders-paid">0</span>)</button>
         <button type="button" class="cat-pill-btn" data-order-cat="pending">Pending / COD (<span id="pill-cnt-orders-pending">0</span>)</button>
+        <button type="button" class="cat-pill-btn" data-order-cat="cancelled" style="border-color: #fecaca; color: #b91c1c;">Cancelled / Test (<span id="pill-cnt-orders-cancelled">0</span>)</button>
       </div>
 
       <!-- Search Toolbar -->
@@ -5025,11 +5026,14 @@ Official Store: https://skynodesuav.in`;
       const elUnfulfilled = document.getElementById('stat-unfulfilled-orders');
       const elFulfilled = document.getElementById('stat-fulfilled-orders');
 
-      const totalCount = orders.length;
-      const totalRev = orders.reduce((sum, o) => sum + (Number(o.totalPrice) || 0), 0);
+      const activeOrders = orders.filter(o => !o.isCancelled);
+      const cancelledOrders = orders.filter(o => o.isCancelled);
 
-      const b2bOrders = orders.filter(o => o.isB2B || (o.channel || '').toUpperCase() === 'B2B');
-      const b2cOrders = orders.filter(o => !o.isB2B && (o.channel || '').toUpperCase() !== 'B2B');
+      const totalCount = activeOrders.length;
+      const totalRev = activeOrders.reduce((sum, o) => sum + (Number(o.totalPrice) || 0), 0);
+
+      const b2bOrders = activeOrders.filter(o => o.isB2B || (o.channel || '').toUpperCase() === 'B2B');
+      const b2cOrders = activeOrders.filter(o => !o.isB2B && (o.channel || '').toUpperCase() !== 'B2B');
 
       const b2bCount = b2bOrders.length;
       const b2bRev = b2bOrders.reduce((sum, o) => sum + (Number(o.totalPrice) || 0), 0);
@@ -5037,10 +5041,10 @@ Official Store: https://skynodesuav.in`;
       const b2cCount = b2cOrders.length;
       const b2cRev = b2cOrders.reduce((sum, o) => sum + (Number(o.totalPrice) || 0), 0);
 
-      const paidCount = orders.filter(o => (o.financialStatus || '').toLowerCase() === 'paid').length;
-      const pendingCount = orders.filter(o => (o.financialStatus || '').toLowerCase() === 'pending').length;
-      const unfulfilledCount = orders.filter(o => (o.fulfillmentStatus || '').toLowerCase() !== 'fulfilled').length;
-      const fulfilledCount = orders.filter(o => (o.fulfillmentStatus || '').toLowerCase() === 'fulfilled').length;
+      const paidCount = activeOrders.filter(o => (o.financialStatus || '').toLowerCase() === 'paid').length;
+      const pendingCount = activeOrders.filter(o => (o.financialStatus || '').toLowerCase() === 'pending').length;
+      const unfulfilledCount = activeOrders.filter(o => (o.fulfillmentStatus || '').toLowerCase() !== 'fulfilled').length;
+      const fulfilledCount = activeOrders.filter(o => (o.fulfillmentStatus || '').toLowerCase() === 'fulfilled').length;
 
       if (elTotal) elTotal.textContent = totalCount.toString();
       if (elRev) elRev.textContent = `₹${totalRev.toLocaleString('en-IN')}`;
@@ -5058,6 +5062,7 @@ Official Store: https://skynodesuav.in`;
       const pFul = document.getElementById('pill-cnt-orders-fulfilled');
       const pPaid = document.getElementById('pill-cnt-orders-paid');
       const pPending = document.getElementById('pill-cnt-orders-pending');
+      const pCancelled = document.getElementById('pill-cnt-orders-cancelled');
 
       if (pAll) pAll.textContent = totalCount.toString();
       if (pB2C) pB2C.textContent = b2cCount.toString();
@@ -5066,6 +5071,7 @@ Official Store: https://skynodesuav.in`;
       if (pFul) pFul.textContent = fulfilledCount.toString();
       if (pPaid) pPaid.textContent = paidCount.toString();
       if (pPending) pPending.textContent = pendingCount.toString();
+      if (pCancelled) pCancelled.textContent = cancelledOrders.length.toString();
     }
 
     function applyOrdersFilters() {
@@ -5082,6 +5088,8 @@ Official Store: https://skynodesuav.in`;
           (o.lineItems && o.lineItems.some((li: any) => li.title && li.title.toLowerCase().includes(query)));
 
         if (!matchesQuery) return false;
+        if (filter === 'cancelled') return Boolean(o.isCancelled);
+        if (o.isCancelled) return false;
         if (filter === 'all') return true;
         if (filter === 'b2c') return !o.isB2B && (o.channel || '').toUpperCase() !== 'B2B';
         if (filter === 'b2b') return o.isB2B || (o.channel || '').toUpperCase() === 'B2B';
@@ -5165,10 +5173,24 @@ Official Store: https://skynodesuav.in`;
           <span>Details</span>
         </button>`;
 
+        const restoreBtn = o.isCancelled
+          ? `<button class="btn-table-dispatch btn-order-restore" data-id="${o.id}" style="background:#059669; border-color:#059669;" title="Restore accidentally cancelled order back to Active Orders">
+               <span>Restore</span>
+             </button>`
+          : '';
+
+        const deleteTestBtn = `<button class="btn-table-details btn-order-delete-test" data-id="${o.id}" style="color:#dc2626; border-color:#fecaca; background:#fef2f2; padding:0.35rem 0.5rem;" title="Delete or Archive Test Order">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        </button>`;
+
+        const statusBadgeExtra = o.isCancelled
+          ? `<span style="display:inline-block; margin-left:4px; padding:1px 6px; border-radius:4px; font-size:0.62rem; font-weight:800; background:#fee2e2; color:#b91c1c;">CANCELLED</span>`
+          : (o.isRestored ? `<span style="display:inline-block; margin-left:4px; padding:1px 6px; border-radius:4px; font-size:0.62rem; font-weight:800; background:#fef3c7; color:#92400e;">RESTORED</span>` : '');
+
         return `
           <tr>
             <td>
-              <div class="order-ref-title">${o.name}</div>
+              <div class="order-ref-title">${o.name}${statusBadgeExtra}</div>
               <div class="order-date-text">
                 <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                 <span>${dateStr}</span>
@@ -5194,10 +5216,11 @@ Official Store: https://skynodesuav.in`;
             </td>
             <td class="orders-actions-cell" style="text-align: right; white-space: nowrap; overflow: visible !important; text-overflow: clip !important;">
               <div class="orders-actions-group">
-                ${dispatchBtn}
+                ${o.isCancelled ? restoreBtn : dispatchBtn}
                 ${invoiceBtn}
-                ${whatsappBtn}
+                ${o.isCancelled ? '' : whatsappBtn}
                 ${detailsBtn}
+                ${deleteTestBtn}
               </div>
             </td>
           </tr>
@@ -5226,6 +5249,86 @@ Official Store: https://skynodesuav.in`;
           if (id) openWhatsAppDispatch(id);
         });
       });
+
+      document.querySelectorAll('.btn-order-delete-test').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const id = (e.currentTarget as HTMLElement).getAttribute('data-id');
+          if (id) handleDeleteTestOrder(id);
+        });
+      });
+
+      document.querySelectorAll('.btn-order-restore').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const id = (e.currentTarget as HTMLElement).getAttribute('data-id');
+          if (id) handleRestoreOrder(id);
+        });
+      });
+    }
+
+    async function handleDeleteTestOrder(orderId: string) {
+      const order = allOrders.find(item => String(item.id) === String(orderId));
+      if (!order) return;
+
+      const orderRef = (order.name || '').startsWith('#') ? order.name : '#' + (order.name || '');
+      const protectedOrders = ['#SKY-INV-2026-4552', '#SKY-INV-2026-8043'];
+      if (protectedOrders.includes(orderRef.trim())) {
+        alert(`Protected Organic Order (${orderRef}) cannot be deleted.`);
+        return;
+      }
+
+      const confirmText = prompt(
+        `Remove Test Order ${orderRef} (${order.customer?.name || 'Guest'} • ₹${Number(order.totalPrice).toLocaleString('en-IN')})?\n\nThis will cancel & delete/archive it from Shopify & Store Orders.\nType DELETE to confirm:`
+      );
+      if (!confirmText || confirmText.trim().toUpperCase() !== 'DELETE') return;
+
+      try {
+        showToast(`Removing test order ${orderRef}...`);
+        const res = await fetch('/api/admin/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ orderId, action: 'delete_test' })
+        });
+        const data = await res.json();
+        if (data.success) {
+          allOrders = allOrders.filter(item => String(item.id) !== String(orderId));
+          updateOrdersMetrics(allOrders);
+          applyOrdersFilters();
+          showToast(data.message || `Test order ${orderRef} removed.`);
+        } else {
+          alert('Failed to remove order: ' + (data.error || 'Unknown error'));
+        }
+      } catch (err: any) {
+        alert('Network error removing order: ' + err.message);
+      }
+    }
+
+    async function handleRestoreOrder(orderId: string) {
+      const order = allOrders.find(item => String(item.id) === String(orderId));
+      if (!order) return;
+
+      const orderRef = (order.name || '').startsWith('#') ? order.name : '#' + (order.name || '');
+      if (!confirm(`Restore ${orderRef} back to Active Orders?`)) return;
+
+      try {
+        showToast(`Restoring ${orderRef} to Active Orders...`);
+        const res = await fetch('/api/admin/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ orderId, action: 'restore' })
+        });
+        const data = await res.json();
+        if (data.success) {
+          order.isCancelled = false;
+          order.isRestored = true;
+          updateOrdersMetrics(allOrders);
+          applyOrdersFilters();
+          showToast(data.message || `${orderRef} restored to Active Orders!`);
+        } else {
+          alert('Failed to restore order: ' + (data.error || 'Unknown error'));
+        }
+      } catch (err: any) {
+        alert('Network error restoring order: ' + err.message);
+      }
     }
 
     function openOrderDetailsModal(orderId: string) {
