@@ -406,11 +406,11 @@ Astro.response.headers.set('X-Robots-Tag', 'all');
             <a href={`/blog/${mp.slug}`} class="more-guide-card">
               <div class="more-img-wrap">
                 <img src={mp.image} alt={mp.title} class="more-guide-img" loading="lazy" />
-                <span class="more-cat-tag">{mp.category}</span>
+                <span class="more-cat-tag">{mp.category.replace(/&amp;/g, '&')}</span>
               </div>
               <div class="more-guide-content">
                 <h4 class="more-guide-h">{mp.title.replace(/&amp;/g, '&')}</h4>
-                <p class="more-guide-excerpt">{mp.excerpt}</p>
+                <p class="more-guide-excerpt">{mp.excerpt.replace(/&amp;/g, '&')}</p>
                 <div class="more-guide-footer">
                   <span class="more-guide-date">📅 {mp.date}</span>
                   <span class="more-read-link">READ ➔</span>
