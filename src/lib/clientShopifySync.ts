@@ -420,7 +420,9 @@ export async function fetchLiveShopifyProducts(): Promise<LiveProduct[] | null> 
         tags: tagsLower,
         price,
         originalPrice: compareAtPrice,
-        discountBadge: customBadge,
+        discountBadge: (compareAtPrice > price && Math.round(((compareAtPrice - price) / compareAtPrice) * 100) > 0)
+          ? `${Math.round(((compareAtPrice - price) / compareAtPrice) * 100)}% OFF`
+          : customBadge,
         prepaidDiscountPct,
         gstRate,
         hsnCode,

@@ -10,10 +10,21 @@ import '../../styles/global.css';
 
 export const prerender = false;
 
-const posts = await getAllBlogPosts();
+const decodeHtml = (s: string) => String(s || '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+const posts = rawPosts.map(p => ({
+  ...p,
+  category: decodeHtml(String(p.category || 'Engine Tuning').trim()),
+  title: decodeHtml(p.title),
+  excerpt: decodeHtml(p.excerpt)
+}));
 
-// Extract unique categories
-const categories = ['ALL', ...Array.from(new Set(posts.map(p => p.category)))];
+// Deduplicate categories case-insensitively
+const catMap = new Map<string, string>();
+for (const p of posts) {
+  const key = p.category.toUpperCase();
+  if (!catMap.has(key)) catMap.set(key, p.category);
+}
+const categories = ['ALL', ...Array.from(catMap.values())];
 
 const featuredPost = posts[0];
 const standardPosts = posts.slice(1);

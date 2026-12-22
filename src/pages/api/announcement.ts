@@ -5,7 +5,10 @@ export const prerender = false;
 
 export const GET: APIRoute = async () => {
   try {
-    const announcement = await getStoreAnnouncement();
+    const rawAnnouncement = await getStoreAnnouncement();
+    const endTs = rawAnnouncement?.endDate ? new Date(rawAnnouncement.endDate).getTime() : 0;
+    const isExpired = !endTs || isNaN(endTs) || endTs <= Date.now();
+    const announcement = isExpired ? { ...rawAnnouncement, enabled: false } : rawAnnouncement;
     return new Response(JSON.stringify({ success: true, announcement }), {
       status: 200,
       headers: { 

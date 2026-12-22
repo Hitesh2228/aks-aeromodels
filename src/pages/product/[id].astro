@@ -670,6 +670,14 @@ const faqSchema = (product.faqList && product.faqList.length > 0) ? {
                 product.faqList.map(f => (
                   <p class="acc-paragraph" style="margin-bottom: 0.6rem;"><strong>Q: {f.q}</strong><br/>A: {f.a}</p>
                 ))
+              ) : product.category === 'balsa-wood' ? (
+                <p class="acc-paragraph"><strong>Q: How are balsa sheets packed to prevent warping?</strong><br/>A: Every balsa order ships sandwiched between rigid protective boards inside Triple-Layer Armor Cartons.</p>
+              ) : product.category === 'radio-receiver' ? (
+                <p class="acc-paragraph"><strong>Q: Is this 2.4GHz transmitter WPC/DGCA compliant in India?</strong><br/>A: Yes, 2.4GHz spread-spectrum systems operate within India's de-licensed ISM band.</p>
+              ) : product.category === 'aeromodels' ? (
+                <p class="acc-paragraph"><strong>Q: What comes inside the ARF airframe box?</strong><br/>A: Factory-covered balsa/ply airframe, fiberglass cowl, wing joiner, landing gear, and hardware pack (powerplant &amp; radio sold separately).</p>
+              ) : product.category === 'accessories' ? (
+                <p class="acc-paragraph"><strong>Q: Is this accessory compatible with standard RC setups?</strong><br/>A: Yes, engineered for standard hobby nitro, petrol, and electric RC aeromodelling setups.</p>
               ) : (
                 <p class="acc-paragraph"><strong>Q: Is fuel included in the box?</strong><br/>A: Fuel is shipped separately due to hazardous cargo regulations. We recommend 10-15% nitro fuel blend.</p>
               )}
@@ -683,7 +691,17 @@ const faqSchema = (product.faqList && product.faqList.length > 0) ? {
             </button>
             <div class="pdf-acc-content">
               <p class="acc-paragraph" id="pdp-material-content">
-                {product.materialText || 'Contest grade AAA balsa wood, aircraft grade 6061-T6 aluminum, hardened alloy steel crankshaft, and high temperature ABL cylinder liner.'}
+                {product.materialText || (
+                  product.category === 'balsa-wood'
+                    ? 'Kiln-dried, quarter-grain AAA contest-grade Ecuadorian balsa wood (100x1000mm), precision-sanded to uniform thickness.'
+                    : product.category === 'radio-receiver'
+                      ? 'High-impact precision-molded transmitter chassis, dual-ball-bearing gimbals, and gold-plated S.BUS telemetry connectors.'
+                      : product.category === 'aeromodels'
+                        ? 'Laser-cut lightweight balsa & aircraft-grade plywood construction covered in genuine German Oracover film with painted fiberglass cowl.'
+                        : product.category === 'accessories'
+                          ? 'Heavy-duty CNC aluminum, Viton fuel-resistant seals, and high-grade composite hardware built for field reliability.'
+                          : 'Aircraft grade 6061-T6 aluminum crankcase, hardened alloy steel crankshaft, and high-temperature precision cylinder liner.'
+                )}
               </p>
             </div>
           </div>
@@ -695,7 +713,7 @@ const faqSchema = (product.faqList && product.faqList.length > 0) ? {
             </button>
             <div class="pdf-acc-content">
               <p class="acc-paragraph" id="pdp-warranty-info-text">
-                <span id="pdp-warranty-desc">Includes {product.warrantyPeriod || '1-Year'} Official Manufacturer Warranty and official GST Input Tax Credit (ITC) invoice for personal & B2B orders.</span>
+                <span id="pdp-warranty-desc">Includes {(product.warrantyPeriod || '1-Year').toLowerCase().includes('warranty') ? product.warrantyPeriod : `${product.warrantyPeriod || '1-Year'} Official Manufacturer Warranty`} and official GST Input Tax Credit (ITC) invoice for personal &amp; B2B orders.</span>
                 <span id="pdp-hsn-gst-line" style="display: block; margin-top: 6px; font-weight: 500; color: #333;">
                   HSN Code: <strong id="pdp-hsn-code">{product.hsnCode || '9503'}</strong> | GST Slab: <strong id="pdp-gst-rate">{product.gstRate || 18}%</strong> <span id="pdp-base-price">{basePriceText}</span>
                 </span>
@@ -705,12 +723,22 @@ const faqSchema = (product.faqList && product.faqList.length > 0) ? {
 
           <div class="pdf-acc-row">
             <button type="button" class="pdf-acc-header">
-              <span>How To Use & Break-In Steps</span>
+              <span>{product.category === 'engine' ? 'How To Use & Break-In Steps' : 'Usage & Handling Guide'}</span>
               <span class="pdf-acc-icon">+</span>
             </button>
             <div class="pdf-acc-content">
               <p class="acc-paragraph" id="pdp-howtouse-content">
-                {product.howToUseText || 'Run 4-5 thermal heat cycles on rich needle setting before full throttle flying. Use 10-15% synthetic castor oil blend fuel for maximum bearing protection.'}
+                {product.howToUseText || (
+                  product.category === 'balsa-wood'
+                    ? 'Store sheets flat in a dry room away from direct moisture. Use a sharp hobby blade or laser cutter for clean rib and former edges.'
+                    : product.category === 'radio-receiver'
+                      ? 'Bind receiver in range-check mode before first flight, verify fail-safe throttle cut, and route dual antennas at 90 degrees.'
+                      : product.category === 'aeromodels'
+                        ? 'Check CG (Center of Gravity) per manual, apply medium threadlocker on all metal-to-metal bolts, and verify control surface throws before maiden flight.'
+                        : product.category === 'accessories'
+                          ? 'Inspect connectors, fuel lines, and battery polarity before field operation. Clean residue after flying sessions.'
+                          : 'Run 4-5 thermal heat cycles on rich needle setting before full throttle flying. Use 10-15% synthetic/castor oil blend fuel for bearing protection.'
+                )}
               </p>
             </div>
           </div>
@@ -2666,7 +2694,12 @@ const faqSchema = (product.faqList && product.faqList.length > 0) ? {
         const grid = document.getElementById('recently-viewed-grid');
         if (!sec || !grid || !currentProd) return;
 
-        const history = getRecentlyViewedProducts().filter(p => p.id !== currentProd.id);
+        const history = getRecentlyViewedProducts().filter(p =>
+          p && p.id && p.id !== currentProd.id &&
+          p.id !== 'skynodes-skymaster-55cc-twin-gas-engine' &&
+          p.image && String(p.image).trim().length > 0 &&
+          (allProdsList.length === 0 || allProdsList.some((ap: any) => ap.id === p.id))
+        );
         if (history.length === 0) return;
 
         sec.style.display = 'block';
@@ -3675,7 +3708,10 @@ const faqSchema = (product.faqList && product.faqList.length > 0) ? {
             // 7d. Update Warranty, HSN & GST info
             if (match.warrantyPeriod) {
               const wDesc = document.getElementById('pdp-warranty-desc');
-              if (wDesc) wDesc.textContent = `Includes ${match.warrantyPeriod} Official Manufacturer Warranty and official GST Input Tax Credit (ITC) invoice for personal & B2B orders.`;
+              const wLabel = String(match.warrantyPeriod || '1-Year').toLowerCase().includes('warranty')
+                ? match.warrantyPeriod
+                : `${match.warrantyPeriod} Official Manufacturer Warranty`;
+              if (wDesc) wDesc.textContent = `Includes ${wLabel} and official GST Input Tax Credit (ITC) invoice for personal & B2B orders.`;
             }
             if (match.hsnCode) {
               const hsnEl = document.getElementById('pdp-hsn-code');

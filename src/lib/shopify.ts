@@ -543,7 +543,15 @@ export function mapShopifyToProduct(sp: ShopifyProduct, idx = 0): Product {
       if (eqIdx !== -1) {
         const k = rest.substring(0, eqIdx).trim();
         const v = rest.substring(eqIdx + 1).trim();
-        if (k && v) dynamicSpecs[k] = v;
+        if (k && v) {
+          const existingStaticVal = staticProd?.specs?.[k];
+          // Avoid overwriting full static specs when Shopify splits a tag value on commas (e.g. "16,000 RPM")
+          if (existingStaticVal && existingStaticVal.startsWith(v + ',')) {
+            dynamicSpecs[k] = existingStaticVal;
+          } else {
+            dynamicSpecs[k] = v;
+          }
+        }
       }
     }
   }
@@ -574,7 +582,9 @@ export function mapShopifyToProduct(sp: ShopifyProduct, idx = 0): Product {
     tags: Array.isArray(sp.tags) ? sp.tags : (typeof sp.tags === 'string' ? sp.tags.split(',').map((t: string) => t.trim()) : []),
     price: price,
     originalPrice: origPrice,
-    discountBadge: embeddedMetadata?.discountBadge || customBadge || staticProd?.discountBadge,
+    discountBadge: (origPrice > price && Math.round(((origPrice - price) / origPrice) * 100) > 0)
+      ? `${Math.round(((origPrice - price) / origPrice) * 100)}% OFF`
+      : (embeddedMetadata?.discountBadge || customBadge || staticProd?.discountBadge),
     prepaidDiscountPct,
     gstRate: embeddedMetadata?.gstRate ?? (gstVal ? gstRate : (staticProd?.gstRate || 18)),
     hsnCode: embeddedMetadata?.hsnCode || hsnCode || staticProd?.hsnCode || '95030020',
@@ -583,7 +593,7 @@ export function mapShopifyToProduct(sp: ShopifyProduct, idx = 0): Product {
     warrantyPeriod: embeddedMetadata?.warrantyPeriod || warrantyPeriod || staticProd?.warrantyPeriod || '1-Year Official Warranty',
     youtubeVideoId: embeddedMetadata?.youtubeVideoId || youtubeVideoId || staticProd?.youtubeVideoId,
     rating: staticProd?.rating || 4.9,
-    reviewsCount: 6, // Matches exact actual reviews on PDP
+    reviewsCount: staticProd?.reviewsCount || 3,
     isBestseller: embeddedMetadata?.isBestseller ?? isBestsellerTag,
     isNewArrival: embeddedMetadata?.isNewArrival ?? isNewArrivalTag,
     isCrazyDeal: embeddedMetadata?.isCrazyDeal ?? isCrazyDealTag,
