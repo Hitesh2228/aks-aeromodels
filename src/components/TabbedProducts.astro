@@ -3,11 +3,12 @@ import { getCombinedProducts } from '../lib/shopify';
 
 const PRODUCTS = await getCombinedProducts();
 
-let bestsellers = PRODUCTS.filter(p => p.isBestseller).slice(0, 8);
-if (bestsellers.length === 0) bestsellers = PRODUCTS.slice(0, 8);
+const inStockProducts = PRODUCTS.filter(p => p.inStock !== false && (p.stock === undefined || p.stock > 0));
+let bestsellers = inStockProducts.filter(p => p.isBestseller).slice(0, 8);
+if (bestsellers.length === 0) bestsellers = inStockProducts.slice(0, 8);
 
-let newArrivals = PRODUCTS.filter(p => p.isNewArrival).slice(0, 8);
-if (newArrivals.length === 0) newArrivals = PRODUCTS.slice(4, 12);
+let newArrivals = inStockProducts.filter(p => p.isNewArrival).slice(0, 8);
+if (newArrivals.length === 0) newArrivals = inStockProducts.slice(4, 12);
 ---
 
 <section class="bellavita-tabbed-section">

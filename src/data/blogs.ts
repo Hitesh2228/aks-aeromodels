@@ -46,7 +46,7 @@ export const FALLBACK_POSTS: BlogPost[] = [
       <div class="pilot-briefing">
         <div class="briefing-title">📋 PILOT BRIEFING & TECHNICAL OBJECTIVE</div>
         <p>A brand new <strong>O.S. Max two-stroke glow engine</strong>—such as the legendary <a href="/product/eng-1" class="inline-blog-link">O.S. Max .46 AX II</a>—is a masterpiece of Japanese precision metallurgy. Unlike automotive internal combustion engines, model glow powerplants do not employ mechanical steel piston rings in their Advanced Bimetallic Liner (ABL) and ABC specifications. The hermetic seal between the brass cylinder sleeve and high-silicon aluminum piston relies exclusively on a microscopically machined geometric taper.</p>
-        <p>Executing a disciplined 60-minute thermal break-in on a test bench ensures instantaneous throttle response, reliable idle, and more than 300 flight hours of reliable compression. As the authorized distributor for O.S. Engines in India, <strong>SKYNODES UAV (Devlali Camp, Nashik, Maharashtra)</strong> maintains factory-sealed inventory backed by official inspection certificates, break-in needle configurations, and express insured pan-India dispatch.</p>
+        <p>Executing a disciplined 60-minute thermal break-in on a test bench ensures instantaneous throttle response, reliable idle, and more than 300 flight hours of reliable compression. As the authorized distributor for O.S. Engines in India, <strong>SKYNODES UAV (Deolali Camp, Nashik, Maharashtra)</strong> maintains factory-sealed inventory backed by official inspection certificates, break-in needle configurations, and express insured pan-India dispatch.</p>
       </div>
 
       <h2 id="bench-setup">1. Safe Bench Mounting & Fuel Lubrication Setup</h2>
@@ -107,7 +107,7 @@ export const FALLBACK_POSTS: BlogPost[] = [
         </div>
         <div class="aeo-faq-item">
           <h4>Q: Where can I buy genuine factory-sealed O.S. Engines in India with GST billing?</h4>
-          <p><strong>A:</strong> SKYNODES UAV is an authorized distribution channel for O.S. Engines Japan. All engines ship factory sealed from our Devlali Camp, Nashik facility with an official 18% GST Input Tax Credit (ITC) commercial invoice.</p>
+          <p><strong>A:</strong> SKYNODES UAV is an authorized distribution channel for O.S. Engines Japan. All engines ship factory sealed from our Deolali Camp, Nashik facility with an official 18% GST Input Tax Credit (ITC) commercial invoice.</p>
         </div>
         <div class="aeo-faq-item">
           <h4>Q: What glow plug should I run in an O.S. Max .46 AX II?</h4>
@@ -142,7 +142,7 @@ export const FALLBACK_POSTS: BlogPost[] = [
       <div class="pilot-briefing">
         <div class="briefing-title">📋 FLIGHT INSTRUCTOR BRIEFING & AIRFRAME DYNAMICS</div>
         <p>Entering scale radio-controlled flight demands an airframe that affords you the split-seconds necessary to recognize orientation, react, and recover. For over two decades, Vietnam's <strong>Seagull Models</strong> has stood as the global benchmark for Almost-Ready-to-Fly (ARF) trainers, constructed from precision laser-cut contest balsa and aviation plywood covered in authentic German Oracover. If you are deciding between the <a href="/product/sea-4" class="inline-blog-link">Seagull Boomerang V3 (61" Span)</a> and the <strong>Arising Star V2 (63" Span)</strong>, here is how both airframes behave on Indian club strips.</p>
-        <p>Both models are officially distributed in India by <strong>SKYNODES UAV</strong> with verified factory spare parts support (replacement fiberglass cowls, landing gear wire, and molded canopies) dispatched from our Devlali Camp, Nashik hangar.</p>
+        <p>Both models are officially distributed in India by <strong>SKYNODES UAV</strong> with verified factory spare parts support (replacement fiberglass cowls, landing gear wire, and molded canopies) dispatched from our Deolali Camp, Nashik hangar.</p>
       </div>
 
       <h2 id="aerodynamic-profile">1. Airfoil Profiles and Dihedral Self-Correction</h2>
@@ -412,7 +412,7 @@ export const FALLBACK_POSTS: BlogPost[] = [
       <div class="pilot-briefing">
         <div class="briefing-title">📋 PROPULSION DECISION MATRIX</div>
         <p>Every aeromodeller faces the fundamental question when outfitting a new scale airframe: <em>Should I mount a classic high-RPM nitro glow engine, bolt on an economical 2-stroke gasoline powerplant, or install a clean brushless electric motor?</em> Each powertrain presents unique torque curves, field rituals, and operational costs under Indian conditions.</p>
-        <p><strong>SKYNODES UAV (Devlali Camp, Nashik)</strong> provides official distribution for both Japanese <a href="/product/eng-1" class="inline-blog-link">O.S. Max Nitro Engines</a> and electronic CDI <a href="/product/eng-2" class="inline-blog-link">DLE Gasoline Powerplants</a> with verified bench-tuning specs and institutional GST billing.</p>
+        <p><strong>SKYNODES UAV (Deolali Camp, Nashik)</strong> provides official distribution for both Japanese <a href="/product/eng-1" class="inline-blog-link">O.S. Max Nitro Engines</a> and electronic CDI <a href="/product/eng-2" class="inline-blog-link">DLE Gasoline Powerplants</a> with verified bench-tuning specs and institutional GST billing.</p>
       </div>
 
       <h2 id="nitro-overview">1. Nitro Glow Engines: High-RPM Purity & Scale Sound</h2>
@@ -557,7 +557,7 @@ export const FALLBACK_POSTS: BlogPost[] = [
       <div class="pilot-briefing">
         <div class="briefing-title">📋 GIANT SCALE PILOT BRIEFING & POWER CURVE</div>
         <p>Upgrading to giant scale gasoline powerplants like the <a href="/product/eng-2" class="inline-blog-link">DLE 65cc Gas Engine</a> completely transforms the flight performance of large airframes. Delivering an astounding <strong>8.5 Horsepower at 8,500 RPM</strong>, the DLE 65cc provides unlimited vertical climb authority for models in the 85" to 122" category (such as the <a href="/product/sea-1" class="inline-blog-link">Champion Decathlon 122" V2</a>). However, gas engines require precise setup of Walbro diaphragm carburetors, auto-advance CDI ignitions, and fuel-oil ratios.</p>
-        <p><strong>SKYNODES UAV (Devlali Camp, Nashik, Maharashtra)</strong> imports factory-sealed DLE Engines with official serial certificates, in-house technical tuning guidance, and 18% GST tax invoices.</p>
+        <p><strong>SKYNODES UAV (Deolali Camp, Nashik, Maharashtra)</strong> imports factory-sealed DLE Engines with official serial certificates, in-house technical tuning guidance, and 18% GST tax invoices.</p>
       </div>
 
       <h2 id="firewall-mounting">1. Firewall Standoff Rigging & Anti-Vibration Security</h2>
@@ -781,7 +781,7 @@ export const FALLBACK_POSTS: BlogPost[] = [
       <div class="pilot-briefing">
         <div class="briefing-title">📋 AVIONICS SYSTEM BRIEFING & SERIAL ARCHITECTURE</div>
         <p>In modern multi-servo aircraft—such as giant scale aerobats like the <a href="/product/sea-1" class="inline-blog-link">Decathlon 122" V2</a>, twin-engine scale planes, or commercial UAV platforms—traditional PWM servo wiring creates an unwieldy tangle of 8 to 14 individual extension leads. Each connector represents a failure risk. <strong>Futaba S.BUS (Serial Bus)</strong> revolutionizes radio control by transmitting all control channels down a single serial digital bus.</p>
-        <p><strong>SKYNODES UAV (Devlali Camp, Nashik)</strong> supplies certified Futaba S.BUS receivers, <a href="/product/acc-1" class="inline-blog-link">Futaba S-U300 Digital Servos</a>, and heavy-duty bus cables with full manufacturer warranty and GST tax invoices.</p>
+        <p><strong>SKYNODES UAV (Deolali Camp, Nashik)</strong> supplies certified Futaba S.BUS receivers, <a href="/product/acc-1" class="inline-blog-link">Futaba S-U300 Digital Servos</a>, and heavy-duty bus cables with full manufacturer warranty and GST tax invoices.</p>
       </div>
 
       <h2 id="pwm-vs-sbus">1. Traditional PWM Clutter vs S.BUS Simplicity</h2>
@@ -920,7 +920,7 @@ export const FALLBACK_POSTS: BlogPost[] = [
       <div class="pilot-briefing">
         <div class="briefing-title">📋 MASTER CRAFTSMAN WORKSHOP BRIEFING</div>
         <p>While lightweight 1.5mm and 2mm balsa sheets dominate wing rib capstrips and curved sheeting (as covered in our <a href="/blog/balsa-wood-density-guide" class="inline-blog-link">Balsa Wood Density & Grain Cuts Guide</a>), building true scale masterpieces requires working with heavy structural balsa planks ranging from <strong>4mm up to 15mm thickness</strong>.</p>
-        <p><strong>SKYNODES UAV (Devlali Camp, Nashik)</strong> maintains dedicated stocks of <a href="/product/bal-7" class="inline-blog-link">Heavy Structural Balsa Planks (4mm to 15mm)</a>, carefully seasoned to eliminate warping and dispatched across India in rigid wooden armor packaging.</p>
+        <p><strong>SKYNODES UAV (Deolali Camp, Nashik)</strong> maintains dedicated stocks of <a href="/product/bal-7" class="inline-blog-link">Heavy Structural Balsa Planks (4mm to 15mm)</a>, carefully seasoned to eliminate warping and dispatched across India in rigid wooden armor packaging.</p>
       </div>
 
       <h2 id="thickness-guide">1. Selecting the Right Thickness for Every Airframe Location</h2>
@@ -1009,7 +1009,7 @@ export const FALLBACK_POSTS: BlogPost[] = [
     contentHtml: `
       <div id="college-reality" class="pilot-briefing">
         <div class="briefing-title">📋 WORKSHOP NOTES: LESSONS FROM SUPPORTING 40+ INDIAN UNIVERSITY TEAMS</div>
-        <p>Every January and February at our Devlali Camp workshop in Nashik, our phone rings nonstop with urgent calls from SAE Aero Design and AIAA DBF student teams across Pune, Chennai, Bengaluru, and Kanpur.</p>
+        <p>Every January and February at our Deolali Camp workshop in Nashik, our phone rings nonstop with urgent calls from SAE Aero Design and AIAA DBF student teams across Pune, Chennai, Bengaluru, and Kanpur.</p>
         <p>Almost every crisis comes down to the same two mistakes: buying warped local hardware-store balsa that snaps on the first payload drop test, or waiting until the last week to source genuine <a href="/product/eng-1" class="inline-blog-link">O.S. Max nitro engines</a> and legal 2.4GHz radios with proper college GST billing.</p>
       </div>
 

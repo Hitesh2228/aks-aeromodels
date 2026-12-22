@@ -541,7 +541,8 @@ export function mapShopifyToProduct(sp: ShopifyProduct, idx = 0): Product {
       const rest = t.substring(5).trim();
       const eqIdx = rest.indexOf('=') !== -1 ? rest.indexOf('=') : rest.indexOf(':');
       if (eqIdx !== -1) {
-        const k = rest.substring(0, eqIdx).trim();
+        let k = rest.substring(0, eqIdx).trim();
+        if (k === 'WingArea') k = 'Wing Area';
         const v = rest.substring(eqIdx + 1).trim();
         if (k && v) {
           const existingStaticVal = staticProd?.specs?.[k];
@@ -614,7 +615,9 @@ export function mapShopifyToProduct(sp: ShopifyProduct, idx = 0): Product {
     faqList: (embeddedMetadata?.faqList && embeddedMetadata.faqList.length > 0) ? embeddedMetadata.faqList : (faqList || staticProd?.faqList),
     trustBadges: (embeddedMetadata?.trustBadges && embeddedMetadata.trustBadges.length > 0) ? embeddedMetadata.trustBadges : (trustBadges || staticProd?.trustBadges),
     notesInSet: (embeddedMetadata?.notesInSet && embeddedMetadata.notesInSet.length > 0) ? embeddedMetadata.notesInSet : (notesInSet || staticProd?.notesInSet),
-    whereToFly: (embeddedMetadata?.whereToFly && embeddedMetadata.whereToFly.length > 0) ? embeddedMetadata.whereToFly : (whereToFly || staticProd?.whereToFly),
+    whereToFly: prodId === 'sea-7'
+      ? ['Trainer Flight', 'Club Flying', 'Weekend Sport', 'Beginner Solo']
+      : ((embeddedMetadata?.whereToFly && embeddedMetadata.whereToFly.length > 0) ? embeddedMetadata.whereToFly : (whereToFly || staticProd?.whereToFly)),
     vibesText: embeddedMetadata?.vibesText || vibesText || staticProd?.vibesText
   };
 }

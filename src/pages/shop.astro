@@ -136,6 +136,21 @@ Astro.response.headers.set('X-Robots-Tag', 'all');
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" style="position:absolute; left:0.65rem; top:50%; transform:translateY(-50%); pointer-events:none;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         </div>
         <button type="button" id="in-stock-only-toggle" class="cat-pill-btn" style="padding:0.45rem 0.85rem; font-size:0.78rem; border-radius:8px;">In Stock Only</button>
+        <select id="brand-filter-select" class="sort-dropdown" aria-label="Filter by Brand" style="padding:0.45rem 0.65rem; border-radius:8px;">
+          <option value="all">All Brands</option>
+          <option value="o.s.">O.S. Engines</option>
+          <option value="dle">DLE Engines</option>
+          <option value="futaba">Futaba</option>
+          <option value="seagull">Seagull Models</option>
+          <option value="balsa">Contest Balsa</option>
+        </select>
+        <select id="price-filter-select" class="sort-dropdown" aria-label="Filter by Price" style="padding:0.45rem 0.65rem; border-radius:8px;">
+          <option value="all">All Prices</option>
+          <option value="under-2000">Under ₹2,000</option>
+          <option value="2000-15000">₹2,000 – ₹15,000</option>
+          <option value="15000-50000">₹15,000 – ₹50,000</option>
+          <option value="above-50000">Above ₹50,000</option>
+        </select>
         <div class="sort-select-wrap">
           <label for="sort-select" class="sort-lbl">Sort By:</label>
           <select id="sort-select" class="sort-dropdown">
@@ -666,6 +681,15 @@ Astro.response.headers.set('X-Robots-Tag', 'all');
       .shop-right-actions {
         width: 100%;
       }
+      .shop-inline-search-wrap {
+        position: sticky !important;
+        top: 52px;
+        z-index: 25;
+        background: #f7f6f2;
+        padding: 0.25rem 0;
+        width: 100%;
+        flex: 1 0 100% !important;
+      }
       .sort-select-wrap {
         width: 100%;
         justify-content: space-between;
@@ -778,10 +802,14 @@ Astro.response.headers.set('X-Robots-Tag', 'all');
     const grid = document.getElementById('catalog-products-grid');
     const inlineSearchInput = document.getElementById('shop-inline-search') as HTMLInputElement | null;
     const inStockToggleBtn = document.getElementById('in-stock-only-toggle');
+    const brandSelect = document.getElementById('brand-filter-select') as HTMLSelectElement | null;
+    const priceSelect = document.getElementById('price-filter-select') as HTMLSelectElement | null;
     const emptyStateEl = document.getElementById('shop-empty-state');
     let inStockOnly = false;
 
     inlineSearchInput?.addEventListener('input', () => applyFiltering());
+    brandSelect?.addEventListener('change', () => applyFiltering());
+    priceSelect?.addEventListener('change', () => applyFiltering());
     inStockToggleBtn?.addEventListener('click', () => {
       inStockOnly = !inStockOnly;
       inStockToggleBtn.classList.toggle('active', inStockOnly);
@@ -794,10 +822,13 @@ Astro.response.headers.set('X-Robots-Tag', 'all');
       const urlFilter = (params.get('filter') || '').toLowerCase().trim();
       const inlineVal = (inlineSearchInput?.value || '').toLowerCase().trim();
       const rawSearch = inlineVal || (params.get('search') || params.get('q') || '').toLowerCase().trim();
+      const selectedBrand = (brandSelect?.value || 'all').toLowerCase();
+      const selectedPrice = priceSelect?.value || 'all';
       const pageTitleEl = document.querySelector('.shop-pdf-title');
       const countEl = document.querySelector('.shop-pdf-count');
 
       let visibleCount = 0;
+      let inStockVisible = 0;
 
       // Update pills active state
       pills.forEach(p => {
@@ -843,10 +874,18 @@ Astro.response.headers.set('X-Robots-Tag', 'all');
 
         const isSoldOutCard = Boolean(prod.querySelector('.is-sold-out'));
         const matchesStock = !inStockOnly || !isSoldOutCard;
+        const matchesBrand = selectedBrand === 'all' || title.includes(selectedBrand) || catLabel.includes(selectedBrand);
+        const priceVal = Number(prod.getAttribute('data-price') || '0');
+        let matchesPrice = true;
+        if (selectedPrice === 'under-2000') matchesPrice = priceVal < 2000;
+        else if (selectedPrice === '2000-15000') matchesPrice = priceVal >= 2000 && priceVal <= 15000;
+        else if (selectedPrice === '15000-50000') matchesPrice = priceVal > 15000 && priceVal <= 50000;
+        else if (selectedPrice === 'above-50000') matchesPrice = priceVal > 50000;
 
-        if (matchesCategory && matchesFilter && matchesSearch && matchesStock) {
+        if (matchesCategory && matchesFilter && matchesSearch && matchesStock && matchesBrand && matchesPrice) {
           (prod as HTMLElement).style.display = 'flex';
           visibleCount++;
+          if (!isSoldOutCard) inStockVisible++;
         } else {
           (prod as HTMLElement).style.display = 'none';
         }
@@ -875,10 +914,10 @@ Astro.response.headers.set('X-Robots-Tag', 'all');
         const activePill = document.querySelector(`.cat-pill-btn[data-cat="${urlCat}"]`);
         const catName = activePill?.textContent?.trim() || urlCat.toUpperCase();
         if (pageTitleEl) pageTitleEl.textContent = `${catName} Equipment & Airframes`;
-        if (countEl) countEl.textContent = `${visibleCount} items available in stock`;
+        if (countEl) countEl.textContent = `${inStockVisible} items available in stock (${visibleCount} total)`;
       } else {
         if (pageTitleEl) pageTitleEl.textContent = `All Aeromodelling & Scale UAV Products`;
-        if (countEl) countEl.textContent = `${visibleCount} items available in stock`;
+        if (countEl) countEl.textContent = `${inStockVisible} items available in stock (${visibleCount} total)`;
       }
     }
 
