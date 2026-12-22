@@ -63,7 +63,16 @@ const CATEGORY_ITEMS = [
 
 <section class="bellavita-categories-section">
   <div class="container">
-    <h2 class="bellavita-title">LUXURY CATEGORIES</h2>
+    <div class="arch-section-header">
+      <div>
+        <span class="arch-eyebrow">/ 01 — FLIGHT HARDWARE /</span>
+        <h2 class="bellavita-title" style="text-align: left; margin-bottom: 0;">AEROSPACE CATEGORIES</h2>
+      </div>
+      <a href="/shop" class="arch-link">
+        <span>Browse All 45+ Gears</span>
+        <span class="arch-arrow">↗</span>
+      </a>
+    </div>
 
     <div class="category-cards-grid">
       {CATEGORY_ITEMS.map(cat => (
@@ -87,17 +96,57 @@ const CATEGORY_ITEMS = [
 
 <style>
   .bellavita-categories-section {
-    padding: 3rem 0;
-    background: #ffffff;
-    border-bottom: 1px solid var(--border-subtle);
+    padding: 4.25rem 0;
+    background: #f7f6f2;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  }
+  .arch-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    margin-bottom: 2.25rem;
+    flex-wrap: wrap;
+  }
+  .arch-eyebrow {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: rgba(17, 17, 17, 0.55);
+    margin-bottom: 0.45rem;
+  }
+  .arch-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #111111;
+    text-decoration: none;
+    border-bottom: 1.5px solid #111111;
+    padding-bottom: 3px;
+    transition: all 0.25s ease;
+  }
+  .arch-link:hover {
+    color: #3b0811;
+    border-color: #3b0811;
+  }
+  .arch-link:hover .arch-arrow {
+    transform: translate(2px, -2px);
+  }
+  .arch-arrow {
+    display: inline-block;
+    transition: transform 0.25s ease;
   }
   .bellavita-title {
     font-family: var(--font-display);
-    font-size: 1.5rem;
+    font-size: clamp(1.45rem, 2.5vw, 2rem);
     text-align: center;
-    letter-spacing: 0.1em;
+    letter-spacing: -0.02em;
+    font-weight: 800;
     margin-bottom: 2rem;
-    color: #1a1a1a;
+    color: #111111;
   }
 
   .category-cards-grid {

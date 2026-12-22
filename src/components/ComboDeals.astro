@@ -20,8 +20,11 @@ const homepageDeals = crazyDealProducts.length > 0 ? crazyDealProducts.slice(0, 
 <section class="bellavita-deals-section">
   <div class="container">
     <div class="deals-header-row flex-between">
-      <h2 class="bellavita-title">CRAZY DEALS</h2>
-      <a href="/shop?filter=crazy-deals" class="view-all-link" id="deals-view-all-link">VIEW ALL CRAZY DEALS ({crazyDealProducts.length}) →</a>
+      <div>
+        <span style="display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; color: rgba(255,255,255,0.55); margin-bottom: 0.45rem;">/ 03 — LIMITED TIME OFFERS /</span>
+        <h2 class="bellavita-title">CRAZY DEALS</h2>
+      </div>
+      <a href="/shop?filter=crazy-deals" class="view-all-link" id="deals-view-all-link">VIEW ALL CRAZY DEALS ({crazyDealProducts.length}) ↗</a>
     </div>
 
     <div class="slider-wrapper-relative">
@@ -83,23 +86,26 @@ const homepageDeals = crazyDealProducts.length > 0 ? crazyDealProducts.slice(0, 
 
 <style>
   .bellavita-deals-section {
-    padding: 4.5rem 0;
-    background: #ffffff;
-    border-bottom: 1px solid #f0f0f0;
+    padding: 5rem 0;
+    background: radial-gradient(circle at 80% 15%, rgba(234, 179, 8, 0.12) 0%, transparent 45%), linear-gradient(180deg, #0a0f18 0%, #111827 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    position: relative;
   }
 
   .deals-header-row {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    margin-bottom: 2rem;
+    align-items: flex-end;
+    margin-bottom: 2.5rem;
+    gap: 1rem;
+    flex-wrap: wrap;
   }
 
   .bellavita-title {
-    font-size: 2.2rem;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
     font-weight: 800;
     letter-spacing: -0.03em;
-    color: #111111;
+    color: #ffffff;
     margin: 0;
     font-family: var(--font-display);
     text-transform: uppercase;
@@ -108,10 +114,10 @@ const homepageDeals = crazyDealProducts.length > 0 ? crazyDealProducts.slice(0, 
   .view-all-link {
     font-size: 0.85rem;
     font-weight: 700;
-    color: #111111;
+    color: #fbbf24;
     text-decoration: none;
     letter-spacing: 0.05em;
-    border-bottom: 2px solid #111111;
+    border-bottom: 2px solid #fbbf24;
     padding-bottom: 2px;
     transition: opacity 0.2s ease;
   }
@@ -137,9 +143,9 @@ const homepageDeals = crazyDealProducts.length > 0 ? crazyDealProducts.slice(0, 
   .deal-card-inner {
     width: 100%;
     background: #ffffff;
-    border: 1px solid #eaeaea;
-    border-radius: 8px;
-    padding: 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    padding: 1.35rem;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
