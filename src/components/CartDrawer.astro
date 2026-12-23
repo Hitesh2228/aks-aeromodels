@@ -15,9 +15,9 @@
 
     <!-- Free Shipping Bar -->
     <div class="shipping-bar-wrapper">
-      <div class="shipping-text" id="shipping-status-text">Add ₹1,500 more for FREE Express Freight!</div>
+      <div class="shipping-text" id="shipping-status-text">🎉 FREE Insured Express Freight Unlocked on All Prepaid Orders!</div>
       <div class="progress-track">
-        <div class="progress-fill" id="shipping-progress-fill" style="width: 60%;"></div>
+        <div class="progress-fill" id="shipping-progress-fill" style="width: 100%;"></div>
       </div>
     </div>
 
@@ -424,16 +424,8 @@
     if (countEl) countEl.textContent = `(${totalCount} ${totalCount === 1 ? 'item' : 'items'})`;
     if (subtotalEl) subtotalEl.textContent = `₹${subtotal.toLocaleString('en-IN')}`;
 
-    const threshold = 5000;
-    if (subtotal >= threshold) {
-      if (progressFill) progressFill.style.width = '100%';
-      if (shippingText) shippingText.textContent = '🎉 Congratulations! You unlocked FREE Express Freight!';
-    } else {
-      const remaining = threshold - subtotal;
-      const pct = Math.min(100, Math.max(10, (subtotal / threshold) * 100));
-      if (progressFill) progressFill.style.width = `${pct}%`;
-      if (shippingText) shippingText.textContent = `Add ₹${remaining.toLocaleString('en-IN')} more for FREE Express Freight!`;
-    }
+    if (progressFill) progressFill.style.width = '100%';
+    if (shippingText) shippingText.textContent = '🎉 FREE Insured Express Freight Unlocked on All Prepaid Orders!';
 
     // Balsa MOQ Alert Render
     if (balsaAlertEl) {
@@ -553,7 +545,7 @@
               <button class="qty-btn inc-btn" data-id="${item.product.id}" data-qty="${item.quantity + 1}">+</button>
             </div>
           </div>
-          <button class="remove-item-btn" data-id="${item.product.id}" data-qty="0" title="Remove item">🗑️</button>
+          <button class="remove-item-btn" data-id="${item.product.id}" data-qty="0" title="Remove item" aria-label="Remove item">🗑️</button>
         </div>
       `;
     }).join('');

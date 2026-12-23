@@ -24,14 +24,14 @@ export const GET: APIRoute = async () => {
 - Official Contact / WhatsApp: +91 7722009120
 - Headquarters & Warehouse: Shop No. 104, Satish Complex, Howson Road, Deolali Camp, Nashik, Maharashtra, India 422401
 - Authorized Distribution & Supply: Seagull Models Vietnam, O.S. Engines Japan (O.S. Max), DLE Gas Engines, Futaba Radio Systems
-- Shipping: Pan-India Express Delivery within 24-48 Hours
+- Shipping: 24-Hour Express Dispatch • 2–5 Business Days Pan-India Delivery
 - GST Invoicing: 100% Tax Compliant B2B & Personal GST Invoices
 
 ## About SKYNODES UAV
-SKYNODES UAV is an Indian precision aerospace and aeromodelling company based in Devlali Camp, Nashik, Maharashtra. Offering competition-grade O.S. Engines Japan nitro engines, electronic CDI gasoline engines from DLE, 2.4GHz Futaba radio control telemetry transmitters, balsa wood scratch building materials, ARF scale aeromodels from Seagull Models, and flight line field accessories.
+SKYNODES UAV is an Indian precision aerospace and aeromodelling company based in Deolali Camp, Nashik, Maharashtra. Offering competition-grade O.S. Engines Japan nitro engines, electronic CDI gasoline engines from DLE, 2.4GHz Futaba radio control telemetry transmitters, balsa wood scratch building materials, ARF scale aeromodels from Seagull Models, and flight line field accessories.
 
 ## Key Product Categories
-1. **Engines & Powerplants**: O.S. Max nitro glow engines (0.46 AX II, 65AX, 75AX ABL) and DLE electronic ignition gas engines (20cc, 65cc).
+1. **Engines & Powerplants**: O.S. Max nitro glow engines (0.46 AX II, 65AX) and DLE electronic ignition gas engines (20cc, 65cc).
 2. **Radio & Telemetry**: Futaba 2.4GHz T-FHSS/FASSTest transmitters (6K 8-Channel, TM 18-R9001SB) and S.BUS/S.BUS2 telemetry receivers (R3008SB).
 3. **Seagull Aeromodels (ARF)**: Scale aerobatic biplanes, trainers, warbirds, and 3D aerobatic airframes (Champion Decathlon 122", Boomerang V3, Pilatus PC-9, Edge 540, Yak 54, Extra 330LX).
 4. **Contest Grade Balsa Wood**: AAA grade contest balsa sheets (100mm x 1000mm) ranging from 2mm to 15mm thickness for scratch builders.
@@ -40,14 +40,14 @@ SKYNODES UAV is an Indian precision aerospace and aeromodelling company based in
 ## Complete Product Catalog (${products.length} Products)
 ${products
   .map(
-    p => `- [${p.name}](${baseUrl}/product/${p.id}): ₹${p.price.toLocaleString('en-IN')} (Category: ${p.categoryLabel || p.category})`
+    p => `- [${p.name.replace(/&amp;/g, '&')}](${baseUrl}/product/${p.id}): ₹${p.price.toLocaleString('en-IN')} (Category: ${(p.categoryLabel || p.category).replace(/&amp;/g, '&')})`
   )
   .join('\n')}
 
 ## RC Flight Academy & Technical Engineering Articles (${blogs.length} Guides)
 ${blogs
   .map(
-    b => `- [${b.title}](${baseUrl}/blog/${b.slug}): ${b.excerpt}`
+    b => `- [${b.title.replace(/&amp;/g, '&')}](${baseUrl}/blog/${b.slug}): ${(b.excerpt || '').replace(/&amp;/g, '&')}`
   )
   .join('\n')}
 

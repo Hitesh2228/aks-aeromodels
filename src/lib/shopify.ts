@@ -451,6 +451,18 @@ export function mapShopifyToProduct(sp: ShopifyProduct, idx = 0): Product {
 
   let assignedCat = catList[2]; // Default to Seagull Aeromodels
   if (
+    titleLower.includes('glow plug') ||
+    titleLower.includes('tygon') ||
+    titleLower.includes('tubing') ||
+    titleLower.includes('drill guide') ||
+    titleLower.includes('battery checker') ||
+    titleLower.includes('simulator') ||
+    titleLower.includes('ignitor') ||
+    titleLower.includes('starter') ||
+    titleLower.includes('fuel pump')
+  ) {
+    assignedCat = catList[4];
+  } else if (
     titleLower.includes('engine') || 
     typeLower.includes('engine') || 
     tagsLower.includes('engine') ||

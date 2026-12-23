@@ -132,7 +132,7 @@ Astro.response.headers.set('X-Robots-Tag', 'all');
 
       <div class="shop-right-actions" style="display:flex; flex-wrap:wrap; gap:0.65rem; align-items:center;">
         <button type="button" id="in-stock-only-toggle" class="cat-pill-btn" style="padding:0.45rem 0.85rem; font-size:0.78rem; border-radius:8px;">In Stock Only</button>
-        <select id="brand-filter-select" class="sort-dropdown" aria-label="Filter by Brand" style="padding:0.45rem 0.65rem; border-radius:8px;">
+        <select id="brand-filter-select" class="sort-dropdown shop-filter-select" aria-label="Filter by Brand">
           <option value="all">All Brands</option>
           <option value="o.s.">O.S. Engines</option>
           <option value="dle">DLE Engines</option>
@@ -140,7 +140,7 @@ Astro.response.headers.set('X-Robots-Tag', 'all');
           <option value="seagull">Seagull Models</option>
           <option value="balsa">Contest Balsa</option>
         </select>
-        <select id="price-filter-select" class="sort-dropdown" aria-label="Filter by Price" style="padding:0.45rem 0.65rem; border-radius:8px;">
+        <select id="price-filter-select" class="sort-dropdown shop-filter-select" aria-label="Filter by Price">
           <option value="all">All Prices</option>
           <option value="under-2000">Under ₹2,000</option>
           <option value="2000-15000">₹2,000 – ₹15,000</option>
@@ -159,7 +159,8 @@ Astro.response.headers.set('X-Robots-Tag', 'all');
       </div>
     </div>
 
-    <!-- Persistent Sticky Search Bar -->
+    <div class="shop-catalog-sticky-zone">
+    <!-- Persistent Sticky Search Bar (scoped to catalog grid) -->
     <div class="shop-inline-search-wrap" style="position:sticky; top:52px; z-index:25; background:#fbf9f5; padding:0.35rem 0 0.65rem; margin-bottom:0.5rem;">
       <div style="position:relative; width:100%;">
         <input type="text" id="shop-inline-search" placeholder="Search engines, radios, balsa..." style="width:100%; padding:0.55rem 0.85rem 0.55rem 2.2rem; border:1px solid #d6cfc2; border-radius:10px; font-size:0.84rem; background:#ffffff; color:#111111; box-sizing:border-box; box-shadow:0 2px 8px rgba(0,0,0,0.04);" />
@@ -245,7 +246,7 @@ Astro.response.headers.set('X-Robots-Tag', 'all');
                 class="pdf-cart-btn-black add-to-cart-btn" 
                 data-id={product.id}
               >
-                Add To Cart
+                {(product.category === 'balsa-wood' || product.name.toLowerCase().includes('balsa')) ? 'Add 5 Sheets (MOQ)' : 'Add To Cart'}
               </button>
             ) : (
               <a
@@ -267,6 +268,7 @@ Astro.response.headers.set('X-Robots-Tag', 'all');
       <h3 style="margin:0 0 0.5rem; font-size:1.25rem; color:#111111;">No matching products found</h3>
       <p style="margin:0 0 1.25rem; color:#64748b; font-size:0.9rem;">Try clearing your search or category filter to view all in-stock flight hardware.</p>
       <a href="/shop" style="display:inline-block; padding:0.7rem 1.4rem; background:#3b0811; color:#ffffff; border-radius:999px; font-weight:700; font-size:0.85rem; text-decoration:none;">Browse All Products ↗</a>
+    </div>
     </div>
 
     <!-- E-Commerce Buyer's Guide & SEO Directory Section (Semantic Keyword Authority) -->
@@ -684,6 +686,21 @@ Astro.response.headers.set('X-Robots-Tag', 'all');
       }
       .shop-right-actions {
         width: 100%;
+        gap: 0.5rem !important;
+      }
+      #in-stock-only-toggle {
+        flex: 1 0 100%;
+        text-align: center;
+      }
+      .shop-filter-select {
+        flex: 1 1 calc(50% - 0.25rem) !important;
+        min-width: 0 !important;
+        background: #ffffff !important;
+        border: 1px solid #e2ddd3 !important;
+        border-radius: 10px !important;
+        padding: 0.48rem 0.6rem !important;
+        text-align: left !important;
+        white-space: nowrap;
       }
       .shop-inline-search-wrap {
         position: sticky !important;
@@ -976,7 +993,8 @@ Astro.response.headers.set('X-Robots-Tag', 'all');
         const id = (e.currentTarget as HTMLElement).getAttribute('data-id');
         if (id) {
           const target = liveProductsMap.get(id) || productsList.find((p: any) => p.id === id || p.handle === id) || id;
-          addToCart(target, 1);
+          const isBalsa = (typeof target === 'object' && (target.category === 'balsa-wood' || (target.name || target.title || '').toLowerCase().includes('balsa'))) || id.toLowerCase().startsWith('balsa');
+          addToCart(target, isBalsa ? 5 : 1);
         }
       });
     });

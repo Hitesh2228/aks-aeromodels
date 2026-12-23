@@ -44,7 +44,7 @@ if (newArrivals.length === 0) newArrivals = inStockProducts.slice(4, 12);
                   <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
                 </svg>
               </button>
-              <a href={`/product/${product.id}`}>
+              <a href={`/product/${product.id}`} aria-label={`View ${product.name}`}>
                 <img src={product.image} alt={product.name} class="product-img" loading="lazy" />
               </a>
             </div>
@@ -91,7 +91,7 @@ if (newArrivals.length === 0) newArrivals = inStockProducts.slice(4, 12);
                   <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
                 </svg>
               </button>
-              <a href={`/product/${product.id}`}>
+              <a href={`/product/${product.id}`} aria-label={`View ${product.name}`}>
                 <img src={product.image} alt={product.name} class="product-img" loading="lazy" />
               </a>
             </div>
@@ -455,7 +455,12 @@ if (newArrivals.length === 0) newArrivals = inStockProducts.slice(4, 12);
     document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
       btn.addEventListener('click', (e) => {
         const id = (e.currentTarget as HTMLElement).getAttribute('data-id');
-        if (id) addToCart(id, 1);
+        if (id) {
+          const card = (e.currentTarget as HTMLElement).closest('.bellavita-card');
+          const title = (card?.querySelector('.product-title a')?.textContent || '').toLowerCase();
+          const isBalsa = id.toLowerCase().startsWith('balsa') || title.includes('balsa');
+          addToCart(id, isBalsa ? 5 : 1);
+        }
       });
     });
   }

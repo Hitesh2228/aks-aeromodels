@@ -172,7 +172,7 @@ const notesInSet = product.notesInSet && product.notesInSet.length > 0
   ? product.notesInSet.map((n, i) => ({ name: n.name, desc: n.desc, iconSvg: defaultNotesIcons[i % defaultNotesIcons.length] }))
   : (specHighlightItems.length > 0 ? specHighlightItems : [
       { name: "OEM Certified", desc: "100% genuine factory-sealed component", iconSvg: defaultNotesIcons[0] },
-      { name: "GST ITC Ready", desc: "Official 18% GST tax invoice included", iconSvg: defaultNotesIcons[1] }
+      { name: "GST ITC Ready", desc: `Official ${product.gstRate || 18}% GST tax invoice included`, iconSvg: defaultNotesIcons[1] }
     ]);
 
 const calcSavePct = product.originalPrice > product.price
