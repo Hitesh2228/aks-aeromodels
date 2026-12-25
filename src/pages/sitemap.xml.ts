@@ -35,21 +35,11 @@ export const GET: APIRoute = async () => {
     { url: '/about', priority: '0.7', changefreq: 'monthly', title: 'About SKYNODES UAV India' },
     { url: '/contact', priority: '0.7', changefreq: 'monthly', title: 'Contact SKYNODES UAV Pilot Support & FAQ' },
     { url: '/sitemap', priority: '0.6', changefreq: 'weekly', title: 'SKYNODES UAV Complete Site Directory' },
-    { url: '/profile', priority: '0.5', changefreq: 'monthly', title: 'Pilot Profile & Order Tracking' },
-    { url: '/pricing-policy', priority: '0.5', changefreq: 'monthly', title: 'Pricing, Shipping, Refund & GST Tax Policy' },
+    { url: '/shipping-policy', priority: '0.5', changefreq: 'monthly', title: 'Shipping & Delivery Policy' },
+    { url: '/refund-policy', priority: '0.5', changefreq: 'monthly', title: 'Refund & Replacement Policy' },
+    { url: '/pricing-policy', priority: '0.5', changefreq: 'monthly', title: 'Pricing & GST Tax Policy' },
     { url: '/privacy', priority: '0.5', changefreq: 'monthly', title: 'Privacy Policy' },
     { url: '/terms', priority: '0.5', changefreq: 'monthly', title: 'Terms of Service' },
-  ];
-
-  // 2. Category Collections
-  const categoryPages = [
-    { url: '/shop?category=engine', priority: '0.85', changefreq: 'daily', title: 'Nitro & Gasoline RC Airplane Engines' },
-    { url: '/shop?category=aeromodels', priority: '0.85', changefreq: 'daily', title: 'Seagull ARF Scale Aeromodels' },
-    { url: '/shop?category=radio-receiver', priority: '0.85', changefreq: 'daily', title: 'Futaba 2.4GHz Transmitters & Telemetry Receivers' },
-    { url: '/shop?category=balsa-wood', priority: '0.85', changefreq: 'daily', title: 'AAA Contest Grade Balsa Wood Sheets' },
-    { url: '/shop?category=accessories', priority: '0.85', changefreq: 'daily', title: 'Flight Accessories, Servos, Starters & Pumps' },
-    { url: '/shop?filter=crazy-deals', priority: '0.85', changefreq: 'daily', title: 'Crazy Deals & Limited Time Discounts' },
-    { url: '/shop?filter=bestsellers', priority: '0.85', changefreq: 'daily', title: 'Bestselling Pilot Gear' },
   ];
 
   // 3. Dynamic Products from Shopify & Static Catalog
@@ -83,19 +73,6 @@ export const GET: APIRoute = async () => {
     <lastmod>${today}</lastmod>
     <changefreq>${page.changefreq}</changefreq>
     <priority>${page.priority}</priority>
-  </url>`
-    )
-    .join('')}
-
-  <!-- Catalog Categories & Featured Collections -->
-  ${categoryPages
-    .map(
-      cat => `
-  <url>
-    <loc>${baseUrl}${escapeXml(cat.url)}</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>${cat.changefreq}</changefreq>
-    <priority>${cat.priority}</priority>
   </url>`
     )
     .join('')}
