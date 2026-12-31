@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const baseUrl = 'https://www.skynodesuav.in';
+const tools = [
+  {
+    href: '/tools/propeller-engine-calculator',
+    badge: 'PROP & THRUST',
+    title: 'RC Propeller & Engine Thrust Calculator',
+    desc: 'Match O.S. Nitro (.46–.65) and DLE Petrol (20cc–65cc) engines with the ideal 2-blade prop size, RPM band, and static thrust estimate.',
+  },
+  {
+    href: '/tools/balsa-sheet-estimator',
+    badge: 'BALSA & WEIGHT',
+    title: 'AAA Balsa Sheet & Weight Estimator',
+    desc: 'Calculate exact 100×1000mm balsa sheet count, estimated wood mass in grams, and order your 5-sheet MOQ bundle directly.',
+  },
+  {
+    href: '/tools/fuel-mix-calculator',
+    badge: 'FUEL RATIO',
+    title: '2T Petrol (30:1) & Nitro Fuel Mix Calculator',
+    desc: 'Compute exact 2T synthetic oil in ml for DLE petrol engines (25:1 break-in / 30:1 flight) or verify nitro/oil percentages.',
+  },
+  {
+    href: '/tools/wing-loading-cg-calculator',
+    badge: 'AERODYNAMICS',
+    title: 'RC Wing Loading & CG Calculator',
+    desc: 'Check g/dm² & oz/sq.ft wing loading, flight envelope (Trainer vs 3D Aerobatic), and 25%–30% MAC Center of Gravity.',
+  },
+];
+
+Astro.response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=300, stale-while-revalidate=3600');
+Astro.response.headers.set('X-Robots-Tag', 'all');
+---
+
+<BaseLayout
+  title="Free RC Aeromodelling Calculators & Tools | SKYNODES UAV"
+  description="Free zero-login RC engineering calculators for Indian aeromodellers & SAE Aero teams: Prop & Engine matching, Balsa sheet estimator, Fuel mix & Wing Loading."
+  canonicalUrl={`${baseUrl}/tools`}
+>
+  <main style="background:#fbf9f5; padding:2rem 0 4rem; min-height:75vh;">
+    <div style="max-width:1100px; margin:0 auto; padding:0 1.25rem;">
+      <div style="background:#fff; border:1px solid #e6e0d5; border-radius:16px; padding:1.75rem; margin-bottom:1.75rem;">
+        <span style="display:inline-block; background:#fef3c7; color:#92400e; font-size:0.72rem; font-weight:800; padding:0.28rem 0.7rem; border-radius:999px; margin-bottom:0.7rem;">SAE AERO &amp; PILOT TOOLKIT</span>
+        <h1 style="font-family:var(--font-display); font-size:clamp(1.6rem,3vw,2.2rem); color:#111; margin:0 0 0.75rem;">Free RC &amp; UAV Engineering Calculators</h1>
+        <p style="margin:0; color:#334155; font-size:0.95rem; line-height:1.6;">Instant, browser-based engineering tools built by SKYNODES UAV flight engineers for Indian aeromodellers, university SAE Aero Design teams, and fixed-wing UAV builders.</p>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:1.25rem;">
+        {tools.map(t => (
+          <a href={t.href} style="background:#fff; border:1px solid #e6e0d5; border-radius:14px; padding:1.35rem; text-decoration:none; color:inherit; display:flex; flex-direction:column;">
+            <span style="font-size:0.7rem; font-weight:800; color:#92400e; background:#fef3c7; padding:0.22rem 0.55rem; border-radius:6px; align-self:flex-start; margin-bottom:0.75rem;">{t.badge}</span>
+            <h2 style="font-size:1.08rem; font-weight:800; color:#111; margin:0 0 0.55rem;">{t.title}</h2>
+            <p style="font-size:0.88rem; color:#475569; line-height:1.55; margin:0 0 1rem; flex:1;">{t.desc}</p>
+            <span style="font-size:0.84rem; font-weight:800; color:#3b0811;">Open Calculator →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </main>
+</BaseLayout>

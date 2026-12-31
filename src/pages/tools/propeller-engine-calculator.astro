@@ -1,0 +1,102 @@
+---
+import ToolPageLayout from '../../components/ToolPageLayout.astro';
+---
+
+<ToolPageLayout
+  slug="propeller-engine-calculator"
+  badge="PROPELLER & ENGINE"
+  h1="RC Propeller Size & Engine Thrust Calculator"
+  title="RC Propeller & Engine Thrust Calculator | SKYNODES UAV"
+  description="Free RC propeller sizing & thrust calculator for O.S. Max Nitro (.46, .65) and DLE Petrol (20cc, 35cc, 65cc) engines. Instant prop & RPM guide."
+  directAnswer="Select your O.S. Nitro or DLE Gasoline engine class below to get the factory-recommended 2-blade propeller diameter and pitch, break-in vs sport vs 3D prop options, target ground RPM, and estimated static thrust for safe airframe matching."
+  faqs={[
+    {
+      q: "What propeller size does an O.S. Max 46 AX II need?",
+      a: "O.S. Engines recommends a 10.5x6 for break-in and sport flying, 11x6 for trainers, and 11x7 or 12x6 for higher torque climb."
+    },
+    {
+      q: "Which propeller works best on a DLE 65cc gas engine?",
+      a: "Use a 23x10 or 24x8 wood/carbon propeller for 3D aerobatics, and a 24x10 for high-speed giant-scale sport flight."
+    },
+    {
+      q: "How do I avoid over-propping a new RC engine?",
+      a: "Never exceed the maximum pitch/diameter load during the first 4–5 thermal break-in tanks; use the smaller break-in prop so the engine turns freely without overheating."
+    }
+  ]}
+>
+  <div class="calc-grid">
+    <div>
+      <label class="calc-lbl" for="eng-select">Select Engine Class</label>
+      <select id="eng-select" class="calc-input">
+        <option value="os46">O.S. Max 0.46 AX II (7.45cc Nitro)</option>
+        <option value="os65">O.S. Max 0.65 AX (10.63cc Nitro)</option>
+        <option value="dle20">DLE 20cc / 20RA (Petrol CDI)</option>
+        <option value="dle35">DLE 35RA (Petrol CDI)</option>
+        <option value="dle65">DLE 65cc (Giant Scale Petrol)</option>
+      </select>
+    </div>
+    <div>
+      <label class="calc-lbl" for="flight-style">Flight Style</label>
+      <select id="flight-style" class="calc-input">
+        <option value="breakin">Break-In (First 4–5 Tanks)</option>
+        <option value="sport" selected>Sport / Trainer / Scale</option>
+        <option value="3d">3D Aerobatics / High Thrust</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="prop-result" class="calc-result-box"></div>
+
+  <div style="margin-top:1.5rem; overflow-x:auto;">
+    <table class="calc-table">
+      <thead>
+        <tr><th>Engine</th><th>Break-In Prop</th><th>Sport / 3D Props</th><th>Est. Static Thrust</th><th>Shop</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>O.S. Max 46 AX II</td><td>10.5×6</td><td>11×6, 11×7, 12×6</td><td>2.6 – 3.2 kg</td><td><a href="/product/eng-1">View Engine ↗</a></td></tr>
+        <tr><td>O.S. Max 65 AX</td><td>12×6</td><td>13×6, 13×7, 14×6</td><td>3.8 – 4.5 kg</td><td><a href="/engines">Compare ↗</a></td></tr>
+        <tr><td>DLE 20cc / 20RA</td><td>15×6</td><td>16×6, 16×8, 17×6</td><td>5.5 – 6.4 kg</td><td><a href="/product/eng-5">View Engine ↗</a></td></tr>
+        <tr><td>DLE 65cc</td><td>22×10</td><td>23×10, 24×8, 24×10</td><td>14.5 – 16.5 kg</td><td><a href="/product/eng-4">View Engine ↗</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <style>
+    .calc-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1rem; margin-bottom:1.25rem; }
+    .calc-lbl { display:block; font-size:0.82rem; font-weight:700; color:#1e293b; margin-bottom:0.35rem; }
+    .calc-input { width:100%; padding:0.65rem 0.8rem; border:1px solid #d6cfc2; border-radius:10px; font-size:0.92rem; background:#fff; box-sizing:border-box; }
+    .calc-result-box { background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:1.15rem; font-size:0.92rem; color:#0f172a; line-height:1.65; }
+    .calc-table { width:100%; border-collapse:collapse; font-size:0.85rem; }
+    .calc-table th, .calc-table td { text-align:left; padding:0.65rem; border-bottom:1px solid #e6e0d5; }
+    .calc-table th { background:#f8fafc; font-weight:800; }
+    .calc-table a { color:#3b0811; font-weight:700; text-decoration:none; }
+  </style>
+
+  <script>
+    const DATA: Record<string, any> = {
+      os46: { name: 'O.S. Max 0.46 AX II', rpm: '11,500–13,500 RPM', thrust: '2.6–3.2 kg', airframe: '40–46 Trainer / Sport (2.2–2.8 kg AUW)', link: '/product/eng-1', props: { breakin: '10.5×6 APC / Wood', sport: '11×6 or 11×7', '3d': '12×4 or 12.25×3.75' } },
+      os65: { name: 'O.S. Max 0.65 AX', rpm: '10,500–12,500 RPM', thrust: '3.8–4.5 kg', airframe: '60–75 Sport / Warbird (3.2–4.0 kg AUW)', link: '/engines', props: { breakin: '12×6', sport: '13×6 or 13×7', '3d': '14×4W or 14×6' } },
+      dle20: { name: 'DLE 20cc Petrol CDI', rpm: '8,200–9,000 RPM', thrust: '5.5–6.4 kg', airframe: '1.6–1.8m Giant Sport / UAV (4.5–5.8 kg AUW)', link: '/product/eng-5', props: { breakin: '15×6 Wood', sport: '16×6 or 16×8', '3d': '17×6' } },
+      dle35: { name: 'DLE 35RA Petrol CDI', rpm: '7,600–8,400 RPM', thrust: '8.5–9.8 kg', airframe: '74–78" 3D / Scale (6.0–7.5 kg AUW)', link: '/engines', props: { breakin: '18×8', sport: '19×8 or 20×8', '3d': '20×6' } },
+      dle65: { name: 'DLE 65cc Petrol CDI', rpm: '6,800–7,600 RPM', thrust: '14.5–16.5 kg', airframe: '85–95" Giant 3D / Decathlon 122" (10–13 kg AUW)', link: '/product/eng-4', props: { breakin: '22×10', sport: '23×10 or 24×10', '3d': '24×8' } },
+    };
+
+    function updatePropCalc() {
+      const eng = (document.getElementById('eng-select') as HTMLSelectElement)?.value || 'os46';
+      const style = (document.getElementById('flight-style') as HTMLSelectElement)?.value || 'sport';
+      const d = DATA[eng];
+      const box = document.getElementById('prop-result');
+      if (box && d) {
+        box.innerHTML = `
+          <div><strong>Recommended Propeller:</strong> <span style="color:#3b0811; font-size:1.08rem; font-weight:800;">${d.props[style]}</span></div>
+          <div><strong>Target Ground RPM:</strong> ${d.rpm} &nbsp;|&nbsp; <strong>Est. Static Thrust:</strong> ${d.thrust}</div>
+          <div><strong>Ideal Airframe:</strong> ${d.airframe}</div>
+          <div style="margin-top:0.55rem;"><a href="${d.link}" style="color:#3b0811; font-weight:800;">View ${d.name} Price &amp; Specs in India →</a></div>
+        `;
+      }
+    }
+    document.getElementById('eng-select')?.addEventListener('change', updatePropCalc);
+    document.getElementById('flight-style')?.addEventListener('change', updatePropCalc);
+    updatePropCalc();
+  </script>
+</ToolPageLayout>

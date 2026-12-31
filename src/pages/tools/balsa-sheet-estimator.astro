@@ -1,0 +1,83 @@
+---
+import ToolPageLayout from '../../components/ToolPageLayout.astro';
+---
+
+<ToolPageLayout
+  slug="balsa-sheet-estimator"
+  badge="BALSA ESTIMATOR"
+  h1="Balsa Wood Sheet Count & Weight Estimator (100×1000mm)"
+  title="Balsa Wood Sheet & Weight Calculator India | SKYNODES UAV"
+  description="Calculate how many 100x1000mm AAA balsa wood sheets (2mm–15mm) you need for your RC wing or fuselage, plus weight in grams & 5-sheet MOQ ordering."
+  directAnswer="Enter your total surface area or wingspan and choose your balsa thickness (2mm to 15mm) to calculate the exact number of standard 100mm × 1000mm AAA contest balsa sheets needed, total estimated wood weight in grams, and direct 5-sheet MOQ cart addition."
+  faqs={[
+    {
+      q: "How much does one 100×1000mm AAA balsa sheet weigh?",
+      a: "At standard contest density (~130 kg/m³ / 8 lb/cu.ft), a 2mm sheet weighs ~26g, 3mm weighs ~39g, and 5mm weighs ~65g."
+    },
+    {
+      q: "Why does SKYNODES UAV have a 5-sheet minimum order quantity (MOQ)?",
+      a: "Balsa sheets are 1000mm long and fragile in transit. A 5-sheet minimum ensures rigid multi-layer armor packing so sheets arrive 100% straight and warp-free."
+    }
+  ]}
+>
+  <div class="calc-grid">
+    <div>
+      <label class="calc-lbl" for="balsa-area">Total Build Area (cm² — e.g. 4500)</label>
+      <input type="number" id="balsa-area" class="calc-input" value="4500" min="500" max="50000" />
+    </div>
+    <div>
+      <label class="calc-lbl" for="balsa-thick">Sheet Thickness (100×1000mm)</label>
+      <select id="balsa-thick" class="calc-input">
+        <option value="2" data-sku="bal-1">2 mm (Wing Sheeting / Ribs)</option>
+        <option value="3" data-sku="bal-2" selected>3 mm (Fuselage / Ribs)</option>
+        <option value="4" data-sku="bal-3">4 mm (Formers / Heavy Skins)</option>
+        <option value="5" data-sku="bal-4">5 mm (Spars / Tail Surfaces)</option>
+        <option value="6" data-sku="bal-5">6 mm (Structural Reinforcing)</option>
+        <option value="8" data-sku="bal-6">8 mm (Heavy Formers)</option>
+        <option value="10" data-sku="bal-7">10 mm (Leading Edges)</option>
+        <option value="12" data-sku="bal-8">12 mm (Cowl / Nose Blocks)</option>
+        <option value="15" data-sku="bal-9">15 mm (Carving Planks)</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="balsa-result" class="calc-result-box"></div>
+  <div style="margin-top:1rem; display:flex; gap:0.75rem; flex-wrap:wrap;">
+    <button type="button" id="btn-add-balsa-moq" style="background:#111; color:#fff; border:none; border-radius:9px; padding:0.7rem 1.25rem; font-weight:800; cursor:pointer;">Add 5 Sheets (MOQ) to Cart</button>
+    <a href="/balsa-wood" style="background:#fff; color:#3b0811; border:1px solid #3b0811; border-radius:9px; padding:0.68rem 1.15rem; font-weight:800; text-decoration:none;">Browse All 2mm–15mm Balsa Sheets →</a>
+  </div>
+
+  <style>
+    .calc-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1rem; margin-bottom:1.25rem; }
+    .calc-lbl { display:block; font-size:0.82rem; font-weight:700; color:#1e293b; margin-bottom:0.35rem; }
+    .calc-input { width:100%; padding:0.65rem 0.8rem; border:1px solid #d6cfc2; border-radius:10px; font-size:0.92rem; background:#fff; box-sizing:border-box; }
+    .calc-result-box { background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:1.15rem; font-size:0.92rem; color:#0f172a; line-height:1.65; }
+  </style>
+
+  <script>
+    import { addToCart } from '../../lib/cartStore';
+    function updateBalsaCalc() {
+      const area = Math.max(100, Number((document.getElementById('balsa-area') as HTMLInputElement)?.value || 4500));
+      const sel = document.getElementById('balsa-thick') as HTMLSelectElement;
+      const thick = Number(sel?.value || 3);
+      const rawSheets = Math.ceil((area * 1.15) / 1000); // 15% kerf/scrap buffer, 1 sheet = 1000 cm²
+      const orderSheets = Math.max(5, rawSheets);
+      const gramsPerSheet = Math.round(thick * 13); // ~0.13 g/cm³ contest balsa
+      const box = document.getElementById('balsa-result');
+      if (box) {
+        box.innerHTML = `
+          <div><strong>Estimated Sheets Needed (incl. 15% cut buffer):</strong> <span style="color:#3b0811; font-weight:800; font-size:1.08rem;">${rawSheets} sheets</span> (Recommended Order: <strong>${orderSheets} sheets</strong> to meet 5-sheet MOQ)</div>
+          <div><strong>Approx. Weight per ${thick}mm Sheet:</strong> ~${gramsPerSheet} g &nbsp;|&nbsp; <strong>Total Wood Weight (${orderSheets} sheets):</strong> ~${orderSheets * gramsPerSheet} g</div>
+        `;
+      }
+    }
+    document.getElementById('balsa-area')?.addEventListener('input', updateBalsaCalc);
+    document.getElementById('balsa-thick')?.addEventListener('change', updateBalsaCalc);
+    document.getElementById('btn-add-balsa-moq')?.addEventListener('click', () => {
+      const sel = document.getElementById('balsa-thick') as HTMLSelectElement;
+      const sku = sel?.options[sel.selectedIndex]?.getAttribute('data-sku') || 'bal-2';
+      addToCart(sku, 5);
+    });
+    updateBalsaCalc();
+  </script>
+</ToolPageLayout>

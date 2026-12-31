@@ -58,6 +58,11 @@ ${blogs
 - AAA Balsa Wood Hub: ${baseUrl}/balsa-wood
 - Seagull ARF Aeromodels Hub: ${baseUrl}/aeromodels
 - Futaba 2.4GHz Radios Hub: ${baseUrl}/futaba-radios
+- Free RC Engineering Calculators: ${baseUrl}/tools
+- Propeller & Engine Calculator: ${baseUrl}/tools/propeller-engine-calculator
+- Balsa Sheet & Weight Estimator: ${baseUrl}/tools/balsa-sheet-estimator
+- 2T Petrol & Nitro Fuel Mix Calculator: ${baseUrl}/tools/fuel-mix-calculator
+- Wing Loading & CG Calculator: ${baseUrl}/tools/wing-loading-cg-calculator
 - Flight Academy Blog: ${baseUrl}/blog
 - RealFlight Simulator: ${baseUrl}/flight-simulator
 - About Us: ${baseUrl}/about

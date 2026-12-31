@@ -1,0 +1,160 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCombinedProducts } from '../../lib/shopify';
+
+const THICKNESS_META: Record<string, { sku: string; mm: string; weightG: string; useCase: string; cutting: string }> = {
+  '2mm': { sku: 'bal-1', mm: '2 mm', weightG: '~22–28 g', useCase: 'Wing D-box sheeting, light rib caps, fuselage side skins, and indoor gliders.', cutting: 'Cuts cleanly with a #11 hobby blade or CO2 laser in a single pass.' },
+  '3mm': { sku: 'bal-2', mm: '3 mm', weightG: '~34–42 g', useCase: 'Standard wing ribs, tailplane surfaces, trainer fuselage sides, and SAE Aero ribs.', cutting: 'Ideal for laser cutting and precision razor-saw framing.' },
+  '4mm': { sku: 'bal-3', mm: '4 mm', weightG: '~46–56 g', useCase: 'Mid-size fuselage formers, control surfaces, and semi-scale wing ribs.', cutting: 'Easy shaping with sanding block and #11 blade.' },
+  '5mm': { sku: 'bal-4', mm: '5 mm', weightG: '~58–70 g', useCase: 'Structural wing spars, stabilizer frames, rudder cores, and heavy-lift UAV bulkheads.', cutting: 'Best cut with razor saw or laser cutter.' },
+  '6mm': { sku: 'bal-5', mm: '6 mm', weightG: '~70–84 g', useCase: 'Giant-scale wing spars, trailing edges, fuselage stringers, and servo mounts.', cutting: 'Use fine-tooth razor saw and T-bar sanding.' },
+  '8mm': { sku: 'bal-6', mm: '8 mm', weightG: '~92–112 g', useCase: 'Heavy-duty fuselage doublers, tail blocks, and 3D aerobatic airframe reinforcements.', cutting: 'Fine razor saw or scroll saw recommended.' },
+  '10mm': { sku: 'bal-7', mm: '10 mm', weightG: '~115–140 g', useCase: 'Carved wingtips, leading edges, and high-load UAV structural blocks.', cutting: 'Razor saw, hobby planer, and coarse-to-fine sandpaper.' },
+  '12mm': { sku: 'bal-8', mm: '12 mm', weightG: '~138–168 g', useCase: 'Nose blocks, engine cowling shaping, and thick fuselage fairing planks.', cutting: 'Balsa planer and razor saw.' },
+  '15mm': { sku: 'bal-9', mm: '15 mm', weightG: '~172–210 g', useCase: 'Heavy scale cowl carving, nose cones, and custom aerodynamic fairings.', cutting: 'Hobby planer, scroll saw, and shaping rasp.' },
+};
+
+const raw = (Astro.params.thickness || '').toLowerCase();
+const meta = THICKNESS_META[raw];
+if (!meta) {
+  return Astro.redirect('/balsa-wood', 301);
+}
+
+const allProducts = await getCombinedProducts();
+const product = allProducts.find(p => p.id === meta.sku) || allProducts.find(p => p.category === 'balsa-wood');
+if (!product) {
+  return Astro.redirect('/balsa-wood', 301);
+}
+
+const baseUrl = 'https://www.skynodesuav.in';
+const canonicalUrl = `${baseUrl}/balsa-wood/${raw}`;
+const pageTitle = `${meta.mm} AAA Balsa Wood Sheet (₹${product.price}) | SKYNODES UAV`;
+const pageDesc = `Buy ${meta.mm} AAA contest grade balsa wood sheet (100×1000mm) at ₹${product.price} in India. 5-sheet MOQ, warp-free armor packing & 24h dispatch.`;
+
+const faqs = [
+  {
+    q: `What is the size and weight of one ${meta.mm} AAA balsa sheet?`,
+    a: `Each sheet measures 100mm × 1000mm × ${meta.mm} and weighs approximately ${meta.weightG} depending on contest-grade grain density (6–12 lbs/cu.ft).`
+  },
+  {
+    q: `What is ${meta.mm} balsa wood best used for?`,
+    a: meta.useCase
+  },
+  {
+    q: `How many ${meta.mm} balsa sheets do I need to order?`,
+    a: `The minimum order quantity (MOQ) is 5 balsa sheets total (you can order 5 sheets of ${meta.mm} or mix & match thicknesses from 2mm to 15mm).`
+  }
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Product',
+      name: `${meta.mm} AAA Contest Grade Balsa Wood Sheet (100×1000mm)`,
+      sku: product.id,
+      image: product.image,
+      description: pageDesc,
+      brand: { '@type': 'Brand', name: 'SKYNODES UAV' },
+      offers: {
+        '@type': 'Offer',
+        url: canonicalUrl,
+        priceCurrency: 'INR',
+        price: product.price,
+        availability: product.inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+        seller: { '@id': `${baseUrl}/#store` },
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+        { '@type': 'ListItem', position: 2, name: 'Balsa Wood', item: `${baseUrl}/balsa-wood` },
+        { '@type': 'ListItem', position: 3, name: `${meta.mm} Sheet`, item: canonicalUrl },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map(f => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
+};
+
+Astro.response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=300, stale-while-revalidate=3600');
+Astro.response.headers.set('X-Robots-Tag', 'all');
+---
+
+<BaseLayout title={pageTitle} description={pageDesc} canonicalUrl={canonicalUrl} schema={schema}>
+  <main style="background:#fbf9f5; padding:1.5rem 0 4rem; min-height:75vh;">
+    <div style="max-width:980px; margin:0 auto; padding:0 1.25rem;">
+      <nav style="display:flex; gap:0.45rem; font-size:0.8rem; color:#64748b; margin-bottom:1rem;">
+        <a href="/" style="color:#3b0811; font-weight:600; text-decoration:none;">Home</a> /
+        <a href="/balsa-wood" style="color:#3b0811; font-weight:600; text-decoration:none;">AAA Balsa Wood</a> /
+        <span>{meta.mm}</span>
+      </nav>
+
+      <div style="background:#fff; border:1px solid #e6e0d5; border-radius:16px; padding:1.65rem; margin-bottom:1.5rem;">
+        <span style="display:inline-block; background:#fef3c7; color:#92400e; font-size:0.72rem; font-weight:800; padding:0.28rem 0.7rem; border-radius:999px; margin-bottom:0.7rem;">AAA CONTEST BALSA • {meta.mm.toUpperCase()}</span>
+        <h1 style="font-family:var(--font-display); font-size:clamp(1.45rem,3vw,2.05rem); color:#111; margin:0 0 0.85rem;">{meta.mm} AAA Contest Grade Balsa Wood Sheet (100×1000mm) India</h1>
+        <div style="background:#f8fafc; border-left:4px solid #3b0811; padding:0.9rem 1.1rem; border-radius:8px; margin-bottom:1.15rem;">
+          <p style="margin:0; font-size:0.94rem; color:#1e293b; line-height:1.6;">
+            Buy calibrated <strong>{meta.mm} AAA Contest Grade Balsa Wood Sheets (100mm × 1000mm)</strong> at <strong>₹{product.price.toLocaleString('en-IN')}</strong> per sheet (incl. GST). Weighs {meta.weightG} per sheet. Minimum 5 sheets per order, shipped flat in rigid armor packing within 24 hours across India.
+          </p>
+        </div>
+
+        <div style="display:flex; gap:0.85rem; flex-wrap:wrap; align-items:center;">
+          <button type="button" id="btn-balsa-spec-add" data-id={product.id} style="background:#111; color:#fff; border:none; border-radius:9px; padding:0.75rem 1.35rem; font-weight:800; cursor:pointer;">
+            Add 5 Sheets (MOQ) — ₹{(product.price * 5).toLocaleString('en-IN')}
+          </button>
+          <a href={`/product/${product.id}`} style="background:#fff; color:#3b0811; border:1px solid #3b0811; border-radius:9px; padding:0.72rem 1.2rem; font-weight:800; text-decoration:none;">View Full Product Page →</a>
+          <a href="/tools/balsa-sheet-estimator" style="color:#3b0811; font-weight:700; text-decoration:underline; font-size:0.88rem;">Calculate Sheets Needed ↗</a>
+        </div>
+      </div>
+
+      <section style="background:#fff; border:1px solid #e6e0d5; border-radius:16px; padding:1.5rem; margin-bottom:1.5rem;">
+        <h2 style="font-family:var(--font-display); font-size:1.25rem; margin:0 0 0.85rem;">Engineering Specifications ({meta.mm})</h2>
+        <table style="width:100%; border-collapse:collapse; font-size:0.9rem;">
+          <tbody>
+            <tr><th style="text-align:left; padding:0.65rem; border-bottom:1px solid #e6e0d5; width:35%;">Dimensions</th><td style="padding:0.65rem; border-bottom:1px solid #e6e0d5;">100 mm (Width) × 1000 mm (Length) × {meta.mm} (Thickness)</td></tr>
+            <tr><th style="text-align:left; padding:0.65rem; border-bottom:1px solid #e6e0d5;">Grade &amp; Density</th><td style="padding:0.65rem; border-bottom:1px solid #e6e0d5;">AAA Contest Grade (6–12 lbs/cu.ft) • Approx. {meta.weightG} / sheet</td></tr>
+            <tr><th style="text-align:left; padding:0.65rem; border-bottom:1px solid #e6e0d5;">Primary Structural Use</th><td style="padding:0.65rem; border-bottom:1px solid #e6e0d5;">{meta.useCase}</td></tr>
+            <tr><th style="text-align:left; padding:0.65rem; border-bottom:1px solid #e6e0d5;">Cutting &amp; Shaping</th><td style="padding:0.65rem; border-bottom:1px solid #e6e0d5;">{meta.cutting}</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section style="background:#fff; border:1px solid #e6e0d5; border-radius:16px; padding:1.5rem; margin-bottom:1.5rem;">
+        <h2 style="font-family:var(--font-display); font-size:1.25rem; margin:0 0 0.85rem;">Frequently Asked Questions</h2>
+        <div style="display:flex; flex-direction:column; gap:0.65rem;">
+          {faqs.map(f => (
+            <details style="border:1px solid #e6e0d5; border-radius:10px; padding:0.85rem 1rem; background:#fbf9f5;">
+              <summary style="font-weight:700; cursor:pointer;">{f.q}</summary>
+              <p style="margin:0.55rem 0 0; color:#334155; font-size:0.88rem; line-height:1.6;">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <nav style="display:flex; flex-wrap:wrap; gap:0.55rem; align-items:center; font-size:0.83rem; font-weight:700;">
+        <span style="color:#475569;">All Thicknesses:</span>
+        {Object.keys(THICKNESS_META).map(t => (
+          <a href={`/balsa-wood/${t}`} style={`padding:0.35rem 0.75rem; border-radius:999px; text-decoration:none; border:1px solid #d6cfc2; ${t === raw ? 'background:#3b0811; color:#fff;' : 'background:#fff; color:#3b0811;'}`}>
+            {t}
+          </a>
+        ))}
+      </nav>
+    </div>
+  </main>
+
+  <script>
+    import { addToCart } from '../../lib/cartStore';
+    document.getElementById('btn-balsa-spec-add')?.addEventListener('click', (e) => {
+      const id = (e.currentTarget as HTMLElement).getAttribute('data-id');
+      if (id) addToCart(id, 5);
+    });
+  </script>
+</BaseLayout>

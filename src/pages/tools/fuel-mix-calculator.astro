@@ -1,0 +1,66 @@
+---
+import ToolPageLayout from '../../components/ToolPageLayout.astro';
+---
+
+<ToolPageLayout
+  slug="fuel-mix-calculator"
+  badge="FUEL MIX RATIO"
+  h1="RC Petrol (30:1 / 25:1) & Nitro Fuel Mix Calculator"
+  title="RC 2T Petrol 30:1 & Nitro Fuel Mix Calculator | SKYNODES UAV"
+  description="Free 2T petrol-oil mix calculator for DLE 20cc, 35cc & 65cc RC gas engines (25:1 break-in & 30:1 flight) plus O.S. Nitro fuel & Tygon tubing guide."
+  directAnswer="Enter your unleaded petrol volume in litres to compute the exact millilitres of high-performance 2T synthetic oil needed for DLE gas engines (25:1 for initial break-in, 30:1 for regular flying, or 40:1 post-break-in). Includes O.S. Nitro oil & glow plug guidelines."
+  faqs={[
+    {
+      q: "What petrol-to-oil ratio does DLE recommend for 20cc and 65cc engines?",
+      a: "DLE recommends 30:1 (33.3 ml of 2T oil per 1 litre of petrol) for normal operation, and 25:1 (40 ml per litre) during the first 1–2 litres of break-in."
+    },
+    {
+      q: "Can I use standard silicone nitro fuel tubing for a DLE petrol engine?",
+      a: "No! Petrol dissolves and swells silicone tubing. Always use genuine yellow DU-BRO Tygon gasoline tubing (1/8\" ID x 1/4\" OD) for petrol tanks."
+    }
+  ]}
+>
+  <div class="calc-grid">
+    <div>
+      <label class="calc-lbl" for="petrol-liters">Unleaded Petrol Quantity (Litres)</label>
+      <input type="number" id="petrol-liters" class="calc-input" value="2" min="0.25" max="50" step="0.25" />
+    </div>
+    <div>
+      <label class="calc-lbl" for="mix-ratio">2T Oil Mix Ratio</label>
+      <select id="mix-ratio" class="calc-input">
+        <option value="25">25:1 (DLE Initial Break-In)</option>
+        <option value="30" selected>30:1 (DLE Standard Flight)</option>
+        <option value="40">40:1 (Post Break-In Synthetic)</option>
+        <option value="50">50:1 (Light Synthetic)</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="fuel-result" class="calc-result-box"></div>
+
+  <style>
+    .calc-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1rem; margin-bottom:1.25rem; }
+    .calc-lbl { display:block; font-size:0.82rem; font-weight:700; color:#1e293b; margin-bottom:0.35rem; }
+    .calc-input { width:100%; padding:0.65rem 0.8rem; border:1px solid #d6cfc2; border-radius:10px; font-size:0.92rem; background:#fff; box-sizing:border-box; }
+    .calc-result-box { background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:1.15rem; font-size:0.92rem; color:#0f172a; line-height:1.65; }
+  </style>
+
+  <script>
+    function updateFuelCalc() {
+      const litres = Math.max(0.1, Number((document.getElementById('petrol-liters') as HTMLInputElement)?.value || 2));
+      const ratio = Number((document.getElementById('mix-ratio') as HTMLSelectElement)?.value || 30);
+      const oilMl = Math.round((litres * 1000) / ratio);
+      const box = document.getElementById('fuel-result');
+      if (box) {
+        box.innerHTML = `
+          <div><strong>2T Synthetic Oil Required:</strong> <span style="color:#3b0811; font-weight:800; font-size:1.1rem;">${oilMl} ml</span> in <strong>${litres} L</strong> unleaded petrol (${ratio}:1)</div>
+          <div><strong>O.S. Nitro Reference:</strong> Use 10%–15% Nitromethane + 18%–20% lubricant with an <a href="/product/acc-13" style="color:#3b0811; font-weight:700;">O.S. Glow Plug No. 8</a>.</div>
+          <div style="margin-top:0.5rem;"><a href="/engines" style="color:#3b0811; font-weight:800;">Shop Genuine DLE &amp; O.S. Engines →</a></div>
+        `;
+      }
+    }
+    document.getElementById('petrol-liters')?.addEventListener('input', updateFuelCalc);
+    document.getElementById('mix-ratio')?.addEventListener('change', updateFuelCalc);
+    updateFuelCalc();
+  </script>
+</ToolPageLayout>

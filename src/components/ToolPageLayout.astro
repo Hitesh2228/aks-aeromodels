@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface FaqItem {
+  q: string;
+  a: string;
+}
+
+interface Props {
+  slug: string;
+  badge: string;
+  h1: string;
+  title: string;
+  description: string;
+  directAnswer: string;
+  faqs: FaqItem[];
+}
+
+const { slug, badge, h1, title, description, directAnswer, faqs } = Astro.props;
+const baseUrl = 'https://www.skynodesuav.in';
+const canonicalUrl = `${baseUrl}/tools/${slug}`;
+
+const schemaGraph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebApplication',
+      '@id': `${canonicalUrl}#app`,
+      name: h1,
+      url: canonicalUrl,
+      applicationCategory: 'EngineeringApplication',
+      operatingSystem: 'Any (Web Browser)',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+      publisher: { '@id': `${baseUrl}/#store` },
+      inLanguage: 'en-IN',
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+        { '@type': 'ListItem', position: 2, name: 'RC Tools', item: `${baseUrl}/tools` },
+        { '@type': 'ListItem', position: 3, name: badge, item: canonicalUrl },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map(f => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
+};
+
+Astro.response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=300, stale-while-revalidate=3600');
+Astro.response.headers.set('X-Robots-Tag', 'all');
+
+const allTools = [
+  { href: '/tools/propeller-engine-calculator', label: 'Propeller & Engine Thrust Calculator' },
+  { href: '/tools/balsa-sheet-estimator', label: 'Balsa Sheet & Weight Estimator' },
+  { href: '/tools/fuel-mix-calculator', label: '2T Petrol & Nitro Fuel Mix Calculator' },
+  { href: '/tools/wing-loading-cg-calculator', label: 'Wing Loading & CG Calculator' },
+].filter(t => t.href !== `/tools/${slug}`);
+---
+
+<BaseLayout title={title} description={description} canonicalUrl={canonicalUrl} schema={schemaGraph}>
+  <main class="tool-main">
+    <div class="tool-container">
+      <nav class="tool-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span>/</span>
+        <a href="/tools">RC Engineering Tools</a> <span>/</span>
+        <span>{badge}</span>
+      </nav>
+
+      <header class="tool-header">
+        <span class="tool-badge">FREE AEROMODELLING TOOL • {badge}</span>
+        <h1 class="tool-h1">{h1}</h1>
+        <div class="tool-direct-answer">
+          <p>{directAnswer}</p>
+        </div>
+      </header>
+
+      <section class="tool-card">
+        <slot />
+      </section>
+
+      <section class="tool-faq-box">
+        <h2 class="tool-h2">Technical Questions &amp; Reference</h2>
+        <div class="tool-faq-list">
+          {faqs.map(f => (
+            <details class="tool-faq-item">
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <nav class="tool-cross-nav" aria-label="More RC Tools">
+        <span>More Free Tools:</span>
+        {allTools.map(t => (
+          <a href={t.href}>{t.label} ↗</a>
+        ))}
+        <a href="/engines">RC Engines ↗</a>
+        <a href="/balsa-wood">AAA Balsa Sheets ↗</a>
+      </nav>
+    </div>
+  </main>
+
+  <style>
+    .tool-main { background: #fbf9f5; padding: 1.5rem 0 4rem; min-height: 75vh; }
+    .tool-container { max-width: 980px; margin: 0 auto; padding: 0 1.25rem; }
+    .tool-breadcrumb { display: flex; gap: 0.45rem; font-size: 0.8rem; color: #64748b; margin-bottom: 1rem; flex-wrap: wrap; }
+    .tool-breadcrumb a { color: #3b0811; font-weight: 600; text-decoration: none; }
+    .tool-header { background: #ffffff; border: 1px solid #e6e0d5; border-radius: 16px; padding: 1.65rem; margin-bottom: 1.5rem; }
+    .tool-badge { display: inline-block; background: #fef3c7; color: #92400e; font-size: 0.72rem; font-weight: 800; padding: 0.28rem 0.7rem; border-radius: 999px; margin-bottom: 0.7rem; letter-spacing: 0.05em; }
+    .tool-h1 { font-family: var(--font-display); font-size: clamp(1.45rem, 3vw, 2.05rem); color: #111111; margin: 0 0 0.85rem; line-height: 1.22; }
+    .tool-direct-answer { background: #f8fafc; border-left: 4px solid #3b0811; padding: 0.9rem 1.1rem; border-radius: 8px; }
+    .tool-direct-answer p { margin: 0; font-size: 0.94rem; color: #1e293b; line-height: 1.6; }
+    .tool-card { background: #ffffff; border: 1px solid #e6e0d5; border-radius: 16px; padding: 1.65rem; margin-bottom: 1.5rem; }
+    .tool-h2 { font-family: var(--font-display); font-size: 1.25rem; color: #111111; margin: 0 0 1rem; }
+    .tool-faq-box { background: #ffffff; border: 1px solid #e6e0d5; border-radius: 16px; padding: 1.5rem; margin-bottom: 1.5rem; }
+    .tool-faq-list { display: flex; flex-direction: column; gap: 0.65rem; }
+    .tool-faq-item { border: 1px solid #e6e0d5; border-radius: 10px; padding: 0.85rem 1rem; background: #fbf9f5; }
+    .tool-faq-item summary { font-weight: 700; color: #111111; cursor: pointer; font-size: 0.92rem; }
+    .tool-faq-item p { margin: 0.55rem 0 0; color: #334155; font-size: 0.88rem; line-height: 1.6; }
+    .tool-cross-nav { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; font-size: 0.84rem; font-weight: 700; color: #475569; }
+    .tool-cross-nav a { background: #ffffff; border: 1px solid #d6cfc2; color: #3b0811; padding: 0.42rem 0.85rem; border-radius: 999px; text-decoration: none; }
+  </style>
+</BaseLayout>

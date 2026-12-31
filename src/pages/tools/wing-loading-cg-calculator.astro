@@ -1,0 +1,71 @@
+---
+import ToolPageLayout from '../../components/ToolPageLayout.astro';
+---
+
+<ToolPageLayout
+  slug="wing-loading-cg-calculator"
+  badge="WING LOADING & CG"
+  h1="RC Aircraft Wing Loading & Center of Gravity (CG) Calculator"
+  title="RC Wing Loading & CG Calculator (SAE Aero) | SKYNODES UAV"
+  description="Free RC airplane wing loading (g/dm² & oz/sq.ft) and 25%–30% MAC Center of Gravity calculator for trainers, 3D planes & SAE Aero Design UAVs."
+  directAnswer="Enter your RC aircraft's all-up weight (grams), wingspan (cm), and mean wing chord (cm) to compute wing area, wing loading in g/dm² and oz/sq.ft, flight handling classification (Trainer, Sport, 3D, or Heavy Lift), and safe 25%–30% MAC CG balance range."
+  faqs={[
+    {
+      q: "What is an ideal wing loading for an RC trainer plane?",
+      a: "Most .40–.46 glow trainers (such as the Seagull Boomerang V3) fly comfortably at 50–70 g/dm² (16–23 oz/sq.ft), giving forgiving stall speeds and gentle landings."
+    },
+    {
+      q: "Where should the Center of Gravity (CG) be for a maiden flight?",
+      a: "For conventional straight/tapered wings, balance at 25% to 28% of the Mean Aerodynamic Chord (MAC) behind the leading edge—slightly nose-heavy is always safer than tail-heavy."
+    }
+  ]}
+>
+  <div class="calc-grid">
+    <div>
+      <label class="calc-lbl" for="auw-g">All-Up Weight (grams)</label>
+      <input type="number" id="auw-g" class="calc-input" value="2500" min="100" max="50000" />
+    </div>
+    <div>
+      <label class="calc-lbl" for="span-cm">Wingspan (cm)</label>
+      <input type="number" id="span-cm" class="calc-input" value="155" min="30" max="600" />
+    </div>
+    <div>
+      <label class="calc-lbl" for="chord-cm">Mean Wing Chord (cm)</label>
+      <input type="number" id="chord-cm" class="calc-input" value="26" min="5" max="120" />
+    </div>
+  </div>
+
+  <div id="wl-result" class="calc-result-box"></div>
+
+  <style>
+    .calc-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:1rem; margin-bottom:1.25rem; }
+    .calc-lbl { display:block; font-size:0.82rem; font-weight:700; color:#1e293b; margin-bottom:0.35rem; }
+    .calc-input { width:100%; padding:0.65rem 0.8rem; border:1px solid #d6cfc2; border-radius:10px; font-size:0.92rem; background:#fff; box-sizing:border-box; }
+    .calc-result-box { background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:1.15rem; font-size:0.92rem; color:#0f172a; line-height:1.65; }
+  </style>
+
+  <script>
+    function updateWlCalc() {
+      const auw = Math.max(50, Number((document.getElementById('auw-g') as HTMLInputElement)?.value || 2500));
+      const span = Math.max(10, Number((document.getElementById('span-cm') as HTMLInputElement)?.value || 155));
+      const chord = Math.max(5, Number((document.getElementById('chord-cm') as HTMLInputElement)?.value || 26));
+      const areaDm2 = (span * chord) / 100;
+      const gDm2 = auw / areaDm2;
+      const ozSqFt = gDm2 * 0.3277;
+      const cg25 = (chord * 0.25).toFixed(1);
+      const cg30 = (chord * 0.30).toFixed(1);
+      const cls = gDm2 < 45 ? 'Floaty Glider / Park Flyer' : gDm2 <= 72 ? 'Trainer / Sport / 3D Aerobatic' : gDm2 <= 105 ? 'Fast Scale / Warbird / UAV' : 'High Wing Loading (Fast Landing Speed)';
+      const box = document.getElementById('wl-result');
+      if (box) {
+        box.innerHTML = `
+          <div><strong>Wing Area:</strong> ${areaDm2.toFixed(1)} dm² &nbsp;|&nbsp; <strong>Wing Loading:</strong> <span style="color:#3b0811; font-weight:800;">${gDm2.toFixed(1)} g/dm²</span> (${ozSqFt.toFixed(1)} oz/sq.ft)</div>
+          <div><strong>Flight Characteristic:</strong> ${cls}</div>
+          <div><strong>Safe Maiden CG (25%–30% MAC):</strong> <strong>${cg25} cm to ${cg30} cm</strong> behind leading edge</div>
+          <div style="margin-top:0.5rem;"><a href="/aeromodels" style="color:#3b0811; font-weight:800;">Explore Seagull Models ARF Airframes →</a></div>
+        `;
+      }
+    }
+    ['auw-g', 'span-cm', 'chord-cm'].forEach(id => document.getElementById(id)?.addEventListener('input', updateWlCalc));
+    updateWlCalc();
+  </script>
+</ToolPageLayout>
