@@ -63,6 +63,13 @@ ${blogs
 - Balsa Sheet & Weight Estimator: ${baseUrl}/tools/balsa-sheet-estimator
 - 2T Petrol & Nitro Fuel Mix Calculator: ${baseUrl}/tools/fuel-mix-calculator
 - Wing Loading & CG Calculator: ${baseUrl}/tools/wing-loading-cg-calculator
+- SAE Aero Design India Supply: ${baseUrl}/use-cases/sae-aero-design-india
+- College UAV & Robotics Labs: ${baseUrl}/use-cases/college-uav-robotics-labs
+- Beginner RC Pilot Setup India: ${baseUrl}/use-cases/beginner-rc-pilots-india
+- Giant Scale 3D Aerobatics: ${baseUrl}/use-cases/giant-scale-3d-aerobatics
+- O.S. 46 AX II vs 65 AX: ${baseUrl}/compare/os-46-ax-ii-vs-65-ax
+- DLE 20cc vs 65cc Petrol: ${baseUrl}/compare/dle-20cc-vs-65cc
+- Balsa vs Depron vs Basswood: ${baseUrl}/compare/balsa-vs-depron-vs-basswood
 - Flight Academy Blog: ${baseUrl}/blog
 - RealFlight Simulator: ${baseUrl}/flight-simulator
 - About Us: ${baseUrl}/about
