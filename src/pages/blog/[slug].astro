@@ -131,6 +131,14 @@ const articleSchema = {
   ]
 };
 
+const blogTitle = post.title.length <= 44
+  ? `${post.title} | SKYNODES UAV`
+  : (post.title.length <= 60 ? post.title : `${post.title.slice(0, 57).trim()}...`);
+const blogDesc = (post.excerpt || '').replace(/\s+/g, ' ').trim().length <= 155
+  ? (post.excerpt || '').replace(/\s+/g, ' ').trim()
+  : `${(post.excerpt || '').replace(/\s+/g, ' ').trim().slice(0, 152).trim()}...`;
+
+Astro.response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=300, stale-while-revalidate=3600');
 Astro.response.headers.set('X-Robots-Tag', 'all');
 ---
 
@@ -141,8 +149,8 @@ Astro.response.headers.set('X-Robots-Tag', 'all');
   <FaviconAndSeoHead />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{post.title} | SKYNODES UAV Blog</title>
-  <meta name="description" content={post.excerpt} />
+  <title>{blogTitle}</title>
+  <meta name="description" content={blogDesc} />
   <link rel="canonical" href={`https://www.skynodesuav.in/blog/${post.slug}`} />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />

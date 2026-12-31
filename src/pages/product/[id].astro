@@ -68,8 +68,19 @@ const pairedProducts = customComboProduct
   ? [customComboProduct, ...defaultPaired.filter(p => p.id !== customComboProduct?.id)].slice(0, 4)
   : defaultPaired.slice(0, 4);
 
-const pageTitle = `${product.name} - Buy Online at Best Price in India | SKYNODES UAV`;
-const metaDescription = `${product.description.slice(0, 160).trim()}... Buy ${product.name} online in India at SKYNODES UAV for ₹${product.price.toLocaleString('en-IN')}. Genuine manufacturer warranty, GST tax invoice, and fast Pan-India delivery.`;
+Astro.response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=300, stale-while-revalidate=3600');
+Astro.response.headers.set('X-Robots-Tag', 'all');
+
+const priceTag = `₹${product.price.toLocaleString('en-IN')}`;
+const shortName = product.name.length > 36 ? `${product.name.slice(0, 35).trim()}…` : product.name;
+const pageTitle = `${shortName} (${priceTag}) | SKYNODES UAV`;
+const stockNote = product.inStock ? 'In Stock • 24h Dispatch' : 'Restocking Soon';
+const cleanDesc = (product.description || '').replace(/\s+/g, ' ').trim();
+const leadPrefix = `Buy ${product.name} at ${priceTag} (${stockNote}). FREE Insured India Shipping & GST Invoice. `;
+const remainingLen = Math.max(0, 155 - leadPrefix.length);
+const metaDescription = remainingLen > 20
+  ? `${leadPrefix}${cleanDesc.slice(0, remainingLen - 1).trim()}…`
+  : (leadPrefix.length <= 155 ? leadPrefix.trim() : `${leadPrefix.slice(0, 152).trim()}...`);
 const canonicalUrl = `https://www.skynodesuav.in/product/${product.id}`;
 
 const productBrandName = 

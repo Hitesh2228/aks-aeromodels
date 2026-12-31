@@ -26,3 +26,6 @@ Thumbs.db
 AKS.drive-images/
 
 .vercel
+
+.secrets/
+*service-account*.json

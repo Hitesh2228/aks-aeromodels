@@ -75,6 +75,7 @@ const itemListSchema = {
   }))
 };
 
+Astro.response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=300, stale-while-revalidate=3600');
 Astro.response.headers.set('X-Robots-Tag', 'all');
 ---
 
@@ -85,8 +86,8 @@ Astro.response.headers.set('X-Robots-Tag', 'all');
   <FaviconAndSeoHead />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shop All Aeromodelling & Scale UAV Products Online India | Best Price | SKYNODES UAV</title>
-  <meta name="description" content="Buy authentic O.S. Nitro Engines, DLE Gas Engines, Futaba 2.4GHz Transmitters, Seagull ARF Scale Aeromodels, and AAA Balsa Wood Sheets online in India at SKYNODES UAV. Fast express shipping & GST tax invoice." />
+  <title>Shop RC Engines, Aeromodels & Balsa India | SKYNODES UAV</title>
+  <meta name="description" content="Buy O.S. Nitro & DLE Gas Engines, Futaba Radios, Seagull ARF Planes & AAA Balsa Wood online in India. FREE insured shipping, 24h dispatch & GST invoice." />
   <meta name="keywords" content="buy RC airplane engine India, O.S. Max nitro engine, DLE gas engine, Futaba 6K transmitter, Seagull models ARF India, balsa wood sheet 100x1000mm, aeromodelling accessories Nashik, RC hobby shop India, SKYNODES UAV" />
   <link rel="canonical" href="https://www.skynodesuav.in/shop" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />

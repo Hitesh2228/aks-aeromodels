@@ -80,15 +80,15 @@ const pageGraphSchema = {
   ]
 };
 
-// Edge CDN Cache Control (Instant Shopify live sync with short 30s edge revalidation)
-Astro.response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=30, stale-while-revalidate=60');
+// Edge CDN Cache Control (5m edge cache + 1h stale-while-revalidate for fast TTFB)
+Astro.response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=300, stale-while-revalidate=3600');
 Astro.response.headers.set('X-Robots-Tag', 'all');
 
 // LCP Hero Banner 0 Preload
 const heroLcpImage = "https://cdn.shopify.com/s/files/1/1026/5726/1844/files/eng-1-1.jpg?v=1791020055";
 
-const homeTitle = "SKYNODES UAV | Buy RC Engines, Aeromodels, Futaba Radios & Balsa Wood in India";
-const homeDesc = "India's authorized online store for Japanese O.S. Max Nitro Engines, DLE Petrol Motors, Seagull ARF Scale Aircraft, Futaba 2.4GHz Telemetry, and AAA Balsa Wood. 100% Genuine, Pan-India Dispatch & GST Invoices.";
+const homeTitle = "SKYNODES UAV | RC Engines, Aeromodels, Futaba & Balsa India";
+const homeDesc = "Shop O.S. Nitro & DLE Gas Engines, Seagull ARF Planes, Futaba Radios & AAA Balsa Wood in India. 24h dispatch, FREE insured shipping & GST invoice.";
 ---
 
 <BaseLayout 

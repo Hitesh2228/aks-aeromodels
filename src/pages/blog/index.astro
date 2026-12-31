@@ -93,6 +93,7 @@ const blogCollectionSchema = {
   ]
 };
 
+Astro.response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=300, stale-while-revalidate=3600');
 Astro.response.headers.set('X-Robots-Tag', 'all');
 ---
 
@@ -103,8 +104,8 @@ Astro.response.headers.set('X-Robots-Tag', 'all');
   <FaviconAndSeoHead />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RC Flight Academy, Aeromodelling Guides & Engine Tuning Tutorials | SKYNODES UAV India</title>
-  <meta name="description" content="Explore masterclass aeromodelling tutorials, O.S. Max nitro and DLE gas engine break-in guides, Futaba 2.4GHz telemetry, Seagull ARF setup, and AAA balsa wood engineering by SKYNODES UAV flight specialists." />
+  <title>RC Flight Academy: Tuning & Build Guides | SKYNODES UAV</title>
+  <meta name="description" content="Masterclass RC guides: O.S. Nitro & DLE Gas engine tuning, Futaba telemetry setup, Seagull ARF assembly & AAA balsa building by SKYNODES UAV engineers." />
   <link rel="canonical" href="https://www.skynodesuav.in/blog" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
