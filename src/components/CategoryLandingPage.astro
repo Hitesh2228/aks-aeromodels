@@ -1,0 +1,318 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { Product } from '../data/products';
+
+interface FaqItem {
+  q: string;
+  a: string;
+}
+
+interface Props {
+  slug: string;
+  badge: string;
+  h1: string;
+  title: string;
+  description: string;
+  directAnswer: string;
+  products: Product[];
+  faqs: FaqItem[];
+  guideTitle: string;
+  guideParagraphs: string[];
+  isBalsaCategory?: boolean;
+}
+
+const {
+  slug,
+  badge,
+  h1,
+  title,
+  description,
+  directAnswer,
+  products,
+  faqs,
+  guideTitle,
+  guideParagraphs,
+  isBalsaCategory = false,
+} = Astro.props;
+
+const baseUrl = 'https://www.skynodesuav.in';
+const canonicalUrl = `${baseUrl}/${slug}`;
+const inStockCount = products.filter(p => p.inStock).length;
+
+const schemaGraph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': `${canonicalUrl}#collection`,
+      url: canonicalUrl,
+      name: title,
+      description,
+      isPartOf: { '@id': `${baseUrl}/#website` },
+      about: { '@id': `${baseUrl}/#store` },
+      inLanguage: 'en-IN',
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+        { '@type': 'ListItem', position: 2, name: 'Shop', item: `${baseUrl}/shop` },
+        { '@type': 'ListItem', position: 3, name: badge, item: canonicalUrl },
+      ],
+    },
+    {
+      '@type': 'ItemList',
+      name: h1,
+      numberOfItems: products.length,
+      itemListElement: products.map((p, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        item: {
+          '@type': 'Product',
+          name: p.name,
+          url: `${baseUrl}/product/${p.id}`,
+          image: p.image,
+          sku: p.id,
+          offers: {
+            '@type': 'Offer',
+            priceCurrency: 'INR',
+            price: p.price,
+            availability: p.inStock
+              ? 'https://schema.org/InStock'
+              : 'https://schema.org/OutOfStock',
+            seller: { '@id': `${baseUrl}/#store` },
+          },
+        },
+      })),
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map(f => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: f.a,
+        },
+      })),
+    },
+  ],
+};
+
+Astro.response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=300, stale-while-revalidate=3600');
+Astro.response.headers.set('X-Robots-Tag', 'all');
+
+const otherCategories = [
+  { href: '/engines', label: 'Nitro & Petrol Engines' },
+  { href: '/balsa-wood', label: 'AAA Balsa Wood Sheets' },
+  { href: '/aeromodels', label: 'Seagull ARF Airplanes' },
+  { href: '/futaba-radios', label: 'Futaba 2.4GHz Radios' },
+].filter(c => c.href !== `/${slug}`);
+---
+
+<BaseLayout title={title} description={description} canonicalUrl={canonicalUrl} schema={schemaGraph}>
+  <main class="cat-hub-main">
+    <div class="cat-hub-container">
+      <!-- Breadcrumb -->
+      <nav class="cat-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span>/</span>
+        <a href="/shop">Shop</a> <span>/</span>
+        <span>{badge}</span>
+      </nav>
+
+      <!-- Hero + AEO Direct Answer Box -->
+      <header class="cat-hero">
+        <span class="cat-badge">{badge} • {inStockCount} IN STOCK</span>
+        <h1 class="cat-h1">{h1}</h1>
+        <div class="cat-direct-answer" role="region" aria-label="Quick Summary">
+          <p>{directAnswer}</p>
+        </div>
+        <div class="cat-trust-strip">
+          <span>✓ 24h Dispatch from Nashik</span>
+          <span>✓ FREE Insured Pan-India Shipping</span>
+          <span>✓ Official GST ITC Tax Invoice</span>
+          <span>✓ 100% Genuine OEM Warranty</span>
+        </div>
+      </header>
+
+      <!-- Product Grid -->
+      <section class="cat-grid-section" aria-label="Available Products">
+        <div class="cat-grid">
+          {products.map(product => (
+            <article class="cat-card">
+              <div class="cat-card-media">
+                {product.discountBadge && <span class="cat-discount">{product.discountBadge}</span>}
+                <a href={`/product/${product.id}`} aria-label={`View ${product.name}`}>
+                  <img src={product.image} alt={product.name} loading="lazy" />
+                </a>
+              </div>
+              <div class="cat-card-body">
+                <div class="cat-card-sku">SKU: {product.id.toUpperCase()}</div>
+                <h2 class="cat-card-title">
+                  <a href={`/product/${product.id}`}>{product.name}</a>
+                </h2>
+                <div class="cat-card-rating">★ {product.rating} ({product.reviewsCount} Reviews)</div>
+                <div class="cat-card-price">
+                  <span class="now">₹{product.price.toLocaleString('en-IN')}.00</span>
+                  {product.originalPrice > product.price && (
+                    <span class="was">₹{product.originalPrice.toLocaleString('en-IN')}.00</span>
+                  )}
+                </div>
+                {product.inStock ? (
+                  <button
+                    type="button"
+                    class="cat-cart-btn hub-add-to-cart"
+                    data-id={product.id}
+                    data-balsa={isBalsaCategory ? '1' : '0'}
+                  >
+                    {isBalsaCategory ? 'Add 5 Sheets (MOQ)' : 'Add To Cart'}
+                  </button>
+                ) : (
+                  <a
+                    href={`https://wa.me/917722009120?text=${encodeURIComponent(`Hi SKYNODES UAV, please notify me when "${product.name}" (SKU: ${product.id}) is back in stock.`)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="cat-notify-btn"
+                  >
+                    Notify Me (WhatsApp)
+                  </a>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- AAIO / GEO Machine-Readable Comparison Table -->
+      <section class="cat-table-section">
+        <h2 class="cat-section-h2">Price &amp; Technical Specification Comparison (India)</h2>
+        <div class="cat-table-wrap">
+          <table class="cat-spec-table">
+            <thead>
+              <tr>
+                <th>Model / Product</th>
+                <th>SKU</th>
+                <th>Price (Incl. GST)</th>
+                <th>Key Specifications</th>
+                <th>Availability</th>
+              </tr>
+            </thead>
+            <tbody>
+              {products.map(p => {
+                const topSpecs = Object.entries(p.specs || {})
+                  .slice(0, 3)
+                  .map(([k, v]) => `${k}: ${v}`)
+                  .join(' • ');
+                return (
+                  <tr>
+                    <td><a href={`/product/${p.id}`}>{p.name}</a></td>
+                    <td>{p.id.toUpperCase()}</td>
+                    <td><strong>₹{p.price.toLocaleString('en-IN')}</strong></td>
+                    <td>{topSpecs || p.categoryLabel}</td>
+                    <td>{p.inStock ? 'In Stock (24h Dispatch)' : 'Restocking'}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Technical Buyer Guide -->
+      <section class="cat-guide-section">
+        <h2 class="cat-section-h2">{guideTitle}</h2>
+        {guideParagraphs.map(para => (
+          <p class="cat-guide-p">{para}</p>
+        ))}
+      </section>
+
+      <!-- Query Fan-Out FAQs (1:1 with FAQPage Schema) -->
+      <section class="cat-faq-section">
+        <h2 class="cat-section-h2">Frequently Asked Questions</h2>
+        <div class="cat-faq-list">
+          {faqs.map(f => (
+            <details class="cat-faq-item">
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <!-- Cross-Category Navigation -->
+      <nav class="cat-cross-links" aria-label="Explore Other Categories">
+        <span>Explore More Flight Hardware:</span>
+        {otherCategories.map(c => (
+          <a href={c.href}>{c.label} ↗</a>
+        ))}
+        <a href="/shop">View All Products ↗</a>
+      </nav>
+    </div>
+  </main>
+
+  <style>
+    .cat-hub-main { background: #fbf9f5; padding: 1.5rem 0 4rem; min-height: 75vh; }
+    .cat-hub-container { max-width: 1220px; margin: 0 auto; padding: 0 1.25rem; }
+    .cat-breadcrumb { display: flex; gap: 0.45rem; font-size: 0.8rem; color: #64748b; margin-bottom: 1rem; flex-wrap: wrap; }
+    .cat-breadcrumb a { color: #3b0811; text-decoration: none; font-weight: 600; }
+    .cat-hero { background: #ffffff; border: 1px solid #e6e0d5; border-radius: 16px; padding: 1.75rem; margin-bottom: 2rem; }
+    .cat-badge { display: inline-block; background: #fef3c7; color: #92400e; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; padding: 0.3rem 0.7rem; border-radius: 999px; margin-bottom: 0.75rem; }
+    .cat-h1 { font-family: var(--font-display); font-size: clamp(1.55rem, 3vw, 2.2rem); color: #111111; margin: 0 0 0.9rem; line-height: 1.2; }
+    .cat-direct-answer { background: #f8fafc; border-left: 4px solid #3b0811; padding: 0.95rem 1.15rem; border-radius: 8px; margin-bottom: 1rem; }
+    .cat-direct-answer p { margin: 0; font-size: 0.95rem; line-height: 1.6; color: #1e293b; }
+    .cat-trust-strip { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; font-size: 0.8rem; font-weight: 700; color: #065f46; }
+    .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.25rem; margin-bottom: 2.5rem; }
+    .cat-card { background: #ffffff; border: 1px solid #e6e0d5; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+    .cat-card-media { position: relative; aspect-ratio: 1 / 1; background: #ffffff; padding: 0.75rem; border-bottom: 1px solid #f1ece4; }
+    .cat-card-media img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .cat-discount { position: absolute; top: 10px; left: 10px; background: #b91c1c; color: #ffffff; font-size: 0.7rem; font-weight: 800; padding: 0.25rem 0.55rem; border-radius: 6px; z-index: 2; }
+    .cat-card-body { padding: 1rem; display: flex; flex-direction: column; flex: 1; }
+    .cat-card-sku { font-size: 0.7rem; font-weight: 700; color: #64748b; margin-bottom: 0.3rem; }
+    .cat-card-title { font-size: 0.95rem; margin: 0 0 0.45rem; line-height: 1.35; }
+    .cat-card-title a { color: #111111; text-decoration: none; font-weight: 700; }
+    .cat-card-rating { font-size: 0.78rem; color: #b45309; font-weight: 700; margin-bottom: 0.6rem; }
+    .cat-card-price { display: flex; align-items: baseline; gap: 0.5rem; margin-bottom: 0.85rem; margin-top: auto; }
+    .cat-card-price .now { font-size: 1.08rem; font-weight: 800; color: #111111; }
+    .cat-card-price .was { font-size: 0.82rem; color: #94a3b8; text-decoration: line-through; }
+    .cat-cart-btn { width: 100%; background: #111111; color: #ffffff; border: none; border-radius: 9px; padding: 0.68rem; font-weight: 700; font-size: 0.84rem; cursor: pointer; }
+    .cat-cart-btn:hover { background: #3b0811; }
+    .cat-notify-btn { width: 100%; display: block; text-align: center; background: #fffbeb; color: #92400e; border: 1px solid #f59e0b; border-radius: 9px; padding: 0.65rem; font-weight: 700; font-size: 0.82rem; text-decoration: none; box-sizing: border-box; }
+    .cat-section-h2 { font-family: var(--font-display); font-size: 1.35rem; color: #111111; margin: 0 0 1rem; }
+    .cat-table-section, .cat-guide-section, .cat-faq-section { background: #ffffff; border: 1px solid #e6e0d5; border-radius: 14px; padding: 1.5rem; margin-bottom: 1.75rem; }
+    .cat-table-wrap { overflow-x: auto; }
+    .cat-spec-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    .cat-spec-table th, .cat-spec-table td { text-align: left; padding: 0.7rem 0.75rem; border-bottom: 1px solid #e6e0d5; }
+    .cat-spec-table th { background: #f8fafc; font-weight: 800; color: #1e293b; }
+    .cat-spec-table a { color: #3b0811; font-weight: 700; text-decoration: none; }
+    .cat-guide-p { color: #334155; font-size: 0.94rem; line-height: 1.68; margin: 0 0 0.85rem; }
+    .cat-guide-p:last-child { margin-bottom: 0; }
+    .cat-faq-list { display: flex; flex-direction: column; gap: 0.7rem; }
+    .cat-faq-item { border: 1px solid #e6e0d5; border-radius: 10px; padding: 0.85rem 1rem; background: #fbf9f5; }
+    .cat-faq-item summary { font-weight: 700; color: #111111; cursor: pointer; font-size: 0.94rem; }
+    .cat-faq-item p { margin: 0.6rem 0 0; color: #334155; font-size: 0.88rem; line-height: 1.6; }
+    .cat-cross-links { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; font-size: 0.85rem; font-weight: 700; color: #475569; }
+    .cat-cross-links a { background: #ffffff; border: 1px solid #d6cfc2; color: #3b0811; padding: 0.45rem 0.85rem; border-radius: 999px; text-decoration: none; }
+  </style>
+
+  <script>
+    import { addToCart } from '../lib/cartStore';
+
+    function initCategoryHub() {
+      document.querySelectorAll('.hub-add-to-cart').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const el = e.currentTarget as HTMLElement;
+          const id = el.getAttribute('data-id');
+          const isBalsa = el.getAttribute('data-balsa') === '1';
+          if (id) addToCart(id, isBalsa ? 5 : 1);
+        });
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initCategoryHub);
+    } else {
+      initCategoryHub();
+    }
+    document.addEventListener('astro:page-load', initCategoryHub);
+  </script>
+</BaseLayout>

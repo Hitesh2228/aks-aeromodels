@@ -1,0 +1,36 @@
+---
+import CategoryLandingPage from '../components/CategoryLandingPage.astro';
+import { getCombinedProducts } from '../lib/shopify';
+
+const all = await getCombinedProducts();
+const products = all.filter(p => p.category === 'aeromodels');
+---
+
+<CategoryLandingPage
+  slug="aeromodels"
+  badge="SEAGULL ARF PLANES"
+  h1="Seagull Models ARF RC Airplanes & Scale Kits in India"
+  title="Buy Seagull Models ARF RC Airplanes India | SKYNODES UAV"
+  description="Shop genuine Seagull Models ARF RC airplanes, trainers (Boomerang V3, Arising Star) & giant scale 3D planes in India. Insured shipping & GST invoice."
+  directAnswer="SKYNODES UAV stocks factory-built Seagull Models Almost-Ready-to-Fly (ARF) RC airplanes in India—from novice high-wing trainers like the Boomerang V3 and Arising Star V2 to giant-scale 3D aerobatic airframes covered in genuine German Oracover film."
+  products={products}
+  guideTitle="Selecting Your Next Seagull Models ARF Airframe"
+  guideParagraphs={[
+    "First-time glow or electric pilots should start with high-wing, flat-bottom airfoil trainers such as the Seagull Boomerang V3 or Arising Star V2 (.40–.46 class), engineered for predictable stall recovery and stable crosswind landings.",
+    "Intermediate and giant-scale pilots stepping up to precision aerobatics can choose low-wing sport models or 60–80cc class airframes built from laser-cut balsa and aviation plywood."
+  ]}
+  faqs={[
+    {
+      q: "What does ARF (Almost-Ready-to-Fly) include in Seagull Models?",
+      a: "Seagull ARF kits include the factory-covered balsa/plywood fuselage, wings, tail surfaces, fiberglass cowl, landing gear, fuel tank, and hardware pack. You add your engine, servos, receiver, and propeller."
+    },
+    {
+      q: "Are large Seagull ARF boxes insured against courier damage in India?",
+      a: "Yes. Every ARF airframe ships in reinforced corrugated armor with 100% transit damage protection. Record an uncut unboxing video and report any transit issue within 48 hours for free replacement."
+    },
+    {
+      q: "What is the delivery timeline for RC airplane kits in India?",
+      a: "In-stock Seagull Models dispatch within 24 working hours from Nashik and arrive across India in 2–5 business days."
+    }
+  ]}
+/>

@@ -1,0 +1,37 @@
+---
+import CategoryLandingPage from '../components/CategoryLandingPage.astro';
+import { getCombinedProducts } from '../lib/shopify';
+
+const all = await getCombinedProducts();
+const products = all.filter(p => p.category === 'balsa-wood');
+---
+
+<CategoryLandingPage
+  slug="balsa-wood"
+  badge="AAA BALSA WOOD"
+  h1="AAA Contest Grade Balsa Wood Sheets (2mm–15mm) in India"
+  title="Buy AAA Balsa Wood Sheets (2mm–15mm) India | SKYNODES UAV"
+  description="Order AAA contest grade balsa wood sheets (100x1000mm, 2mm–15mm) online in India. Direct 5-sheet MOQ, warp-free armor packing, 24h dispatch & GST invoice."
+  directAnswer="SKYNODES UAV supplies hand-sorted AAA contest grade balsa wood sheets (100mm × 1000mm) in calibrated thicknesses from 2mm to 15mm across India. Minimum order quantity is 5 sheets (mix & match thicknesses allowed), dispatched within 24 hours in rigid Triple-Layer Armor Packing."
+  products={products}
+  isBalsaCategory={true}
+  guideTitle="How to Select the Right Balsa Sheet Thickness for RC Aircraft & UAVs"
+  guideParagraphs={[
+    "Lightweight wing sheeting, rib caps, and fuselage skins perform best with 2mm and 3mm AAA contest balsa (6–12 lbs/cu.ft density), offering clean laser or hobby-knife cutting without grain tear-out.",
+    "High-stress wing spars, servo rails, engine firewalls, and carved cowls require 5mm to 15mm balsa planks. Every consignment ships flat-packed in rigid protective armor so sheets arrive warp-free."
+  ]}
+  faqs={[
+    {
+      q: "What is the minimum order quantity (MOQ) for balsa wood sheets?",
+      a: "A minimum of 5 balsa sheets per order is required to ensure rigid warp-free protective packaging. You can order 5 sheets of one thickness or mix & match sizes like 2mm, 3mm, and 5mm."
+    },
+    {
+      q: "What are the exact dimensions of SKYNODES UAV balsa sheets?",
+      a: "Each standard AAA contest grade sheet measures 100mm width × 1000mm length (approx. 4 inch × 39.3 inch) in thicknesses from 2mm up to 15mm."
+    },
+    {
+      q: "How fast is balsa wood delivered across India?",
+      a: "All in-stock balsa orders dispatch within 24 working hours from Nashik via insured air freight, reaching major Indian cities in 2–5 business days."
+    }
+  ]}
+/>

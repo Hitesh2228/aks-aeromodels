@@ -1,0 +1,36 @@
+---
+import CategoryLandingPage from '../components/CategoryLandingPage.astro';
+import { getCombinedProducts } from '../lib/shopify';
+
+const all = await getCombinedProducts();
+const products = all.filter(p => p.category === 'radio-receiver');
+---
+
+<CategoryLandingPage
+  slug="futaba-radios"
+  badge="FUTABA 2.4GHZ"
+  h1="Futaba 2.4GHz Transmitters & Telemetry Receivers in India"
+  title="Buy Futaba 2.4GHz Transmitters & Receivers India | SKYNODES UAV"
+  description="Buy genuine Futaba 2.4GHz transmitters (6K, TM-18) & S.BUS2 telemetry receivers (R3006SB, R3008SB) in India. 24h dispatch, warranty & GST invoice."
+  directAnswer="SKYNODES UAV supplies authentic Futaba 2.4GHz T-FHSS and FASSTest radio control transmitters and S.BUS2 telemetry receivers in India. Engineered for zero-dropout link security on nitro, petrol, and fixed-wing UAV aircraft with 24-hour dispatch and GST invoicing."
+  products={products}
+  guideTitle="Why Competition & UAV Pilots Trust Futaba T-FHSS and FASSTest Links"
+  guideParagraphs={[
+    "Futaba's frequency-hopping 2.4GHz T-FHSS and FASSTest protocols provide dual-antenna diversity and real-time telemetry (receiver pack voltage and external sensor data) without interfering with nearby 2.4GHz flyers at busy flying fields.",
+    "S.BUS and S.BUS2 serial servo ports let builders run multiple wing and tail servos over a single clean harness, reducing weight and wiring failures inside giant-scale fuselages."
+  ]}
+  faqs={[
+    {
+      q: "Are Futaba R3006SB and R3008SB receivers compatible with Futaba 6K?",
+      a: "Yes. Both R3006SB and R3008SB use Futaba T-FHSS 2.4GHz bi-directional telemetry and bind directly with the Futaba 6K V2/V3S transmitter."
+    },
+    {
+      q: "Do Futaba radios from SKYNODES UAV include a GST invoice?",
+      a: "Yes, every order includes a formal GST tax invoice (with B2B Input Tax Credit support when GSTIN is entered at checkout)."
+    },
+    {
+      q: "How quickly do Futaba transmitters and receivers ship in India?",
+      a: "All in-stock Futaba radios and receivers dispatch within 24 working hours from Nashik with FREE insured express delivery in 2–5 business days."
+    }
+  ]}
+/>

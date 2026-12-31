@@ -54,6 +54,10 @@ ${blogs
 ## Core Navigation URLs
 - Homepage: ${baseUrl}/
 - Catalog Store: ${baseUrl}/shop
+- RC Engines Hub: ${baseUrl}/engines
+- AAA Balsa Wood Hub: ${baseUrl}/balsa-wood
+- Seagull ARF Aeromodels Hub: ${baseUrl}/aeromodels
+- Futaba 2.4GHz Radios Hub: ${baseUrl}/futaba-radios
 - Flight Academy Blog: ${baseUrl}/blog
 - RealFlight Simulator: ${baseUrl}/flight-simulator
 - About Us: ${baseUrl}/about

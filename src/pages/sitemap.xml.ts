@@ -29,6 +29,10 @@ export const GET: APIRoute = async () => {
   const staticPages = [
     { url: '/', priority: '1.0', changefreq: 'daily', title: 'SKYNODES UAV | India Official Scale Aeromodels & UAV Store' },
     { url: '/shop', priority: '0.9', changefreq: 'daily', title: 'Shop All Aeromodelling Products' },
+    { url: '/engines', priority: '0.9', changefreq: 'daily', title: 'O.S. Nitro & DLE Petrol RC Engines India' },
+    { url: '/balsa-wood', priority: '0.9', changefreq: 'daily', title: 'AAA Contest Grade Balsa Wood Sheets India' },
+    { url: '/aeromodels', priority: '0.9', changefreq: 'daily', title: 'Seagull Models ARF RC Airplanes India' },
+    { url: '/futaba-radios', priority: '0.9', changefreq: 'daily', title: 'Futaba 2.4GHz Transmitters & Receivers India' },
     { url: '/blog', priority: '0.9', changefreq: 'daily', title: 'RC Flight Academy & Technical Engineering Guides' },
     { url: '/flight-simulator', priority: '0.8', changefreq: 'weekly', title: 'RealFlight Evolution Simulator Experience' },
     { url: '/faq', priority: '0.8', changefreq: 'weekly', title: 'Pilot Help Center & Technical FAQs' },
