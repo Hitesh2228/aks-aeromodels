@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CITY_HUBS } from '../../data/cityHubs';
+
+const slug = (Astro.params.city || '').toLowerCase();
+const hub = CITY_HUBS.find(c => c.slug === slug);
+if (!hub) {
+  return Astro.redirect('/shop', 301);
+}
+
+const baseUrl = 'https://www.skynodesuav.in';
+const canonicalUrl = `${baseUrl}/india/${hub.slug}`;
+const pageTitle = `RC Planes, Engines & Balsa in ${hub.city} | SKYNODES UAV`;
+const pageDesc = `Buy O.S. Nitro & DLE Petrol engines, Futaba radios, Seagull ARF planes & AAA balsa wood in ${hub.city}, ${hub.state}. ${hub.transit}, FREE shipping & GST invoice.`;
+
+const faqs = [
+  {
+    q: `How fast are RC engines and balsa sheets delivered to ${hub.city}?`,
+    a: `All in-stock orders dispatch within 24 working hours from our Deolali Camp, Nashik hub via ${hub.courier}, reaching ${hub.city} in ${hub.transit}.`
+  },
+  {
+    q: `What GST invoice is generated for orders from ${hub.city}, ${hub.state}?`,
+    a: `Orders billed to ${hub.city}, ${hub.state} automatically receive a compliant ${hub.gstType} from WAY POINT (GSTIN: 27ERZPS3567Q2Z5) with full Input Tax Credit (ITC) support.`
+  },
+  {
+    q: `Are balsa wood sheets and Seagull ARF kits safely packed for ${hub.city} transit?`,
+    a: `Yes. Balsa sheets (5-sheet MOQ) and Seagull ARF airframes ship in Triple-Layer Armor Packing with 100% transit damage protection and 48-hour replacement guarantee.`
+  }
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      name: `SKYNODES UAV Aeromodelling & RC Hardware Delivery in ${hub.city}`,
+      provider: { '@id': `${baseUrl}/#store` },
+      areaServed: { '@type': 'City', name: hub.city },
+      description: pageDesc,
+      url: canonicalUrl,
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+        { '@type': 'ListItem', position: 2, name: 'Shop India', item: `${baseUrl}/shop` },
+        { '@type': 'ListItem', position: 3, name: hub.city, item: canonicalUrl },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map(f => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
+};
+
+Astro.response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=300, stale-while-revalidate=3600');
+Astro.response.headers.set('X-Robots-Tag', 'all');
+
+const otherCities = CITY_HUBS.filter(c => c.slug !== hub.slug).slice(0, 10);
+---
+
+<BaseLayout title={pageTitle} description={pageDesc} canonicalUrl={canonicalUrl} schema={schema}>
+  <main style="background:#fbf9f5; padding:1.5rem 0 4rem; min-height:75vh;">
+    <div style="max-width:980px; margin:0 auto; padding:0 1.25rem;">
+      <nav style="display:flex; gap:0.45rem; font-size:0.8rem; color:#64748b; margin-bottom:1rem;">
+        <a href="/" style="color:#3b0811; font-weight:600; text-decoration:none;">Home</a> /
+        <a href="/shop" style="color:#3b0811; font-weight:600; text-decoration:none;">India Store</a> /
+        <span>{hub.city}</span>
+      </nav>
+
+      <header style="background:#fff; border:1px solid #e6e0d5; border-radius:16px; padding:1.65rem; margin-bottom:1.5rem;">
+        <span style="display:inline-block; background:#fef3c7; color:#92400e; font-size:0.72rem; font-weight:800; padding:0.28rem 0.7rem; border-radius:999px; margin-bottom:0.7rem;">{hub.city.toUpperCase()}, {hub.state.toUpperCase()}</span>
+        <h1 style="font-family:var(--font-display); font-size:clamp(1.45rem,3vw,2.05rem); color:#111; margin:0 0 0.85rem;">RC Airplanes, Engines &amp; AAA Balsa Wood in {hub.city}</h1>
+        <div style="background:#f8fafc; border-left:4px solid #3b0811; padding:0.9rem 1.1rem; border-radius:8px; margin-bottom:1rem;">
+          <p style="margin:0; font-size:0.94rem; color:#1e293b; line-height:1.6;">
+            Order genuine O.S. Max nitro engines, DLE petrol engines, Futaba 2.4GHz radios, Seagull Models ARF planes, and AAA balsa wood sheets in <strong>{hub.city}, {hub.state}</strong>. Dispatched within 24h from Nashik with <strong>{hub.transit}</strong>, FREE insured shipping, and automatic <strong>{hub.gstType}</strong>.
+          </p>
+        </div>
+        <p style="margin:0; font-size:0.88rem; color:#475569;"><strong>Local Aviation Focus:</strong> {hub.ecosystem}</p>
+      </header>
+
+      <section style="background:#fff; border:1px solid #e6e0d5; border-radius:16px; padding:1.5rem; margin-bottom:1.5rem; overflow-x:auto;">
+        <h2 style="font-family:var(--font-display); font-size:1.25rem; margin:0 0 1rem;">{hub.city} Dispatch, Logistics &amp; GST Matrix</h2>
+        <table style="width:100%; border-collapse:collapse; font-size:0.88rem;">
+          <tbody>
+            <tr><th style="text-align:left; padding:0.65rem; border-bottom:1px solid #e6e0d5; width:35%;">Destination City / State</th><td style="padding:0.65rem; border-bottom:1px solid #e6e0d5;">{hub.city}, {hub.state}</td></tr>
+            <tr><th style="text-align:left; padding:0.65rem; border-bottom:1px solid #e6e0d5;">Estimated Transit Time</th><td style="padding:0.65rem; border-bottom:1px solid #e6e0d5;"><strong>{hub.transit}</strong> (24h warehouse dispatch)</td></tr>
+            <tr><th style="text-align:left; padding:0.65rem; border-bottom:1px solid #e6e0d5;">Air Freight &amp; Courier Route</th><td style="padding:0.65rem; border-bottom:1px solid #e6e0d5;">{hub.courier}</td></tr>
+            <tr><th style="text-align:left; padding:0.65rem; border-bottom:1px solid #e6e0d5;">Tax &amp; B2B Billing</th><td style="padding:0.65rem; border-bottom:1px solid #e6e0d5;">{hub.gstType} • WAY POINT (GSTIN: 27ERZPS3567Q2Z5)</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:0.85rem; margin-bottom:1.5rem;">
+        <a href="/engines" style="background:#fff; border:1px solid #e6e0d5; border-radius:12px; padding:1rem; text-decoration:none; color:#111; font-weight:800;">⚡ Nitro &amp; Petrol Engines →</a>
+        <a href="/balsa-wood" style="background:#fff; border:1px solid #e6e0d5; border-radius:12px; padding:1rem; text-decoration:none; color:#111; font-weight:800;">🪵 AAA Balsa Sheets (2–15mm) →</a>
+        <a href="/aeromodels" style="background:#fff; border:1px solid #e6e0d5; border-radius:12px; padding:1rem; text-decoration:none; color:#111; font-weight:800;">✈️ Seagull ARF Planes →</a>
+        <a href="/futaba-radios" style="background:#fff; border:1px solid #e6e0d5; border-radius:12px; padding:1rem; text-decoration:none; color:#111; font-weight:800;">📡 Futaba 2.4GHz Radios →</a>
+      </section>
+
+      <section style="background:#fff; border:1px solid #e6e0d5; border-radius:16px; padding:1.5rem; margin-bottom:1.5rem;">
+        <h2 style="font-family:var(--font-display); font-size:1.25rem; margin:0 0 0.85rem;">FAQs for {hub.city} Pilots &amp; Teams</h2>
+        <div style="display:flex; flex-direction:column; gap:0.65rem;">
+          {faqs.map(f => (
+            <details style="border:1px solid #e6e0d5; border-radius:10px; padding:0.85rem 1rem; background:#fbf9f5;">
+              <summary style="font-weight:700; cursor:pointer;">{f.q}</summary>
+              <p style="margin:0.55rem 0 0; color:#334155; font-size:0.88rem; line-height:1.6;">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <nav style="display:flex; flex-wrap:wrap; gap:0.55rem; align-items:center; font-size:0.82rem; font-weight:700;">
+        <span style="color:#475569;">Other Indian Delivery Hubs:</span>
+        {otherCities.map(c => (
+          <a href={`/india/${c.slug}`} style="background:#fff; border:1px solid #d6cfc2; color:#3b0811; padding:0.35rem 0.75rem; border-radius:999px; text-decoration:none;">
+            {c.city}
+          </a>
+        ))}
+      </nav>
+    </div>
+  </main>
+</BaseLayout>

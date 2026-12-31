@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { getCombinedProducts } from '../lib/shopify';
 import { getAllBlogPosts } from '../lib/shopifyBlog';
 import { COMPARE_PAGES, USE_CASE_PAGES } from '../data/phase3Pages';
+import { CITY_HUBS } from '../data/cityHubs';
 
 function escapeXml(unsafe: string): string {
   if (!unsafe) return '';
@@ -50,6 +51,7 @@ export const GET: APIRoute = async () => {
     { url: '/tools/wing-loading-cg-calculator', priority: '0.85', changefreq: 'weekly', title: 'RC Wing Loading & CG Calculator' },
     ...COMPARE_PAGES.map(c => ({ url: `/compare/${c.slug}`, priority: '0.8', changefreq: 'monthly', title: c.title })),
     ...USE_CASE_PAGES.map(u => ({ url: `/use-cases/${u.slug}`, priority: '0.8', changefreq: 'monthly', title: u.title })),
+    ...CITY_HUBS.map(c => ({ url: `/india/${c.slug}`, priority: '0.75', changefreq: 'monthly', title: `RC Planes & Engines in ${c.city}` })),
     { url: '/blog', priority: '0.9', changefreq: 'daily', title: 'RC Flight Academy & Technical Engineering Guides' },
     { url: '/flight-simulator', priority: '0.8', changefreq: 'weekly', title: 'RealFlight Evolution Simulator Experience' },
     { url: '/faq', priority: '0.8', changefreq: 'weekly', title: 'Pilot Help Center & Technical FAQs' },

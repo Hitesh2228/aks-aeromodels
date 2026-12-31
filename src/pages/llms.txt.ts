@@ -70,6 +70,7 @@ ${blogs
 - O.S. 46 AX II vs 65 AX: ${baseUrl}/compare/os-46-ax-ii-vs-65-ax
 - DLE 20cc vs 65cc Petrol: ${baseUrl}/compare/dle-20cc-vs-65cc
 - Balsa vs Depron vs Basswood: ${baseUrl}/compare/balsa-vs-depron-vs-basswood
+- Pan-India Express Delivery Hubs: ${baseUrl}/india/mumbai, ${baseUrl}/india/pune, ${baseUrl}/india/bengaluru, ${baseUrl}/india/hyderabad, ${baseUrl}/india/delhi-ncr, ${baseUrl}/india/chennai, ${baseUrl}/india/nashik
 - Flight Academy Blog: ${baseUrl}/blog
 - RealFlight Simulator: ${baseUrl}/flight-simulator
 - About Us: ${baseUrl}/about
