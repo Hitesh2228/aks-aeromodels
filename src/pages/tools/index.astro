@@ -46,7 +46,7 @@ Astro.response.headers.set('X-Robots-Tag', 'all');
         <p style="margin:0; color:#334155; font-size:0.95rem; line-height:1.6;">Instant, browser-based engineering tools built by SKYNODES UAV flight engineers for Indian aeromodellers, university SAE Aero Design teams, and fixed-wing UAV builders.</p>
       </div>
 
-      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:1.25rem;">
+      <div class="tools-grid-2x2">
         {tools.map(t => (
           <a href={t.href} style="background:#fff; border:1px solid #e6e0d5; border-radius:14px; padding:1.35rem; text-decoration:none; color:inherit; display:flex; flex-direction:column;">
             <span style="font-size:0.7rem; font-weight:800; color:#92400e; background:#fef3c7; padding:0.22rem 0.55rem; border-radius:6px; align-self:flex-start; margin-bottom:0.75rem;">{t.badge}</span>
@@ -58,4 +58,8 @@ Astro.response.headers.set('X-Robots-Tag', 'all');
       </div>
     </div>
   </main>
+  <style>
+    .tools-grid-2x2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+    @media (max-width: 680px) { .tools-grid-2x2 { grid-template-columns: 1fr; } }
+  </style>
 </BaseLayout>
