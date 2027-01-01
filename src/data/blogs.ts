@@ -1416,5 +1416,109 @@ export const FALLBACK_POSTS: BlogPost[] = [
         </div>
       </div>
     `
+  },
+  {
+    id: 'blog-13',
+    slug: 'realflight-evolution-rc-plane-simulator-india-guide',
+    title: 'RealFlight Evolution & RC Flight Simulator Guide India: Zero-Crash Maiden Training',
+    excerpt: 'Learn how RealFlight Evolution with the InterLink DX controller saves new RC pilots in India thousands in crash repairs before flying Seagull trainers or 3D planes.',
+    date: 'Jan 01, 2027',
+    publishedAt: '2027-01-01T09:00:00Z',
+    author: 'Rohan Deshmukh (Chief Flight Instructor)',
+    authorRole: 'Scale Aerobatics & Simulator Coach',
+    category: 'SIMULATOR TRAINING',
+    readTime: '6 min read',
+    image: '/images/products/sea-2-1.jpg',
+    tags: ['RC Flight Simulator', 'RealFlight Evolution', 'InterLink DX', 'RC Plane Simulator India'],
+    relatedCategory: 'accessories',
+    relatedProductId: 'acc-12',
+    keyTakeaways: [
+      '10 hours on RealFlight Evolution builds reversed-orientation muscle memory when flying an RC plane toward yourself.',
+      'The InterLink DX USB controller replicates real Mode 2 transmitter gimbals, throttle ratchet, and 3-position flight mode switches.',
+      'You can test crosswind landings, dead-stick nitro flameouts, and high-alpha 3D hovers without risking a ₹20,000+ airframe.'
+    ],
+    contentHtml: `
+      <p>Every seasoned Indian aeromodeller remembers their first maiden flight—heart racing, fingers shaking on the sticks, and the sudden panic when the aircraft turns back toward the runway and left becomes right. Today, smart pilots eliminate that ₹15,000–₹30,000 learning tax by logging 10 hours on an <strong>RC flight simulator</strong> before ever fueling a real glow or petrol engine.</p>
+
+      <h2>1. Why RealFlight Evolution + InterLink DX Is the Gold Standard</h2>
+      <p>Unlike mobile phone apps or keyboard games, <a href="/product/acc-12" class="inline-blog-link">RealFlight Evolution with InterLink DX USB Controller</a> models true aerodynamic stall angles, P-factor torque, crosswind shear, and realistic ground-effect flare on landing.</p>
+      <ul>
+        <li><strong>True Stick Tension:</strong> The InterLink DX uses full-size transmitter gimbals so your thumbs learn exact Mode 2 throw control.</li>
+        <li><strong>Dead-Stick &amp; Crosswind Drills:</strong> Practice cutting throttle at 50 feet and gliding a trainer safely onto the runway centerline.</li>
+        <li><strong>Instant Reset Button:</strong> Crash 50 times in an evening at zero cost, then fly your <a href="/aeromodels" class="inline-blog-link">Seagull Boomerang V3 or Arising Star</a> with calm confidence.</li>
+      </ul>
+
+      <h2>2. Free Browser Practice vs Full PC Simulation</h2>
+      <p>Want to test basic pitch, roll, and runway orientation right now? Try our free browser-based <a href="/flight-simulator" class="inline-blog-link">SKYNODES UAV Flight Simulator Experience</a>, and step up to <a href="/product/acc-12" class="inline-blog-link">RealFlight Evolution</a> when you are ready for full physics training.</p>
+    `
+  },
+  {
+    id: 'blog-14',
+    slug: 'dle-20cc-vs-65cc-petrol-rc-engine-price-india',
+    title: 'DLE 20cc vs 65cc Petrol RC Engine Price, Fuel Mix (30:1) & Setup Guide India',
+    excerpt: 'Compare DLE 20cc and DLE 65cc CDI gasoline RC engine prices in India, 30:1 petrol oil mix, Tygon tubing requirements, and ideal propeller sizing.',
+    date: 'Jan 01, 2027',
+    publishedAt: '2027-01-01T09:15:00Z',
+    author: 'Kartik Sharma (Lead Engine & Propulsion Specialist)',
+    authorRole: 'Master Engine Builder & FAI Pylon Specialist',
+    category: 'ENGINE TUNING',
+    readTime: '7 min read',
+    image: '/images/products/eng-2-1.jpg',
+    tags: ['DLE 20cc', 'DLE 65cc', 'Petrol RC Engine India', '30:1 Fuel Mix'],
+    relatedCategory: 'engine',
+    relatedProductId: 'eng-5',
+    keyTakeaways: [
+      'DLE CDI petrol engines cut per-flight fuel cost by over 70% compared to imported nitromethane glow fuel.',
+      'Use 25:1 petrol + synthetic 2T oil for the first 1–2 litres of break-in, then switch to 30:1 for normal flying.',
+      'Always plumb petrol tanks with genuine yellow DU-BRO Tygon tubing—silicone nitro tubing swells and fails in gasoline.'
+    ],
+    contentHtml: `
+      <p>Moving from nitro glow engines to <strong>CDI petrol (gasoline) RC engines</strong> is the single biggest upgrade for giant-scale sport flyers and fixed-wing UAV teams in India. Instead of hunting for expensive 15% nitro fuel, you run standard pump petrol mixed with synthetic 2T oil.</p>
+
+      <h2>1. DLE 20cc vs DLE 65cc: Which Fits Your Airframe?</h2>
+      <p>See our full <a href="/compare/dle-20cc-vs-65cc" class="inline-blog-link">DLE 20cc vs 65cc technical comparison table</a> or check live INR pricing on our <a href="/engines" class="inline-blog-link">RC Engines India Hub</a>:</p>
+      <ul>
+        <li><strong><a href="/product/eng-5" class="inline-blog-link">DLE 20cc Gas Engine</a>:</strong> Ideal for 1.6m–1.8m sport aircraft and long-endurance mapping UAVs. Turns a 15×6 to 17×6 prop with 5.5–6.4 kg static thrust.</li>
+        <li><strong><a href="/product/eng-4" class="inline-blog-link">DLE 65cc Gas Engine</a>:</strong> Built for 85–95 inch 3D aerobatics like the <a href="/product/sea-1" class="inline-blog-link">Seagull Champion Decathlon 122"</a>, swinging 23×10 to 24×10 props at 8.5 HP.</li>
+      </ul>
+
+      <h2>2. Mandatory Petrol Setup Rules (Avoid Dead-Sticks)</h2>
+      <p>Never reuse silicone glow-fuel tubing in a petrol tank. Use genuine <a href="/product/acc-11" class="inline-blog-link">DU-BRO Tygon Gas Tubing</a>, measure your 2T oil accurately with our free <a href="/tools/fuel-mix-calculator" class="inline-blog-link">30:1 Petrol Mix Calculator</a>, and verify your prop with the <a href="/tools/propeller-engine-calculator" class="inline-blog-link">Propeller &amp; Thrust Calculator</a>.</p>
+    `
+  },
+  {
+    id: 'blog-15',
+    slug: 'balsa-wood-vs-depron-vs-basswood-rc-planes-india',
+    title: 'Balsa Wood vs Depron Foam vs Basswood for SAE Aero & RC Planes in India',
+    excerpt: 'Engineering comparison of AAA Contest Balsa Wood, Depron foam, and Basswood for Indian SAE Aero Design teams, laser cutting, and scale RC builders.',
+    date: 'Jan 01, 2027',
+    publishedAt: '2027-01-01T09:30:00Z',
+    author: 'Ananya Kulkarni (Composite & Balsa Airframe Engineer)',
+    authorRole: 'SAE Aero Structural Advisor',
+    category: 'BALSA ENGINEERING',
+    readTime: '6 min read',
+    image: '/images/products/balsa-sheet-1.jpg',
+    tags: ['Balsa Wood India', 'Balsa vs Basswood', 'Depron Sheet', 'SAE Aero Design'],
+    relatedCategory: 'balsa-wood',
+    relatedProductId: 'bal-1',
+    keyTakeaways: [
+      'AAA Contest Balsa (6–12 lb/cu.ft) gives the highest stiffness-to-weight ratio for ribbed wings and nitro/petrol fuselages.',
+      'Depron foam is lightweight for indoor electric park flyers, but melts on glow/petrol fuel and flexes under high G-loads.',
+      'Use our free Balsa Sheet Estimator to calculate 100×1000mm sheet count and order calibrated 2mm–15mm sheets with 5-sheet MOQ.'
+    ],
+    contentHtml: `
+      <p>Every university <strong>SAE Aero Design India</strong> team and scratch-builder faces the same structural question before cutting ribs: should we build with <strong>AAA Contest Balsa Wood</strong>, <strong>Depron foam</strong>, or <strong>Basswood</strong>?</p>
+
+      <h2>1. Structural Comparison for Indian Builders</h2>
+      <p>On our <a href="/compare/balsa-vs-depron-vs-basswood" class="inline-blog-link">Balsa vs Depron vs Basswood Comparison Page</a>, the mechanical trade-offs are clear:</p>
+      <ul>
+        <li><strong>AAA Contest Balsa (2mm–15mm):</strong> Weighs just 96–192 kg/m³, cuts cleanly on CO2 laser cutters, handles glow/petrol vibration when covered in Oracover, and delivers unmatched bending stiffness per gram.</li>
+        <li><strong>Depron Foam:</strong> Great for quick indoor/park slow-flyers, but cannot withstand nitro/petrol exhaust or high-payload SAE wing loads.</li>
+        <li><strong>Basswood:</strong> Roughly 3× heavier than balsa—reserve it strictly for main wing spar caps, landing gear blocks, and motor mounts.</li>
+      </ul>
+
+      <h2>2. Ordering Calibrated Sheets Without Transit Warping</h2>
+      <p>Estimate your build count instantly using our <a href="/tools/balsa-sheet-estimator" class="inline-blog-link">Balsa Sheet &amp; Weight Estimator</a>, explore all calibrated thicknesses on our <a href="/balsa-wood" class="inline-blog-link">AAA Balsa Wood Hub (2mm–15mm)</a>, or review institutional GST billing on our <a href="/use-cases/sae-aero-design-india" class="inline-blog-link">SAE Aero Design India Supply</a> page.</p>
+    `
   }
 ];

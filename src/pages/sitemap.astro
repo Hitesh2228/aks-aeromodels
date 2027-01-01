@@ -8,6 +8,8 @@ import GoogleTagManagerBody from '../components/GoogleTagManagerBody.astro';
 import FaviconAndSeoHead from '../components/FaviconAndSeoHead.astro';
 import { getCombinedProducts } from '../lib/shopify';
 import { getAllBlogPosts } from '../lib/shopifyBlog';
+import { COMPARE_PAGES, USE_CASE_PAGES } from '../data/phase3Pages';
+import { CITY_HUBS } from '../data/cityHubs';
 import '../styles/global.css';
 
 const products = await getCombinedProducts();
@@ -329,6 +331,65 @@ Astro.response.headers.set('X-Robots-Tag', 'all');
             <li class="sitemap-link-item">
               <a href={`/product/${p.id}`}>{p.name}</a>
               <span class="link-subinfo">₹{p.price.toLocaleString('en-IN')} • Field Tested</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- 8. Free RC Engineering Calculators -->
+      <section class="sitemap-section-card">
+        <div class="section-head">
+          <h2>🧮 RC Engineering Calculators</h2>
+          <span class="section-count">5 Pages</span>
+        </div>
+        <ul class="sitemap-links-list">
+          <li class="sitemap-link-item"><a href="/tools">All RC Engineering Tools</a><span class="link-subinfo">Zero-Login SAE Aero &amp; Pilot Calculators</span></li>
+          <li class="sitemap-link-item"><a href="/tools/propeller-engine-calculator">Propeller &amp; Engine Thrust Calculator</a><span class="link-subinfo">O.S. Nitro &amp; DLE Petrol Prop Sizing</span></li>
+          <li class="sitemap-link-item"><a href="/tools/balsa-sheet-estimator">AAA Balsa Sheet &amp; Weight Estimator</a><span class="link-subinfo">2mm–15mm Sheet Count &amp; 5-Sheet MOQ</span></li>
+          <li class="sitemap-link-item"><a href="/tools/fuel-mix-calculator">2T Petrol (30:1) &amp; Nitro Fuel Mix Calculator</a><span class="link-subinfo">Exact Oil Ratio in ml per Litre</span></li>
+          <li class="sitemap-link-item"><a href="/tools/wing-loading-cg-calculator">RC Wing Loading &amp; CG Calculator</a><span class="link-subinfo">g/dm² &amp; 25%–30% MAC Balance Range</span></li>
+        </ul>
+      </section>
+
+      <!-- 9. Comparisons & Use-Case Solutions -->
+      <section class="sitemap-section-card">
+        <div class="section-head">
+          <h2>⚖️ Comparisons &amp; Aviation Solutions</h2>
+          <span class="section-count">{COMPARE_PAGES.length + USE_CASE_PAGES.length} Guides</span>
+        </div>
+        <ul class="sitemap-links-list">
+          {COMPARE_PAGES.map(c => (
+            <li class="sitemap-link-item">
+              <a href={`/compare/${c.slug}`}>{c.leftName} vs {c.rightName}</a>
+              <span class="link-subinfo">{c.badge}</span>
+            </li>
+          ))}
+          {USE_CASE_PAGES.map(u => (
+            <li class="sitemap-link-item">
+              <a href={`/use-cases/${u.slug}`}>{u.badge}: {u.h1}</a>
+              <span class="link-subinfo">BOM, GST ITC &amp; 24h Dispatch</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- 10. Balsa Thickness Specs & Pan-India Hubs -->
+      <section class="sitemap-section-card">
+        <div class="section-head">
+          <h2>📍 Balsa Specs &amp; Pan-India Delivery Hubs</h2>
+          <span class="section-count">{9 + CITY_HUBS.length} Pages</span>
+        </div>
+        <ul class="sitemap-links-list">
+          {['2mm', '3mm', '4mm', '5mm', '6mm', '8mm', '10mm', '12mm', '15mm'].map(mm => (
+            <li class="sitemap-link-item">
+              <a href={`/balsa-wood/${mm}`}>{mm} AAA Contest Balsa Sheet (100×1000mm)</a>
+              <span class="link-subinfo">Calibrated Thickness Spec &amp; 5-Sheet MOQ</span>
+            </li>
+          ))}
+          {CITY_HUBS.map(c => (
+            <li class="sitemap-link-item">
+              <a href={`/india/${c.slug}`}>RC Planes, Engines &amp; Balsa in {c.city}</a>
+              <span class="link-subinfo">{c.transit} • {c.state}</span>
             </li>
           ))}
         </ul>
