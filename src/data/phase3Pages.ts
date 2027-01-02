@@ -240,7 +240,7 @@ export const USE_CASE_PAGES: UseCasePageData[] = [
       'Free online Browser Flight Simulator at /flight-simulator to test orientation.',
     ],
     faqs: [
-      { q: 'What is the safest first nitro airplane in India?', a: 'The Seagull Boomerang V3 or Arising Star V2 powered by an O.S. Max 46 AX II is the gold-standard club trainer.' },
+      { q: 'What is the safest first nitro airplane in India?', a: 'The Seagull Boomerang V3 or Arising Star V2 powered by an O.S. Max 46 AX II is the most widely trusted club trainer setup.' },
     ],
   },
   {

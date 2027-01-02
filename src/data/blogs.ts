@@ -418,7 +418,7 @@ export const FALLBACK_POSTS: BlogPost[] = [
       <h2 id="nitro-overview">1. Nitro Glow Engines: High-RPM Purity & Scale Sound</h2>
       <p>Methanol glow engines—such as the <a href="/product/eng-1" class="inline-blog-link">O.S. Max .46 AX II</a>—spin smaller props at 12,000 to 16,000 RPM, producing an unmistakable scale exhaust resonance and authentic trails of white smoke.</p>
       <ul>
-        <li><strong>Pros:</strong> Ultra-lightweight crankcase; simple plumbing without high-voltage CDI ignition boxes; unmatched scale aerobatic thrill.</li>
+        <li><strong>Pros:</strong> Ultra-lightweight crankcase; simple plumbing without high-voltage CDI ignition boxes; classic scale aerobatic sound and throttle feel.</li>
         <li><strong>Cons:</strong> Glow fuel costs ₹1,800 to ₹2,500 per gallon in India; unburnt castor oil requires 15 minutes of fuselage wiping after flying.</li>
       </ul>
 
@@ -780,7 +780,7 @@ export const FALLBACK_POSTS: BlogPost[] = [
     contentHtml: `
       <div class="pilot-briefing">
         <div class="briefing-title">📋 AVIONICS SYSTEM BRIEFING & SERIAL ARCHITECTURE</div>
-        <p>In modern multi-servo aircraft—such as giant scale aerobats like the <a href="/product/sea-1" class="inline-blog-link">Decathlon 122" V2</a>, twin-engine scale planes, or commercial UAV platforms—traditional PWM servo wiring creates an unwieldy tangle of 8 to 14 individual extension leads. Each connector represents a failure risk. <strong>Futaba S.BUS (Serial Bus)</strong> revolutionizes radio control by transmitting all control channels down a single serial digital bus.</p>
+        <p>In modern multi-servo aircraft—such as giant scale aerobats like the <a href="/product/sea-1" class="inline-blog-link">Decathlon 122" V2</a>, twin-engine scale planes, or commercial UAV platforms—traditional PWM servo wiring creates an unwieldy tangle of 8 to 14 individual extension leads. Each connector represents a failure risk. <strong>Futaba S.BUS (Serial Bus)</strong> simplifies radio control by transmitting all control channels down a single serial digital bus.</p>
         <p><strong>SKYNODES UAV (Deolali Camp, Nashik)</strong> supplies certified Futaba S.BUS receivers, <a href="/product/acc-1" class="inline-blog-link">Futaba S-U300 Digital Servos</a>, and heavy-duty bus cables with full manufacturer warranty and GST tax invoices.</p>
       </div>
 
@@ -1512,7 +1512,7 @@ export const FALLBACK_POSTS: BlogPost[] = [
       <h2>1. Structural Comparison for Indian Builders</h2>
       <p>On our <a href="/compare/balsa-vs-depron-vs-basswood" class="inline-blog-link">Balsa vs Depron vs Basswood Comparison Page</a>, the mechanical trade-offs are clear:</p>
       <ul>
-        <li><strong>AAA Contest Balsa (2mm–15mm):</strong> Weighs just 96–192 kg/m³, cuts cleanly on CO2 laser cutters, handles glow/petrol vibration when covered in Oracover, and delivers unmatched bending stiffness per gram.</li>
+        <li><strong>AAA Contest Balsa (2mm–15mm):</strong> Weighs just 96–192 kg/m³, cuts cleanly on CO2 laser cutters, handles glow/petrol vibration when covered in Oracover, and delivers high bending stiffness per gram.</li>
         <li><strong>Depron Foam:</strong> Great for quick indoor/park slow-flyers, but cannot withstand nitro/petrol exhaust or high-payload SAE wing loads.</li>
         <li><strong>Basswood:</strong> Roughly 3× heavier than balsa—reserve it strictly for main wing spar caps, landing gear blocks, and motor mounts.</li>
       </ul>
